@@ -1,8 +1,8 @@
 {
-    "name": "themes/sukasetia",
+    "name": "themes/natra",
     "type": "library",
-    "description": "Tema modern Desa Sukasetia berbasis Natra",
-    "homepage": "https://8080-agq6cib6jim3gwdbxsa6o7u6gm.instabox.tech",
+    "description": "Tema OpenSID",
+    "homepage": "https://github.com/OpenSID/tema-natra",
     "license": "GPL-3.0-or-later",
     "keywords": [
         "Themes",
@@ -10,8 +10,8 @@
     ],
     "authors": [
         {
-            "name": "KKN Kelompok 46 Sukasetia"
+            "name": "Ariandi Ryan Kahfi",
+            "email": "ariandi@mail.com"
         }
-    ],
-    "version": "1.0.0"
+    ]
 }

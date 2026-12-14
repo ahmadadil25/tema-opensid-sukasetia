@@ -1,5 +1,5 @@
 @php defined('BASEPATH') || exit('No direct script access allowed'); @endphp
-@php defined('THEME_VERSION') or define('THEME_VERSION', 'v1.0.0') @endphp
+@php defined('THEME_VERSION') or define('THEME_VERSION', 'v2409.0.0') @endphp
 @php defined('FOTO_TIDAK_TERSEDIA') or define('FOTO_TIDAK_TERSEDIA', theme_config('foto_tidak_tersedia') ? base_url(theme_config('foto_tidak_tersedia')) : asset('images/404-image-not-found.jpg')) @endphp
 @php $desa_title =  ucwords(setting('sebutan_desa')) . ' '. $desa['nama_desa'] . ' '. ucwords(setting('sebutan_kecamatan')) . ' '. $desa['nama_kecamatan'] . ' '. ucwords(setting('sebutan_kabupaten')) . ' '. $desa['nama_kabupaten']; @endphp
 
@@ -7,9 +7,9 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name='viewport' content='width=device-width, initial-scale=1' />
 <meta name='google' content='notranslate' />
-<meta name='theme' content='Sukasetia' />
-<meta name='designer' content='KKN Kelompok 46 Sukasetia, berbasis Natra' />
-<meta name='theme:designer' content='KKN Kelompok 46 Sukasetia, berbasis Natra' />
+<meta name='theme' content='Natra' />
+<meta name='designer' content='Ariandi Ryan Kahfi, S.Pd.' />
+<meta name='theme:designer' content='Ariandi Ryan Kahfi, S.Pd.' />
 <meta name='theme:version' content='{{ THEME_VERSION }}' />
 <meta name="keywords" content="{{ setting('website_title') . ' ' . $desa_title }}" />
 <meta property="og:site_name" content="{{ $desa_title }}" />
@@ -24,9 +24,6 @@
 </title>
 
 <link rel="shortcut icon" href="{{ favico_desa() }}" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ theme_asset('css/bootstrap.min.css') }}">
 <link rel="stylesheet" href="{{ theme_asset('css/font-awesome.min.css') }}">
 <link rel="stylesheet" href="{{ theme_asset('css/animate.css') }}">
@@ -39,7 +36,7 @@
 <link rel="stylesheet" href="{{ asset('css/mapbox-gl.css') }}" />
 <link rel="stylesheet" href="{{ asset('css/peta.css') }}">
 <link rel="stylesheet" href="{{ asset('bootstrap/css/dataTables.bootstrap.min.css') }}">
-<link rel="stylesheet" href="{{ theme_asset('css/custom.css') }}?v={{ @filemtime(FCPATH . 'desa/themes/sukasetia/assets/css/custom.css') ?: THEME_VERSION }}">
+<link rel="stylesheet" href="{{ theme_asset('css/custom.css') }}">
 @stack('styles')
 @if (isset($single_artikel))
     <meta property="og:title" content="{{ htmlspecialchars($single_artikel['judul']) }}" />

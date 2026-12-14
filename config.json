@@ -2,7 +2,7 @@
     {
         "judul": "Warna Dasar Tema",
         "key": "warna_dasar",
-        "value": "#0E7FB8",
+        "value": "#e64946",
         "type": "color-picker",
         "keterangan": "Warna Dasar Tema yang akan digunakan pada website",
         "options": null,
@@ -12,7 +12,7 @@
     {
         "judul": "Statistik [desa]",
         "key": "statistik_desa",
-        "value": "0",
+        "value": "1",
         "type": "select",
         "keterangan": "Tampilkan statistik [desa] pada footer website",
         "options": {
@@ -28,7 +28,7 @@
     {
         "judul": "Jam",
         "key": "jam",
-        "value": "0",
+        "value": "1",
         "type": "select",
         "keterangan": "Tampilkan jam pada website",
         "options": {
