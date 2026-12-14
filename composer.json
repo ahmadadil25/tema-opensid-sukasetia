@@ -1,0 +1,17 @@
+{
+    "name": "themes/sukasetia",
+    "type": "library",
+    "description": "Tema modern Desa Sukasetia berbasis Natra",
+    "homepage": "https://8080-agq6cib6jim3gwdbxsa6o7u6gm.instabox.tech",
+    "license": "GPL-3.0-or-later",
+    "keywords": [
+        "Themes",
+        "OpenSID"
+    ],
+    "authors": [
+        {
+            "name": "KKN Kelompok 46 Sukasetia"
+        }
+    ],
+    "version": "1.0.0"
+}

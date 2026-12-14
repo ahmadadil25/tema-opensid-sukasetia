@@ -1,0 +1,8 @@
+# Cache dan file sementara
+cache/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*
