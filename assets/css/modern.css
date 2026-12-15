@@ -410,6 +410,88 @@ textarea.form-control { height: auto; }
 ::-webkit-scrollbar-thumb { background: #b6c2d6; border-radius: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
 
+/* ---------- Perapihan v2: font seragam, slider, widget ---------- */
+:root { --font: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+
+/* Semua teks pakai satu font (tema lama memakai Oswald yang sempit) */
+.navbar-default .navbar-nav > li > a,
+.dropdown-menu > li > a,
+.single_bottom_rightbar > h2,
+.single_bottom_rightbar > h2 a,
+.single_category h2,
+.title_text, .textgambar, .slider_tittle,
+.cycle-overlay, .cycle-overlay *, .cycle-caption,
+.catg_titile, .catg_titile a,
+.teks, .teks *, #jam, #jam *,
+.btn, .label, .breadcrumb, .box-title,
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font) !important;
+}
+
+/* Menu */
+#navarea { top: 10px; }
+.navbar-default .navbar-nav > li > a {
+    text-transform: none; letter-spacing: 0; font-size: 14.5px; font-weight: 600;
+}
+.navbar-default { overflow: visible; }
+.navbar-default .container-fluid { padding-left: 6px; padding-right: 6px; }
+.navbar-default .navbar-nav > li:first-child > a { border-radius: 10px; }
+.navbar-default .navbar-nav > li > a { border-radius: 10px; margin: 6px 2px; padding: 11px 16px; }
+
+/* Pintasan layanan lebih rapi */
+.layanan-cepat a { padding: 16px; gap: 12px; font-size: 14.5px; line-height: 1.3; }
+.layanan-cepat .ik { width: 40px; height: 40px; font-size: 16px; }
+.layanan-cepat small { margin-top: 2px; font-size: 12px; line-height: 1.3; }
+
+/* Slider berita: tinggi tetap, panah di dalam, caption di bawah */
+.slick_slider { position: relative; padding: 0; background: var(--navy); }
+.slick_slider .single_iteam { position: relative; cursor: pointer; }
+.slick_slider .single_iteam img.tlClogo,
+.slick_slider .single_iteam > img {
+    width: 100%; height: 380px; object-fit: cover; display: block; border: 0; border-radius: 0;
+}
+.slick_slider .textgambar {
+    position: absolute; left: 0; right: 0; bottom: 0; top: auto;
+    padding: 56px 24px 20px; margin: 0; border: 0 !important; border-radius: 0 !important;
+    background: linear-gradient(180deg, rgba(11, 37, 69, 0), rgba(11, 37, 69, .92)) !important;
+    color: #fff !important; font-size: 20px; font-weight: 700; line-height: 1.3; text-align: left;
+    text-shadow: none; box-shadow: none;
+}
+.slick-prev, .slick-next {
+    z-index: 5; width: 40px; height: 40px; border-radius: 50% !important;
+    background: rgba(11, 37, 69, .72) !important; opacity: 1; top: 50%; transform: translateY(-50%);
+    border: 1px solid rgba(255, 255, 255, .35) !important;
+}
+.slick-prev { left: 14px !important; }
+.slick-next { right: 14px !important; }
+.slick-prev:hover, .slick-next:hover { background: var(--aksen) !important; }
+
+/* Widget Aparatur Desa & slider sidebar */
+.content_middle_middle:before, .content_middle_middle:after { display: none !important; }
+.content_middle_middle { border: 0 !important; padding: 0 !important; }
+.single_bottom_rightbar .cycle-slideshow {
+    border: 0 !important; border-radius: 12px; box-shadow: none; margin: 0 !important; background: #f1f5f9;
+}
+.single_bottom_rightbar .cycle-slideshow img { width: 100%; height: auto; border: 0 !important; }
+.cycle-caption { display: none !important; }
+.cycle-overlay {
+    background: rgba(11, 37, 69, .88) !important; color: #fff !important;
+    padding: 12px 14px !important; font-size: 13px; line-height: 1.4;
+}
+.cycle-overlay .cycle-overlay-title { display: block; color: #7fd1d8 !important; font-weight: 700; font-size: 14px; }
+.cycle-prev, .cycle-next { mix-blend-mode: normal !important; opacity: .85; z-index: 999; }
+.cycle-prev img, .cycle-next img {
+    width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: rgba(11, 37, 69, .7);
+}
+.single_bottom_rightbar .slick_slider { border: 0; box-shadow: none; margin-bottom: 0 !important; border-radius: 12px; }
+.single_bottom_rightbar .slick_slider .single_iteam > img { height: auto; max-height: 220px; }
+.single_bottom_rightbar .slick-prev, .single_bottom_rightbar .slick-next { width: 32px; height: 32px; }
+.single_bottom_rightbar .slick_slider .single_iteam h2 {
+    position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 26px 12px 10px;
+    background: linear-gradient(180deg, rgba(11, 37, 69, 0), rgba(11, 37, 69, .9)); font-size: 14px;
+}
+.single_bottom_rightbar .slick_slider .single_iteam h2 a { color: #fff !important; }
+
 /* ---------- Responsif ---------- */
 @media (max-width: 991px) {
     .layanan-cepat { grid-template-columns: repeat(2, 1fr); }
@@ -430,6 +512,10 @@ textarea.form-control { height: auto; }
     .single_page_area { padding: 20px; }
     .grid-statistik { grid-template-columns: repeat(2, 1fr); }
     .hero-desa { padding: 30px 20px; border-radius: 20px; }
+}
+@media (max-width: 767px) {
+    .slick_slider .single_iteam > img { height: 230px; }
+    .slick_slider .textgambar { font-size: 16px; padding: 40px 16px 14px; }
 }
 @media (max-width: 480px) {
     .layanan-cepat { grid-template-columns: 1fr; }
