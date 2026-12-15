@@ -22,7 +22,7 @@
         }
     @endphp
     @if ($beranda)
-        <section class="hero-desa" @if ($hero_gambar) style="--hero-gambar: url('{{ $hero_gambar }}')" @endif>
+        <section class="hero-desa">
             <span class="tagline">Setia Membangun, Sejahtera Bersama</span>
             <h1>Melayani warga dengan <b>cepat, transparan,</b> dan terbuka.</h1>
             <p>Selamat datang di website resmi {{ $nama_desa_lengkap }}, {{ ucwords(setting('sebutan_kecamatan') . ' ' . $desa['nama_kecamatan']) }}, {{ ucwords(setting('sebutan_kabupaten') . ' ' . $desa['nama_kabupaten']) }}.</p>

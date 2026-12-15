@@ -147,13 +147,12 @@ h1, h2, h3, h4, h5, h6, .brand-nama, .title_text {
 /* ---------- Hero berbingkai ---------- */
 .hero-desa {
     position: relative; overflow: hidden; margin-top: 22px;
-    min-height: 520px; padding: 56px; border-radius: 34px;
+    min-height: 0; padding: 56px; border-radius: 34px;
     display: flex; flex-direction: column; justify-content: flex-end; gap: 34px;
     color: #fff;
     background:
-        linear-gradient(180deg, rgba(7, 18, 14, .35) 0%, rgba(7, 18, 14, .88) 100%),
-        linear-gradient(100deg, rgba(7, 18, 14, .85) 0%, rgba(7, 18, 14, .2) 70%),
-        var(--hero-gambar, none) center / cover no-repeat,
+        radial-gradient(640px 320px at 90% 0%, rgba(61, 220, 151, .20), transparent 70%),
+        radial-gradient(520px 300px at 0% 100%, rgba(19, 138, 104, .28), transparent 70%),
         var(--lumut);
     border: 1px solid rgba(255, 255, 255, .1);
     box-shadow: 0 0 0 10px rgba(255, 255, 255, .04), 0 40px 80px -40px rgba(0, 0, 0, .8);
@@ -226,9 +225,9 @@ h1, h2, h3, h4, h5, h6, .brand-nama, .title_text {
 .fashion_catgnav > li { padding: 0; }
 
 .kartu-berita { display: flex; align-items: stretch; }
-.kartu-berita .foto { flex: none; width: 280px; margin: 10px; border-radius: 16px; overflow: hidden; background: var(--lumut-2); }
+.kartu-berita .foto { flex: none; width: 190px; margin: 12px; border-radius: 16px; overflow: hidden; background: var(--lumut-2); }
 .kartu-berita .foto img {
-    width: 100%; height: 100%; min-height: 180px; object-fit: cover; display: block;
+    width: 100%; height: 100%; min-height: 130px; object-fit: cover; display: block;
     border: 0; border-radius: 0; padding: 0; background: transparent; transition: transform .5s;
 }
 .business_category_left:hover .foto img { transform: scale(1.05); }
@@ -244,19 +243,11 @@ h1, h2, h3, h4, h5, h6, .brand-nama, .title_text {
 span.meta_date { color: var(--teks-redup); font-size: 12.5px; }
 span.meta_date i { margin: 0 4px 0 12px; color: var(--zamrud); }
 
-/* Berita utama: foto penuh, judul di atas foto */
-.kartu-utama { position: relative; min-height: 430px; display: block; }
-.kartu-utama .foto { position: absolute; inset: 0; width: auto; margin: 0; border-radius: 0; }
-.kartu-utama .foto img { min-height: 100%; }
-.kartu-utama .foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 18, 14, 0) 25%, rgba(7, 18, 14, .92) 100%); }
-.kartu-utama .teks { position: absolute; left: 0; right: 0; bottom: 0; padding: 32px; z-index: 2; pointer-events: none; }
-.kartu-utama .teks a { pointer-events: auto; }
-.kartu-utama .catg_titile { font-size: clamp(24px, 3vw, 36px); font-weight: 500; max-width: 760px; }
-.kartu-utama .catg_titile a { color: #fff !important; }
-.kartu-utama span.meta_date, .kartu-utama span.meta_date i { color: #c3d5ca; }
-.kartu-utama .ringkas { color: #d5e3da; max-width: 680px; }
+/* Berita utama: kartu biasa dengan garis aksen */
+.kartu-utama { border-left: 5px solid var(--padi); }
+.kartu-utama .catg_titile { font-size: 25px; }
 .label-utama {
-    align-self: flex-start; margin-bottom: 12px; padding: 5px 14px; border-radius: 999px;
+    align-self: flex-start; margin-bottom: 10px; padding: 4px 13px; border-radius: 999px;
     font-size: 12px; font-weight: 700; background: var(--padi); color: var(--rimba);
 }
 
@@ -267,7 +258,7 @@ span.meta_date i { margin: 0 4px 0 12px; color: var(--zamrud); }
 .slick_slider { position: relative; padding: 0; background: var(--lumut); }
 .slick_slider .single_iteam { position: relative; cursor: pointer; }
 .slick_slider .single_iteam > img, .slick_slider .single_iteam img.tlClogo {
-    width: 100%; height: 400px; object-fit: cover; display: block; border: 0; border-radius: 0;
+    width: 100%; height: 300px; object-fit: cover; display: block; border: 0; border-radius: 0;
 }
 .slick_slider .textgambar {
     position: absolute; left: 0; right: 0; bottom: 0; top: auto; margin: 0; border: 0 !important; border-radius: 0 !important;
@@ -469,6 +460,20 @@ label { font-weight: 600; color: var(--rimba); }
 ::-webkit-scrollbar-thumb { background: #b3c2b8; border-radius: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
 
+
+/* ---------- Widget ringkas ---------- */
+.single_bottom_rightbar { padding: 18px; }
+.single_bottom_rightbar > h2 { padding-bottom: 10px; border-bottom: 1px solid var(--garis) !important; margin-bottom: 14px; }
+#aparatur_desa { height: 230px !important; background: var(--kabut); }
+#aparatur_desa img { width: 100% !important; height: 100% !important; object-fit: cover; object-position: top center; }
+.single_bottom_rightbar .latest_slider .slick_slider .single_iteam > img { max-height: 150px; width: 100%; object-fit: cover; }
+.single_bottom_rightbar .box-body { padding: 0; }
+.single_bottom_rightbar .box-body > a img { width: 38px !important; height: 38px !important; margin: 0 6px 0 0; }
+.single_bottom_rightbar .leaflet-container { border-radius: 14px; }
+.single_bottom_rightbar .btn-block { margin-top: 8px; }
+.single_bottom_rightbar td, .single_bottom_rightbar th { font-size: 13px; padding: 5px 0; border: 0; }
+.single_bottom_rightbar td { color: var(--teks-redup); }
+
 /* ---------- Responsif ---------- */
 @media (max-width: 991px) {
     .content_bottom > .row.tata-utama, .content_bottom > .row.tata-utama.kiri { grid-template-columns: 1fr; }
@@ -489,13 +494,11 @@ label { font-weight: 600; color: var(--rimba); }
     .hero-desa { padding: 28px 20px; border-radius: 26px; min-height: 0; gap: 22px; }
     .kartu-berita { flex-direction: column; }
     .kartu-berita .foto { width: auto; }
-    .kartu-berita .foto img { min-height: 0; height: 210px; }
+    .kartu-berita .foto img { min-height: 0; height: 170px; }
     .kartu-berita .teks { padding: 6px 20px 20px; }
-    .kartu-utama { min-height: 380px; }
-    .kartu-utama .teks { padding: 22px; }
     .single_page_area { padding: 22px; }
     .grid-statistik { grid-template-columns: repeat(2, 1fr); }
-    .slick_slider .single_iteam > img { height: 240px; }
+    .slick_slider .single_iteam > img { height: 200px; }
     .slick_slider .textgambar { font-size: 17px; padding: 40px 18px 16px; }
 }
 @media (max-width: 480px) {
