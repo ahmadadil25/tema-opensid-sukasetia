@@ -5,20 +5,18 @@
 @endif
 
 @if (theme_config('statistik_desa'))
-    <div class="col-md-12" align="center">
-        <h2>Statistik {{ ucwords(setting('sebutan_desa')) }}</h2>
-        <hr>
-        <div class="col-md-6">
-            <a href="{{ site_url('data-wilayah') }}"><img alt="Statistik Wilayah" width="30%" src="{{ theme_asset('images/statistik_wil.png') }}" /></a>
-            <a href="{{ site_url('data-statistik/pendidikan-dalam-kk') }}"><img alt="Statistik Pendidikan Dalam Kartu Keluarga" width="30%" src="{{ theme_asset('images/statistik_pend.png') }}" /></a>
-            <a href="{{ site_url('data-statistik/pekerjaan') }}"><img alt="Statistik Pekerjaan" width="30%" src="{{ theme_asset('images/statistik_pekerjaan.png') }}" /></a>
-            <hr>
-        </div>
-        <div class="col-md-6">
-            <a href="{{ site_url('data-statistik/agama') }}"><img alt="Statistik Agama" width="30%" src="{{ theme_asset('images/statistik_agama.png') }}" /></a>
-            <a href="{{ site_url('data-statistik/jenis-kelamin') }}"><img alt="Statistik Jenis Kelamin" width="30%" src="{{ theme_asset('images/statistik_kelamin.png') }}" /></a>
-            <a href="{{ site_url('data-statistik/rentang-umur') }}"><img alt="Statistik Umur" width="30%" src="{{ theme_asset('images/statistik_umur.png') }}" /></a>
-            <hr>
+    <div class="blok-statistik">
+        <div class="container">
+            <h2>Statistik {{ ucwords(setting('sebutan_desa')) }}</h2>
+            <p class="sub">Keterbukaan informasi data kependudukan dan wilayah.</p>
+            <div class="grid-statistik">
+                <a href="{{ site_url('data-wilayah') }}"><img alt="Statistik Wilayah" src="{{ theme_asset('images/statistik_wil.png') }}" />Wilayah</a>
+                <a href="{{ site_url('data-statistik/pendidikan-dalam-kk') }}"><img alt="Statistik Pendidikan Dalam Kartu Keluarga" src="{{ theme_asset('images/statistik_pend.png') }}" />Pendidikan</a>
+                <a href="{{ site_url('data-statistik/pekerjaan') }}"><img alt="Statistik Pekerjaan" src="{{ theme_asset('images/statistik_pekerjaan.png') }}" />Pekerjaan</a>
+                <a href="{{ site_url('data-statistik/agama') }}"><img alt="Statistik Agama" src="{{ theme_asset('images/statistik_agama.png') }}" />Agama</a>
+                <a href="{{ site_url('data-statistik/jenis-kelamin') }}"><img alt="Statistik Jenis Kelamin" src="{{ theme_asset('images/statistik_kelamin.png') }}" />Jenis Kelamin</a>
+                <a href="{{ site_url('data-statistik/rentang-umur') }}"><img alt="Statistik Umur" src="{{ theme_asset('images/statistik_umur.png') }}" />Rentang Umur</a>
+            </div>
         </div>
     </div>
 @endif
@@ -53,16 +51,19 @@
             </div>
             <div class="col-lg-4 col-md-4 col-sm-4">
                 <div class="single_footer_top wow fadeInRight">
+                    <h2>Media Sosial</h2>
                     @if (setting('tte'))
-                        <img src="{{ asset('assets/images/bsre.png?v', false) }}" alt="Bsre" class="img-responsive" style="width: 185px;" />
+                        <img src="{{ asset('assets/images/bsre.png?v', false) }}" alt="Bsre" class="img-responsive" style="width: 185px; margin-bottom: 12px;" />
                     @endif
-                    @foreach ($sosmed as $data)
-                        @if (!empty($data['link']))
-                            <a href="{{ $data['link'] }}" rel="noopener noreferrer" target="_blank">
-                                <img src="{{ $data['icon'] }}" alt="{{ $data['nama'] }}" style="width:50px;height:50px;" />
-                            </a>
-                        @endif
-                    @endforeach
+                    <div class="footer-sosmed">
+                        @foreach ($sosmed as $data)
+                            @if (!empty($data['link']))
+                                <a href="{{ $data['link'] }}" rel="noopener noreferrer" target="_blank" title="{{ $data['nama'] }}">
+                                    <img src="{{ $data['icon'] }}" alt="{{ $data['nama'] }}" />
+                                </a>
+                            @endif
+                        @endforeach
+                    </div>
                 </div>
             </div>
         </div>

@@ -8,7 +8,35 @@
     </style>
 @endpush
 @section('content')
+    @php
+        // Hero & pintasan layanan hanya tampil di beranda (bukan halaman kategori / hasil pencarian).
+        $beranda = empty($judul_kategori) && empty($cari);
+        $nama_desa_lengkap = ucwords(setting('sebutan_desa')) . ' ' . $desa['nama_desa'];
+    @endphp
     <div class="content_left" style="margin-bottom:10px;">
+        @if ($beranda)
+            <section class="hero-desa wow fadeInDown">
+                <span class="tagline">Setia Membangun, Sejahtera Bersama</span>
+                <h1>Melayani warga dengan cepat, transparan, dan terbuka.</h1>
+                <p>Selamat datang di website resmi {{ $nama_desa_lengkap }}, {{ ucwords(setting('sebutan_kecamatan') . ' ' . $desa['nama_kecamatan']) }}, {{ ucwords(setting('sebutan_kabupaten') . ' ' . $desa['nama_kabupaten']) }}.</p>
+                <div class="tombol">
+                    @if ((bool) setting('layanan_mandiri'))
+                        <a class="btn btn-terang" href="{{ site_url('layanan-mandiri') }}">Layanan Mandiri</a>
+                    @endif
+                    <a class="btn btn-garis" href="{{ site_url('pemerintah') }}">Pemerintahan</a>
+                </div>
+            </section>
+
+            <div class="layanan-cepat">
+                @if ((bool) setting('layanan_mandiri'))
+                    <a href="{{ site_url('layanan-mandiri') }}"><span class="ik"><i class="fa fa-file-text-o"></i></span><span>Layanan Mandiri<small>Surat &amp; administrasi</small></span></a>
+                @endif
+                <a href="{{ site_url('pengaduan') }}"><span class="ik"><i class="fa fa-comments-o"></i></span><span>Pengaduan Warga<small>Keluhan &amp; saran</small></span></a>
+                <a href="{{ site_url('pemerintah') }}"><span class="ik"><i class="fa fa-users"></i></span><span>Pemerintahan<small>Perangkat {{ ucwords(setting('sebutan_desa')) }}</small></span></a>
+                <a href="{{ site_url('galeri') }}"><span class="ik"><i class="fa fa-picture-o"></i></span><span>Galeri<small>Foto kegiatan</small></span></a>
+            </div>
+        @endif
+
         <div class="archive_style_1">
             <div style="margin-top:10px;">
                 @if (!empty($teks_berjalan))
@@ -25,7 +53,7 @@
                 @include('theme::partials.corona-local')
             @endif
             @if ($headline)
-                @include('theme::partials.artikel.list', ['post' => $headline])
+                @include('theme::partials.artikel.list', ['post' => $headline, 'utama' => true])
             @endif
         </div>
         @php $title = (!empty($judul_kategori)) ? $judul_kategori : 'Artikel Terkini' @endphp
