@@ -474,6 +474,15 @@ label { font-weight: 600; color: var(--rimba); }
 .single_bottom_rightbar td, .single_bottom_rightbar th { font-size: 13px; padding: 5px 0; border: 0; }
 .single_bottom_rightbar td { color: var(--teks-redup); }
 
+/* Daftar aparatur ringkas */
+.daftar-aparatur li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--garis); }
+.daftar-aparatur li:last-child { border-bottom: 0; }
+.daftar-aparatur img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: top; background: var(--kabut); }
+.daftar-aparatur b { display: block; font-size: 14px; line-height: 1.3; color: var(--rimba); }
+.daftar-aparatur small { display: block; font-size: 12.5px; color: var(--teks-redup); }
+.widget-aparatur .lihat-semua { display: block; margin-top: 10px; padding: 9px; text-align: center; border-radius: 999px; background: var(--zamrud-pucat); color: var(--zamrud-tua); font-weight: 600; font-size: 13.5px; }
+.widget-aparatur .lihat-semua:hover { background: var(--zamrud); color: #fff; }
+
 /* ---------- Responsif ---------- */
 @media (max-width: 991px) {
     .content_bottom > .row.tata-utama, .content_bottom > .row.tata-utama.kiri { grid-template-columns: 1fr; }
