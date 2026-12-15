@@ -2,7 +2,7 @@
     $abstrak = potong_teks($post['isi'], !empty($utama) ? 420 : 260);
     $ada_foto = !empty($post['gambar']) && is_file(LOKASI_FOTO_ARTIKEL . 'sedang_' . $post['gambar']);
 @endphp
-<div class="business_category_left wow fadeInDown">
+<div class="business_category_left {{ !empty($utama) ? 'lebar' : '' }}">
     <ul class="fashion_catgnav">
         <li>
             <div class="kartu-berita {{ !empty($utama) ? 'kartu-utama' : '' }}">
