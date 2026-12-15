@@ -1,0 +1,180 @@
+[
+    {
+        "judul": "Warna Dasar Tema",
+        "key": "warna_dasar",
+        "value": "#0e7c86",
+        "type": "color-picker",
+        "keterangan": "Warna Dasar Tema yang akan digunakan pada website",
+        "options": null,
+        "readonly": false,
+        "group": "Umum"
+    },
+    {
+        "judul": "Statistik [desa]",
+        "key": "statistik_desa",
+        "value": "1",
+        "type": "select",
+        "keterangan": "Tampilkan statistik [desa] pada footer website",
+        "options": {
+            "1": "Ya",
+            "0": "Tidak"
+        },
+        "attributes": {
+            "class": "select2"
+        },
+        "readonly": false,
+        "group": "Umum"
+    },
+    {
+        "judul": "Jam",
+        "key": "jam",
+        "value": "1",
+        "type": "select",
+        "keterangan": "Tampilkan jam pada website",
+        "options": {
+            "1": "Ya",
+            "0": "Tidak"
+        },
+        "attributes": {
+            "class": "select2"
+        },
+        "readonly": false,
+        "group": "Umum"
+    },
+    {
+        "judul": "Pintasan Masuk",
+        "key": "pintasan_masuk",
+        "value": "1",
+        "type": "select",
+        "keterangan": "Tampilkan pintasan masuk admin dan layanan mandiri pada website",
+        "options": {
+            "1": "Ya",
+            "0": "Tidak"
+        },
+        "attributes": {
+            "class": "select2"
+        },
+        "readonly": false,
+        "group": "Umum"
+    },
+    {
+        "judul": "Foto Tidak Tersedia",
+        "key": "foto_tidak_tersedia",
+        "value": null,
+        "type": "unggah",
+        "keterangan": "Tampilkan foto ketika foto tidak tersedia",
+        "options": null,
+        "readonly": false,
+        "link": true,
+        "group": "Umum"
+    },
+    {
+        "judul": "Jumlah Pembangunan Perhalaman",
+        "key": "jumlah_pembangunan_perhalaman",
+        "value": 10,
+        "type": "input-number",
+        "keterangan": "Jumlah pembangunan yang ditampilkan dalam satu halaman",
+        "options": null,
+        "attributes": {
+            "min": 1,
+            "max": 50,
+            "step": 1
+        },
+        "readonly": false,
+        "link": true,
+        "group": "Pembangunan"
+    },
+    {
+        "judul": "Jumlah Pengaduan Perhalaman",
+        "key": "jumlah_pengaduan_perhalaman",
+        "value": 10,
+        "type": "input-number",
+        "keterangan": "Jumlah pengaduan yang ditampilkan dalam satu halaman",
+        "options": null,
+        "attributes": {
+            "min": 1,
+            "max": 50,
+            "step": 1
+        },
+        "readonly": false,
+        "link": true,
+        "group": "Pengaduan"
+    },
+    {
+        "judul": "Luas Wilayah",
+        "key": "luas_wilayah",
+        "value": null,
+        "type": "input-text",
+        "keterangan": "Contoh: 350 Ha. Tampil di halaman Statistik > Wilayah",
+        "options": null,
+        "readonly": false,
+        "link": true,
+        "group": "Wilayah"
+    },
+    {
+        "judul": "Batas Utara",
+        "key": "batas_utara",
+        "value": null,
+        "type": "input-text",
+        "keterangan": "Contoh: Desa Cikadu",
+        "options": null,
+        "readonly": false,
+        "link": true,
+        "group": "Wilayah"
+    },
+    {
+        "judul": "Batas Timur",
+        "key": "batas_timur",
+        "value": null,
+        "type": "input-text",
+        "keterangan": "Nama desa/kecamatan di sebelah timur",
+        "options": null,
+        "readonly": false,
+        "link": true,
+        "group": "Wilayah"
+    },
+    {
+        "judul": "Batas Selatan",
+        "key": "batas_selatan",
+        "value": null,
+        "type": "input-text",
+        "keterangan": "Nama desa/kecamatan di sebelah selatan",
+        "options": null,
+        "readonly": false,
+        "link": true,
+        "group": "Wilayah"
+    },
+    {
+        "judul": "Batas Barat",
+        "key": "batas_barat",
+        "value": null,
+        "type": "input-text",
+        "keterangan": "Nama desa/kecamatan di sebelah barat",
+        "options": null,
+        "readonly": false,
+        "link": true,
+        "group": "Wilayah"
+    },
+    {
+        "judul": "Jarak ke Kantor Kecamatan",
+        "key": "jarak_kecamatan",
+        "value": null,
+        "type": "input-text",
+        "keterangan": "Contoh: 3 km",
+        "options": null,
+        "readonly": false,
+        "link": true,
+        "group": "Wilayah"
+    },
+    {
+        "judul": "Jarak ke Ibu Kota Kabupaten",
+        "key": "jarak_kabupaten",
+        "value": null,
+        "type": "input-text",
+        "keterangan": "Contoh: 15 km",
+        "options": null,
+        "readonly": false,
+        "link": true,
+        "group": "Wilayah"
+    }
+]
