@@ -1,6 +1,10 @@
 @php $warna_dasar = theme_config('warna_dasar', '#e64946'); @endphp
 
 <style type="text/css">
+    :root {
+        --warna-dasar: {{ $warna_dasar }};
+    }
+
     #jam {
         display: flex;
         flex-direction: column;

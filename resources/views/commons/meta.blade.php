@@ -74,6 +74,7 @@
 </script>
 <script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
 @include('theme::commons.style')
+<link rel="stylesheet" href="{{ theme_asset('css/glass.css') }}">
 @if (theme_config('jam', true))
     <script type="text/javascript">
         window.setTimeout("renderDate()", 1);
