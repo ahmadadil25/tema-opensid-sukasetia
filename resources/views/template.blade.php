@@ -9,16 +9,20 @@
 
 <body onLoad="renderDate()">
     <a class="scrollToTop" href="#"><i class="fa fa-angle-up"></i></a>
+    @php $ada_hero = trim($__env->yieldContent('hero')) !== ''; @endphp
+    <div class="zona-atas {{ $ada_hero ? '' : 'ringkas' }}">
+        <div class="container">
+            <header id="header">
+                @include('theme::partials.header')
+            </header>
+            <div id="navarea">
+                @include('theme::partials.menu_head')
+            </div>
+            @yield('hero')
+        </div>
+    </div>
     <div class="container">
-        <header id="header">
-            @include('theme::partials.header')
-        </header>
-        <div id="navarea">
-            @include('theme::partials.menu_head')
-        </div>
-        <div>
-            @yield('layout')
-        </div>
+        @yield('layout')
     </div>
     <footer id="footer">
         @include('theme::partials.footer_top')

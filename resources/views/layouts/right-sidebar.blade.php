@@ -3,7 +3,7 @@
 @section('layout')
     <section>
         <div class="content_bottom">
-            <div class="row">
+            <div class="row tata-utama">
                 <div class="col-lg-9 col-md-9">
                     <div class="content_left">
                         @yield('content')
