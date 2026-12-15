@@ -74,7 +74,10 @@
 </script>
 <script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
 @include('theme::commons.style')
-<link rel="stylesheet" href="{{ theme_asset('css/glass.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ theme_asset('css/modern.css') }}">
 @if (theme_config('jam', true))
     <script type="text/javascript">
         window.setTimeout("renderDate()", 1);

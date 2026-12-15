@@ -1,36 +1,31 @@
 <style>
-    .dropdown>.dropdown-menu>.dropdown>.dropdown-menu {
-        position: absolute;
-        left: 100%;
-        top: 10%;
-    }
-
-    .dropdown>.dropdown-menu>.dropdown>.dropdown-menu {
-        display: none;
-        background-color: #E64946;
-        color: #FFF;
-        font-size: large;
-    }
-
-    /* Sembunyikan submenu secara default */
+    /* Submenu bertingkat: tampil saat hover (warna diatur di assets/css/modern.css) */
     .dropdown-menu {
         visibility: hidden;
         opacity: 0;
-        transition: visibility 0s linear 0.3s, opacity 0.3s ease-in-out;
+        transition: visibility 0s linear 0.2s, opacity 0.2s ease-in-out;
     }
 
-    /* Tampilkan submenu saat hover pada elemen utama */
-    .dropdown:hover>.dropdown-menu {
-        visibility: visible;
-        opacity: 1;
-        transition-delay: 0s;
-    }
-
-    /* Tampilkan submenu saat hover pada submenu */
+    .dropdown:hover>.dropdown-menu,
     .dropdown-menu .dropdown:hover>.dropdown-menu {
+        display: block;
         visibility: visible;
         opacity: 1;
         transition-delay: 0s;
+    }
+
+    .dropdown>.dropdown-menu>.dropdown>.dropdown-menu {
+        position: absolute;
+        left: 100%;
+        top: 0;
+        display: none;
+    }
+
+    @media (max-width: 767px) {
+        .dropdown-menu {
+            visibility: visible;
+            opacity: 1;
+        }
     }
 </style>
 
@@ -39,7 +34,7 @@
         <div class="navbar-header">
             <div class="row visible-xs">
                 <div class="col-xs-6 visible-xs">
-                    <img src="{{ gambar_desa($desa['logo']) }}" class="cardz hidden-lg hidden-md" width="30" align="left" alt="{{ $desa['nama_desa'] }}" />
+                    <img src="{{ gambar_desa($desa['logo']) }}" class="cardz hidden-lg hidden-md" width="30" style="margin-top: 11px;" alt="{{ $desa['nama_desa'] }}" />
                 </div>
                 <div class="col-xs-6 visible-xs">
                     <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">

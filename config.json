@@ -2,7 +2,7 @@
     {
         "judul": "Warna Dasar Tema",
         "key": "warna_dasar",
-        "value": "#e64946",
+        "value": "#0e7c86",
         "type": "color-picker",
         "keterangan": "Warna Dasar Tema yang akan digunakan pada website",
         "options": null,
