@@ -3,7 +3,7 @@
 @section('layout')
     <section>
         <div class="content_bottom">
-            <div class="row">
+            <div class="row tata-utama kiri">
                 <div class="col-lg-3 col-md-3">
                     @include('theme::partials.sidebar')
                 </div>

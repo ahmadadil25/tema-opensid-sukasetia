@@ -7,26 +7,31 @@
         }
     </style>
 @endpush
-@section('content')
+@section('hero')
     @php
-        // Hero & pintasan layanan hanya tampil di beranda (bukan halaman kategori / hasil pencarian).
         $beranda = empty($judul_kategori) && empty($cari);
         $nama_desa_lengkap = ucwords(setting('sebutan_desa')) . ' ' . $desa['nama_desa'];
+        $hero_gambar = null;
+        if (!empty($slider_gambar['gambar'])) {
+            foreach ($slider_gambar['gambar'] as $g) {
+                $f = $slider_gambar['lokasi'] . 'sedang_' . $g['gambar'];
+                if (is_file($f)) {
+                    $hero_gambar = base_url($f);
+                }
+            }
+        }
     @endphp
-    <div class="content_left" style="margin-bottom:10px;">
-        @if ($beranda)
-            <section class="hero-desa wow fadeInDown">
-                <span class="tagline">Setia Membangun, Sejahtera Bersama</span>
-                <h1>Melayani warga dengan cepat, transparan, dan terbuka.</h1>
-                <p>Selamat datang di website resmi {{ $nama_desa_lengkap }}, {{ ucwords(setting('sebutan_kecamatan') . ' ' . $desa['nama_kecamatan']) }}, {{ ucwords(setting('sebutan_kabupaten') . ' ' . $desa['nama_kabupaten']) }}.</p>
-                <div class="tombol">
-                    @if ((bool) setting('layanan_mandiri'))
-                        <a class="btn btn-terang" href="{{ site_url('layanan-mandiri') }}">Layanan Mandiri</a>
-                    @endif
-                    <a class="btn btn-garis" href="{{ site_url('pemerintah') }}">Pemerintahan</a>
-                </div>
-            </section>
-
+    @if ($beranda)
+        <section class="hero-desa" @if ($hero_gambar) style="--hero-gambar: url('{{ $hero_gambar }}')" @endif>
+            <span class="tagline">Setia Membangun, Sejahtera Bersama</span>
+            <h1>Melayani warga dengan <b>cepat, transparan,</b> dan terbuka.</h1>
+            <p>Selamat datang di website resmi {{ $nama_desa_lengkap }}, {{ ucwords(setting('sebutan_kecamatan') . ' ' . $desa['nama_kecamatan']) }}, {{ ucwords(setting('sebutan_kabupaten') . ' ' . $desa['nama_kabupaten']) }}.</p>
+            <div class="tombol">
+                @if ((bool) setting('layanan_mandiri'))
+                    <a class="btn btn-terang" href="{{ site_url('layanan-mandiri') }}">Layanan Mandiri</a>
+                @endif
+                <a class="btn btn-garis" href="{{ site_url('pemerintah') }}">Pemerintahan</a>
+            </div>
             <div class="layanan-cepat">
                 @if ((bool) setting('layanan_mandiri'))
                     <a href="{{ site_url('layanan-mandiri') }}"><span class="ik"><i class="fa fa-file-text-o"></i></span><span>Layanan Mandiri<small>Surat &amp; administrasi</small></span></a>
@@ -35,8 +40,12 @@
                 <a href="{{ site_url('pemerintah') }}"><span class="ik"><i class="fa fa-users"></i></span><span>Pemerintahan<small>Perangkat {{ ucwords(setting('sebutan_desa')) }}</small></span></a>
                 <a href="{{ site_url('galeri') }}"><span class="ik"><i class="fa fa-picture-o"></i></span><span>Galeri<small>Foto kegiatan</small></span></a>
             </div>
-        @endif
+        </section>
+    @endif
+@endsection
 
+@section('content')
+    <div class="content_left" style="margin-bottom:10px;">
         <div class="archive_style_1">
             <div style="margin-top:10px;">
                 @if (!empty($teks_berjalan))
