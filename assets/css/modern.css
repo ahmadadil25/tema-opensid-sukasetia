@@ -492,6 +492,29 @@ h1, h2, h3, h4, h5, h6 {
 }
 .single_bottom_rightbar .slick_slider .single_iteam h2 a { color: #fff !important; }
 
+/* ---------- Perapihan v3: kartu berita (matikan float bawaan Natra) ---------- */
+.business_category_left {
+    float: none !important; display: block !important; width: 100% !important;
+    padding-top: 0 !important; margin-right: 0 !important;
+}
+.fashion_catgnav li { border-bottom: 0 !important; margin-bottom: 0 !important; width: 100%; }
+
+.kartu-berita { min-height: 190px; }
+.kartu-berita .teks {
+    flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px;
+}
+.kartu-berita .teks > * { float: none !important; width: auto !important; margin: 0 !important; }
+.kartu-berita .teks .label-utama { align-self: flex-start; }
+.kartu-berita .catg_titile { font-size: 20px; line-height: 1.3; }
+.kartu-berita .post_commentbox { border: 0 !important; padding: 0 !important; display: block; }
+.kartu-berita .ringkas {
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    color: #43526b; font-size: 14.5px; line-height: 1.6; text-align: left;
+}
+.kartu-berita .ringkas * { font-size: inherit !important; line-height: inherit !important; font-family: var(--font) !important; }
+.kartu-utama .ringkas { -webkit-line-clamp: 4; }
+.kartu-berita .foto { overflow: hidden; display: block; }
+
 /* ---------- Responsif ---------- */
 @media (max-width: 991px) {
     .layanan-cepat { grid-template-columns: repeat(2, 1fr); }
