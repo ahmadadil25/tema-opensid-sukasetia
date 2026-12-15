@@ -9,7 +9,7 @@
 
 <body onLoad="renderDate()">
     <a class="scrollToTop" href="#"><i class="fa fa-angle-up"></i></a>
-    <div class="container" style="background-color: #f6f6f6;">
+    <div class="container">
         <header id="header">
             @include('theme::partials.header')
         </header>

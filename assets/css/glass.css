@@ -1,0 +1,644 @@
+/* ==========================================================================
+   Tema Sukasetia - Glassmorphism
+   File ini DIMUAT PALING AKHIR (setelah style.min.css, custom.css dan
+   commons/style.blade.php) supaya menimpa tampilan Natra default.
+   Warna utama diambil dari pengaturan tema "Warna Dasar Tema" lewat
+   variabel --warna-dasar (di-set di resources/views/commons/style.blade.php).
+   ========================================================================== */
+
+:root {
+    --warna-dasar: #e64946;
+    --glass-bg: rgba(255, 255, 255, 0.42);
+    --glass-bg-strong: rgba(255, 255, 255, 0.62);
+    --glass-border: rgba(255, 255, 255, 0.55);
+    --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.14);
+    --glass-blur: blur(16px) saturate(160%);
+    --glass-radius: 16px;
+    --teks: #1f2937;
+    --teks-redup: #4b5563;
+}
+
+/* ---------- Latar belakang ---------- */
+html {
+    min-height: 100%;
+}
+
+body {
+    color: var(--teks) !important;
+    background-color: #eef1f9 !important;
+    background-image:
+        radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--warna-dasar) 38%, transparent) 0, transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(99, 179, 237, 0.45) 0, transparent 40%),
+        radial-gradient(circle at 70% 92%, rgba(167, 139, 250, 0.40) 0, transparent 42%),
+        radial-gradient(circle at 8% 85%, rgba(52, 211, 153, 0.32) 0, transparent 38%) !important;
+    background-attachment: fixed !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    min-height: 100vh;
+}
+
+a {
+    color: var(--warna-dasar);
+}
+
+a:hover,
+a:focus {
+    color: color-mix(in srgb, var(--warna-dasar) 70%, #000);
+}
+
+/* Container utama: template.blade.php memberi inline background #f6f6f6 */
+body > .container {
+    background: transparent !important;
+    padding-bottom: 10px;
+}
+
+/* ---------- Mixin kaca (dipakai ke banyak elemen) ---------- */
+.header_top,
+.content_left,
+.single_bottom_rightbar,
+.single_page_area,
+.single_page_content,
+.business_category_left,
+.box,
+.card,
+.info-box,
+.modal-content,
+.well,
+.panel,
+.dropdown-menu,
+.alert,
+.post_pagination,
+.contact_us,
+.our_office {
+    background: var(--glass-bg) !important;
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: var(--glass-radius);
+    box-shadow: var(--glass-shadow);
+}
+
+/* ---------- Header ---------- */
+#header {
+    margin-bottom: 8px;
+}
+
+.header_top {
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--glass-border) !important;
+}
+
+.top_nav li a,
+.top_nav li a font {
+    color: var(--teks) !important;
+}
+
+.top_nav li a:hover {
+    color: var(--warna-dasar) !important;
+}
+
+.tlClogo {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
+}
+
+/* ---------- Navbar ---------- */
+#navarea {
+    margin: 8px 0 14px;
+}
+
+.navbar-default {
+    background: var(--glass-bg-strong) !important;
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: var(--glass-radius) !important;
+    box-shadow: var(--glass-shadow);
+    margin-bottom: 0;
+}
+
+.navbar-default .navbar-nav > li > a {
+    color: var(--teks) !important;
+    font-weight: 600;
+    border-radius: 12px;
+    margin: 6px 2px;
+    padding: 9px 14px;
+    border: 0 !important;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.navbar-default .navbar-nav > li > a:hover,
+.navbar-default .navbar-nav > li > a:focus,
+.navbar-default .navbar-nav > .open > a,
+.navbar-default .navbar-nav > .open > a:hover,
+.navbar-default .navbar-nav > .open > a:focus,
+.navbar-default .navbar-nav > .active > a {
+    background: color-mix(in srgb, var(--warna-dasar) 88%, transparent) !important;
+    color: #fff !important;
+    border: 0 !important;
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--warna-dasar) 40%, transparent);
+}
+
+.navbar-default .navbar-toggle {
+    border-color: var(--glass-border);
+    background: var(--glass-bg);
+}
+
+.navbar-default .navbar-toggle .icon-bar {
+    background-color: var(--teks);
+}
+
+.navbar-default .navbar-toggle:hover,
+.navbar-default .navbar-toggle:focus {
+    background-color: var(--glass-bg-strong);
+}
+
+/* Dropdown (menu_head.blade.php punya inline style merah #E64946) */
+.navbar-nav > li > .dropdown-menu,
+.dropdown > .dropdown-menu > .dropdown > .dropdown-menu {
+    background: rgba(255, 255, 255, 0.78) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    backdrop-filter: blur(20px) saturate(170%);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 14px;
+    padding: 6px;
+    margin-top: 6px;
+    color: var(--teks) !important;
+    font-size: 14px;
+}
+
+.navbar-default .navbar-nav .open .dropdown-menu > li > a,
+.dropdown-menu > li > a {
+    color: var(--teks) !important;
+    border-radius: 10px;
+    padding: 8px 14px;
+}
+
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus {
+    background: color-mix(in srgb, var(--warna-dasar) 85%, transparent) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+    padding-left: 18px;
+}
+
+/* ---------- Area konten & sidebar ---------- */
+.content_left {
+    padding: 18px 20px;
+}
+
+.content_left .title_text {
+    background: transparent !important;
+}
+
+.business_category_left {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 14px;
+    background: var(--glass-bg-strong) !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.business_category_left:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 38px rgba(31, 38, 135, 0.2);
+}
+
+.catg_titile {
+    background: transparent !important;
+    border-left: 4px solid var(--warna-dasar);
+    padding-left: 10px;
+}
+
+.catg_titile a {
+    color: var(--teks) !important;
+}
+
+.catg_titile a:hover {
+    color: var(--warna-dasar) !important;
+}
+
+.post_commentbox,
+.post_commentbox span,
+span.meta_date {
+    color: var(--teks-redup) !important;
+}
+
+.single_bottom_rightbar {
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+
+.single_bottom_rightbar > h2 {
+    color: var(--teks) !important;
+    border-bottom: 2px solid color-mix(in srgb, var(--warna-dasar) 70%, transparent) !important;
+}
+
+.single_bottom_rightbar > h2:after {
+    background: var(--warna-dasar) !important;
+}
+
+.single_bottom_rightbar ul li a {
+    color: var(--teks);
+}
+
+.single_bottom_rightbar ul li a:hover,
+.single_bottom_rightbar ul li > a:hover {
+    color: var(--warna-dasar) !important;
+}
+
+.single_page_area {
+    padding: 18px 22px 25px;
+}
+
+.single_page_area > h2 {
+    color: var(--teks) !important;
+    border-left: 5px solid var(--warna-dasar) !important;
+}
+
+.single_page_content {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+/* Jam */
+#jam,
+#jam b,
+#jam .white {
+    color: #fff !important;
+}
+
+#jam {
+    background: color-mix(in srgb, var(--warna-dasar) 80%, transparent) !important;
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: var(--glass-radius);
+    box-shadow: var(--glass-shadow);
+    padding: 10px;
+    margin-bottom: 14px;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    background: var(--glass-bg-strong) !important;
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 12px !important;
+}
+
+.breadcrumb li a,
+.breadcrumb > li + li:before,
+.breadcrumb > .active {
+    color: var(--teks) !important;
+}
+
+.breadcrumb li a:hover {
+    color: var(--warna-dasar) !important;
+}
+
+/* ---------- Slider & gambar ---------- */
+.slick_slider,
+.cycle-slideshow {
+    border-radius: var(--glass-radius);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+.textgambar {
+    background: rgba(255, 255, 255, 0.55) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 10px !important;
+    opacity: 1 !important;
+    color: var(--teks) !important;
+}
+
+.slick-prev,
+.slick-next {
+    background: color-mix(in srgb, var(--warna-dasar) 75%, transparent) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-radius: 50%;
+}
+
+.img-thumbnail {
+    background: var(--glass-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 14px rgba(31, 38, 135, 0.12);
+}
+
+/* ---------- Tombol ---------- */
+.btn {
+    border-radius: 12px;
+    border-width: 1px;
+    font-weight: 600;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: color-mix(in srgb, var(--warna-dasar) 88%, transparent) !important;
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--warna-dasar) 35%, transparent);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background: var(--warna-dasar) !important;
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--warna-dasar) 45%, transparent);
+}
+
+.btn-success {
+    background: rgba(34, 160, 107, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+    box-shadow: 0 4px 14px rgba(34, 160, 107, 0.3);
+}
+
+.btn-info {
+    background: rgba(14, 165, 233, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+}
+
+.btn-default {
+    background: var(--glass-bg-strong) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--teks) !important;
+}
+
+/* ---------- Form ---------- */
+.form-control,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+    background: rgba(255, 255, 255, 0.55) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 12px !important;
+    color: var(--teks) !important;
+    box-shadow: inset 0 1px 3px rgba(31, 38, 135, 0.08);
+}
+
+.form-control:focus {
+    border-color: var(--warna-dasar) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--warna-dasar) 25%, transparent) !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+}
+
+::placeholder {
+    color: var(--teks-redup);
+    opacity: 0.8;
+}
+
+/* ---------- Tab, pagination, label ---------- */
+.nav-tabs {
+    border-bottom: 1px solid var(--glass-border) !important;
+}
+
+.nav-tabs > li > a {
+    border-radius: 10px 10px 0 0;
+    color: var(--teks);
+}
+
+.nav-tabs > li.active > a,
+.nav-tabs > li.active > a:focus,
+.nav-tabs > li.active > a:hover {
+    background: var(--glass-bg-strong) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-bottom-color: transparent !important;
+    color: var(--warna-dasar) !important;
+}
+
+.nav-tabs > li > a:hover {
+    background: color-mix(in srgb, var(--warna-dasar) 85%, transparent) !important;
+    color: #fff !important;
+}
+
+.pagination > li > a,
+.pagination > li > span,
+.pagination_area ul li a,
+.page-link {
+    background: var(--glass-bg-strong) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--warna-dasar) !important;
+    border-radius: 10px !important;
+    margin: 0 2px;
+}
+
+.pagination > .active > a,
+.pagination > .active > span,
+.pagination > li > a:hover,
+.pagination_area ul li a:hover,
+.page-item.active .page-link {
+    background: var(--warna-dasar) !important;
+    color: #fff !important;
+}
+
+.labels_nav li a {
+    background: var(--glass-bg) !important;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    color: var(--teks);
+}
+
+.labels_nav li a:hover {
+    background: var(--warna-dasar) !important;
+    color: #fff;
+}
+
+/* ---------- Tabel & DataTables ---------- */
+.table,
+.table-bordered,
+.table-striped,
+table.dataTable {
+    background: transparent !important;
+    color: var(--teks);
+}
+
+.table-bordered,
+.table-bordered > thead > tr > th,
+.table-bordered > tbody > tr > td,
+.table-bordered > tbody > tr > th {
+    border-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+.table-hover > tbody > tr:hover {
+    background-color: color-mix(in srgb, var(--warna-dasar) 12%, rgba(255, 255, 255, 0.4)) !important;
+}
+
+.table.dataTable thead th,
+.table > thead > tr > th {
+    background: rgba(255, 255, 255, 0.55) !important;
+    color: var(--teks);
+}
+
+.data-case-container {
+    background: var(--glass-bg) !important;
+    border-radius: 12px;
+}
+
+.bg-gray,
+.bg-navy {
+    background: var(--glass-bg-strong) !important;
+    color: var(--teks) !important;
+}
+
+/* ---------- Modal ---------- */
+.modal-content {
+    background: rgba(255, 255, 255, 0.78) !important;
+}
+
+.modal-backdrop.in {
+    opacity: 0.35;
+}
+
+/* ---------- Footer ---------- */
+#footer {
+    border-top: 0 !important;
+    margin-top: 30px;
+    background: transparent;
+}
+
+.footer_top {
+    background: rgba(30, 41, 59, 0.55) !important;
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    color: #f1f5f9;
+}
+
+.footer_top h2,
+.single_footer_top > h2,
+.footer_top p {
+    color: #f8fafc !important;
+}
+
+.footer_top a {
+    color: #e2e8f0;
+}
+
+.footer_top a:hover {
+    color: #fff;
+}
+
+.footer_bottom {
+    background: rgba(15, 23, 42, 0.7) !important;
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e2e8f0;
+}
+
+.footer_bottom a {
+    color: #fff;
+}
+
+#footer .col-md-12 h2,
+#footer .col-md-12 hr {
+    color: var(--teks);
+}
+
+/* Tombol kembali ke atas */
+.scrollToTop {
+    background: color-mix(in srgb, var(--warna-dasar) 85%, transparent) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    border-radius: 50%;
+    color: #fff !important;
+    box-shadow: var(--glass-shadow);
+}
+
+/* ---------- Scrollbar tipis ---------- */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--warna-dasar) 55%, transparent);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ---------- Fallback & aksesibilitas ---------- */
+/* Browser tanpa backdrop-filter: pakai panel lebih pekat agar teks tetap terbaca */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root {
+        --glass-bg: rgba(255, 255, 255, 0.88);
+        --glass-bg-strong: rgba(255, 255, 255, 0.94);
+    }
+
+    .footer_top {
+        background: #334155 !important;
+    }
+
+    .footer_bottom {
+        background: #1e293b !important;
+    }
+}
+
+/* Pengguna yang meminta transparansi dikurangi */
+@media (prefers-reduced-transparency: reduce) {
+    :root {
+        --glass-bg: rgba(255, 255, 255, 0.92);
+        --glass-bg-strong: rgba(255, 255, 255, 0.97);
+        --glass-blur: none;
+    }
+}
+
+/* HP: blur lebih ringan supaya tidak berat */
+@media (max-width: 767px) {
+    :root {
+        --glass-blur: blur(10px) saturate(150%);
+        --glass-radius: 12px;
+    }
+
+    .content_left,
+    .single_page_area {
+        padding: 12px;
+    }
+
+    .header_top {
+        padding: 6px 10px;
+    }
+
+    body {
+        background-attachment: scroll !important;
+    }
+}
+
+@media print {
+    body {
+        background: #fff !important;
+    }
+
+    * {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        box-shadow: none !important;
+    }
+}
