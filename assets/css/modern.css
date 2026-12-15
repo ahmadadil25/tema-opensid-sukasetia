@@ -432,3 +432,37 @@ table.dataTable tbody tr { background: transparent; }
     body { background: #fff !important; color: #000 !important; }
     .zona-atas, #footer, .scrollToTop { display: none !important; }
 }
+
+/* ==========================================================================
+   Beranda v5 — tanpa hero. Setelah menu langsung: slider + berita utama
+   berdampingan, lalu grid artikel 3 kolom.
+   ========================================================================== */
+.teks-berjalan-wrap { margin: 0 0 16px; padding: 8px 16px; border-radius: 999px; background: var(--perm); border: 1px solid var(--garis); color: var(--teks); overflow: hidden; }
+.beranda-atas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-bottom: 8px; align-items: stretch; }
+.beranda-atas.dua-kolom { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+.beranda-atas > * { min-width: 0; }
+.beranda-atas > script { display: none; }
+.beranda-atas .slick_slider .single_iteam > img, .beranda-atas .slick_slider .single_iteam img.tlClogo { height: 380px; }
+/* berita utama jadi kartu tegak di sebelah slider */
+.beranda-atas .business_category_left.lebar .kartu-berita { flex-direction: column; }
+.beranda-atas .business_category_left.lebar .kartu-berita .foto { width: auto; min-height: 0; aspect-ratio: 16 / 9; margin: 10px 10px 0; }
+.beranda-atas .business_category_left.lebar .teks { padding: 16px 20px 20px; justify-content: flex-start; }
+.beranda-atas .business_category_left.lebar .catg_titile { font-size: 21px; -webkit-line-clamp: 3; }
+.beranda-atas .business_category_left.lebar .ringkas { font-size: 14px; -webkit-line-clamp: 3; }
+/* grid artikel 3 kolom */
+.archive_style_1.grid-artikel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-artikel .kartu-berita .teks { padding: 14px 16px 18px; }
+.grid-artikel .catg_titile { font-size: 16.5px; -webkit-line-clamp: 3; }
+.grid-artikel .kartu-berita .ringkas { font-size: 13.5px; -webkit-line-clamp: 2; }
+.grid-artikel span.meta_date i { margin-left: 8px; }
+.content_bottom > .row.tata-utama { grid-template-columns: minmax(0, 1fr) 300px; }
+@media (max-width: 1199px) { .archive_style_1.grid-artikel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 991px) {
+    .beranda-atas.dua-kolom { grid-template-columns: minmax(0, 1fr); }
+    .beranda-atas .slick_slider .single_iteam > img, .beranda-atas .slick_slider .single_iteam img.tlClogo { height: 300px; }
+}
+@media (max-width: 767px) {
+    .archive_style_1.grid-artikel { grid-template-columns: minmax(0, 1fr); }
+    .beranda-atas .slick_slider .single_iteam > img, .beranda-atas .slick_slider .single_iteam img.tlClogo { height: 210px; }
+    .teks-berjalan-wrap { border-radius: 18px; }
+}
