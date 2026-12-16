@@ -71,14 +71,15 @@ jQuery(document).ready(function ($) {
     }
   });
   //Click event to scroll to top
-  $(".scrollToTop").click(function () {
-    $("html, body").animate(
-      {
-        scrollTop: 0,
-      },
-      800,
-    );
-    return false;
+  $(".scrollToTop").on("click", function (e) {
+    e.preventDefault();
+    // Gulir native: animasi jQuery html,body tidak jalan di sebagian
+    // browser HP (laporan Ahmad tombol diketuk tidak kembali ke atas).
+    if ("scrollBehavior" in document.documentElement.style) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      window.scrollTo(0, 0);
+    }
   });
 });
 
