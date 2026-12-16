@@ -9,7 +9,7 @@
             <div class="sholat-berikutnya"><span id="nama-berikutnya">Memuat jadwal…</span><strong id="jam-berikutnya">--.--</strong><span id="hitung-mundur"></span></div>
             <div class="daftar-sholat" id="daftar-sholat"></div>
             <p class="catatan-kartu" id="imsak-terbit"></p>
-            <div class="siluet-masjid" aria-hidden="true"><span></span></div>
+            <svg class="siluet-masjid-svg" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V52h70V34l8-14 8 14v18h84V48c0-18 18-24 42-34 24-10 38-20 42-34 4 14 18 24 42 34 24 10 42 16 42 34v4h84V34l8-14 8 14v18h70v18z"/></svg>
             <p class="catatan-kartu">Desa Sukasetia dan sekitarnya · kriteria Kemenag RI · Ashar Syafi'i</p>
         </article>
         <article class="kartu-cuaca">
