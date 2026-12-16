@@ -887,3 +887,5 @@ html, body { overflow-x: clip !important; max-width: 100%; }
 .kartu-cuaca h3 { color: #17324a !important; }
 .cuaca-utama strong { white-space: nowrap; }
 .chip-cuaca span:empty { display: none; }
+.cuaca-utama i { font-size: 48px; color: #f59e0b; }
+.item-cuaca i { display: block; font-size: 30px; color: #f59e0b; margin: 6px auto; }

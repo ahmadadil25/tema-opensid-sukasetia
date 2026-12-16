@@ -14,7 +14,7 @@
         <article class="kartu-cuaca">
             <div class="kartu-atas"><h3><i class="fa fa-cloud"></i> Cuaca Sukasetia</h3><span class="lencana-bmkg">Prakiraan BMKG</span></div>
             <p class="lokasi-cuaca">Desa Sukasetia, Kec. Cisayong</p>
-            <div class="cuaca-utama"><img id="ikon-cuaca" alt="" hidden><strong id="suhu-cuaca">--°</strong><span id="kondisi-cuaca">Memuat cuaca…</span></div>
+            <div class="cuaca-utama"><i id="ikon-cuaca" class="fa fa-cloud"></i><strong id="suhu-cuaca">--°</strong><span id="kondisi-cuaca">Memuat cuaca…</span></div>
             <p id="hujan-berikutnya"></p>
             <div class="chip-cuaca"><span id="lembap-cuaca"></span><span id="angin-cuaca"></span></div>
             <div class="strip-cuaca" id="strip-cuaca"></div>
@@ -59,6 +59,7 @@
             perbarui(); setInterval(perbarui, 1000);
         })
         .catch(function () { document.getElementById('nama-berikutnya').textContent = 'Jadwal sholat belum dapat dimuat'; });
+    function ikonCuaca(kondisi) { if (/petir/i.test(kondisi)) return 'fa-bolt'; if (/hujan/i.test(kondisi)) return 'fa-umbrella'; if (/cerah/i.test(kondisi)) return 'fa-sun-o'; return 'fa-cloud'; }
     fetch('https://www.bmkg.go.id/publik/cuaca/32.06.32.2009')
         .then(function (r) { return r.json(); })
         .then(function (hasil) {
@@ -69,7 +70,7 @@
             var tampil = semua.slice(mulai, mulai + 8), pertama = tampil[0];
             document.getElementById('suhu-cuaca').textContent = pertama.t + '°';
             document.getElementById('kondisi-cuaca').textContent = pertama.weather_desc;
-            var ikon = document.getElementById('ikon-cuaca'); ikon.src = encodeURI(pertama.image); ikon.alt = pertama.weather_desc; ikon.hidden = false;
+            document.getElementById('ikon-cuaca').className = 'fa ' + ikonCuaca(pertama.weather_desc);
             document.getElementById('lembap-cuaca').textContent = 'Lembap ' + pertama.hu + '%';
             document.getElementById('angin-cuaca').textContent = 'Angin ' + String(Math.round(pertama.ws * 3.6 * 10) / 10).replace('.', ',') + ' km/j';
             var hujan = tampil.slice(1).filter(function (slot) { return slot.tp > 0; })[0];
@@ -77,9 +78,9 @@
             var strip = document.getElementById('strip-cuaca');
             tampil.forEach(function (slot, i) {
                 var item = document.createElement('div'); item.className = 'item-cuaca';
-                item.innerHTML = '<span></span><img alt=""><strong></strong><small></small><em></em>';
+                item.innerHTML = '<span></span><i></i><strong></strong><small></small><em></em>';
                 item.querySelector('span').textContent = i === 0 ? 'Kini' : slot.local_datetime.slice(11, 16).replace(':', '.');
-                var gambar = item.querySelector('img'); gambar.src = encodeURI(slot.image); gambar.alt = slot.weather_desc;
+                item.querySelector('i').className = 'fa ' + ikonCuaca(slot.weather_desc);
                 item.querySelector('strong').textContent = slot.t + '°'; item.querySelector('small').textContent = slot.weather_desc;
                 item.querySelector('em').textContent = String(slot.tp).replace('.', ',') + ' mm'; strip.appendChild(item);
             });
