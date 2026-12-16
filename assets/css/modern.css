@@ -851,3 +851,36 @@ html, body { overflow-x: clip !important; max-width: 100%; }
 @media (max-width: 767px) {
     .navbar-collapse { border-top: none !important; box-shadow: none !important; }
 }
+.hari-ini { margin: 22px 0; }
+.hari-ini-judul h2 { margin: 0 0 4px; color: #fff; }
+.hari-ini-judul p { margin: 0 0 14px; color: rgba(255,255,255,.72); }
+.hari-ini-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.kartu-sholat, .kartu-cuaca { border-radius: 18px; padding: 20px; overflow: hidden; }
+.kartu-sholat { background: linear-gradient(145deg, #25164f, #71305f 58%, #c65d3b); color: #fff; }
+.kartu-cuaca { background: rgba(255,255,255,.96); color: #17324a; }
+.kartu-atas { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.kartu-atas h3 { margin: 0; font-size: 21px; }
+.tanggal-sholat { display: flex; flex-direction: column; text-align: right; font-size: 13px; }
+.sholat-berikutnya { text-align: center; margin: 18px 0; }
+.sholat-berikutnya strong { display: block; font-size: 48px; line-height: 1.1; }
+.daftar-sholat { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+.kotak-sholat { background: rgba(255,255,255,.14); border-radius: 12px; padding: 10px 3px; text-align: center; }
+.kotak-sholat span, .kotak-sholat strong { display: block; }
+.kotak-sholat span { font-size: 12px; }
+.kotak-sholat.aktif { background: #fff; color: #4b245d; }
+.catatan-kartu { margin: 12px 0 0; font-size: 12px; opacity: .82; }
+.lencana-bmkg { background: #e4f3ff; color: #075985; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.lokasi-cuaca { margin: 4px 0 8px; color: #5b7183; }
+.cuaca-utama { display: flex; align-items: center; gap: 12px; }
+.cuaca-utama img { width: 58px; height: 58px; }
+.cuaca-utama strong { font-size: 52px; line-height: 1; }
+.cuaca-utama span { font-size: 19px; font-weight: 700; }
+.chip-cuaca { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.chip-cuaca span { background: #eef5fa; border-radius: 999px; padding: 6px 11px; }
+.strip-cuaca { display: flex; gap: 9px; overflow-x: auto; padding-bottom: 8px; }
+.item-cuaca { min-width: 82px; background: #f4f8fb; border-radius: 13px; padding: 10px 6px; text-align: center; }
+.item-cuaca span, .item-cuaca strong, .item-cuaca small, .item-cuaca em { display: block; }
+.item-cuaca img { width: 38px; height: 38px; margin: 4px auto; }
+.item-cuaca small { min-height: 30px; }
+.item-cuaca em { color: #0878b8; font-style: normal; font-size: 12px; }
+@media (min-width: 992px) { .hari-ini-grid { grid-template-columns: 1fr 1fr; } }

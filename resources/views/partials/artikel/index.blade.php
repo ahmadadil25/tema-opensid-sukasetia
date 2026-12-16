@@ -62,6 +62,9 @@
                 @endif
             </div>
         @endif
+        @if ($beranda)
+            @include('theme::partials.hari-ini')
+        @endif
         @if (setting('covid_data'))
             @include('theme::partials.corona-widget')
         @endif
