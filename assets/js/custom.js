@@ -1,13 +1,53 @@
 jQuery(document).ready(function ($) {
-  // for hover dropdown menu
+  // Menu desktop: submenu tampil saat hover.
+  // Menu HP (<=767px): ketuk menu induk membuka/menutup submenu saja
+  // (tidak langsung pindah halaman), satu submenu terbuka, submenu
+  // mendorong item di bawahnya. Halaman induk tetap terjangkau lewat
+  // item submenu pertamanya.
+  var $menuInduk = $("ul.nav li.dropdown").filter(function () {
+    return $(this).children(".dropdown-menu").length > 0;
+  });
+  $menuInduk.children("a").each(function () {
+    $(this)
+      .attr("aria-haspopup", "true")
+      .attr("aria-expanded", "false")
+      .append('<i class="fa fa-chevron-down caret-submenu" aria-hidden="true"></i>');
+  });
   $("ul.nav li.dropdown").hover(
     function () {
-      $(this).find(".dropdown-menu").stop(true, true).delay(200).fadeIn(200);
+      if (window.innerWidth > 767) {
+        $(this).find(".dropdown-menu").stop(true, true).delay(200).fadeIn(200);
+      }
     },
     function () {
-      $(this).find(".dropdown-menu").stop(true, true).delay(200).fadeOut(200);
+      if (window.innerWidth > 767) {
+        $(this).find(".dropdown-menu").stop(true, true).delay(200).fadeOut(200);
+      }
     },
   );
+  $menuInduk.children("a").on("click", function (e) {
+    if (window.innerWidth > 767) {
+      return;
+    }
+    e.preventDefault();
+    var $li = $(this).parent("li");
+    var akanDibuka = !$li.hasClass("open");
+    $menuInduk.removeClass("open").children("a").attr("aria-expanded", "false");
+    if (akanDibuka) {
+      $li.addClass("open");
+      $(this).attr("aria-expanded", "true");
+    }
+  });
+  $(document).on("click", function (e) {
+    if (window.innerWidth <= 767 && !$(e.target).closest("ul.nav").length) {
+      $menuInduk.removeClass("open").children("a").attr("aria-expanded", "false");
+    }
+  });
+  $(document).on("keydown", function (e) {
+    if (e.key === "Escape" || e.keyCode === 27) {
+      $menuInduk.removeClass("open").children("a").attr("aria-expanded", "false");
+    }
+  });
   // slick slider call
   $(".slick_slider").slick({
     dots: true,

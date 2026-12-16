@@ -474,3 +474,184 @@ table.dataTable tbody tr { background: transparent; }
 .beranda-atas .slick_slider .textgambar { top: auto; left: 0; }
 @media (max-width: 991px) { .beranda-atas .slick_slider .single_iteam > img, .beranda-atas .slick_slider .single_iteam img.tlClogo { height: 300px; } }
 @media (max-width: 767px) { .beranda-atas .slick_slider .single_iteam > img, .beranda-atas .slick_slider .single_iteam img.tlClogo { height: 210px; } }
+
+/* ==========================================================================
+   Perbaikan audit 16 Des 2026 — menimpa sisa gaya Natra/inti yang masih
+   bocor (panel putih, judul tak terbaca, float lama) dan merapikan HP.
+   Blok ini sengaja di paling akhir; aturan v5.2 di atas tidak diubah.
+   ========================================================================== */
+
+/* Geser horizontal & margin negatif ganda header mobile (dulu hanya
+   pengaman nginx preview, sekarang permanen di tema) */
+html, body { overflow-x: clip; }
+.navbar-header .row.visible-xs { margin-left: 0; margin-right: 0; }
+.navbar-header .row.visible-xs > [class*="col-"] { padding-left: 8px; padding-right: 8px; }
+img, video, iframe { max-width: 100%; }
+
+/* Panel halaman dalam: paksa gelap, termasuk .box-body/.panel dari inti */
+#contentwrapper, .web, .content-wrapper, .content_left,
+.box, .box-primary, .box-body, .panel, .panel-body, .panel-heading,
+.well, .single_page_area, .grid, .col {
+    background-color: var(--perm) !important;
+    color: var(--teks) !important;
+}
+#contentwrapper, .web, .content-wrapper, .content_left { background-color: transparent !important; }
+.box-body, .panel-body { border-radius: inherit; }
+.single_category h2 { padding-left: 6px; }
+.single_category h2 .title_text, .single_category h2 .title_text a { color: var(--judul) !important; background: none !important; }
+.single_category h2 .title_text a:hover { color: var(--aksen) !important; }
+
+/* Judul kartu artikel: buang float/height lama Natra yang menyembunyikan
+   judul (gelap di atas gelap) dan membuat angka komentar turun sendiri */
+.catg_titile, .kartu-berita .catg_titile {
+    float: none !important; height: auto !important; width: auto !important;
+    color: var(--judul) !important;
+}
+.catg_titile a { float: none !important; display: inline; color: var(--judul) !important; background: none !important; }
+.catg_titile a:hover, .catg_titile a:focus { color: var(--aksen) !important; background: none !important; }
+.post_commentbox {
+    float: none !important; display: flex; flex-wrap: wrap; align-items: center;
+    gap: 4px 10px; width: auto !important; border-bottom: 0 !important; padding-left: 0 !important;
+}
+.post_commentbox .meta_date { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; white-space: normal; }
+.post_commentbox .meta_date i { margin: 0 2px 0 8px; }
+.post_commentbox .meta_date i:first-child { margin-left: 0; }
+.post_commentbox .fb-like { margin-left: auto; }
+
+/* Tabel dalam artikel: padding, selebar panel, geser horizontal di HP */
+.single_page_content table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+.single_page_content th, .single_page_content td { padding: 8px 12px !important; vertical-align: top; }
+.single_page_content thead th, .single_page_content tr:first-child th,
+.single_page_content tr:first-child td { background: var(--perm-2) !important; color: var(--judul) !important; font-weight: 600; }
+.single_page_content blockquote {
+    border: 1px solid rgba(61, 220, 151, .35) !important;
+    border-left: 4px solid var(--aksen) !important;
+}
+
+/* Pemerintah: grid kartu rapi, 2 kolom di HP */
+#pemerintah-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; margin: 0; }
+#pemerintah-list .row-pemerintah { float: none; width: auto; padding: 0 !important; }
+.card-pemerintah .image-pemerintah { border-radius: 16px !important; margin: 0 auto 10px; display: block; }
+.card-pemerintah b { color: var(--judul) !important; }
+.card-pemerintah .media-sosial:empty { display: none; }
+
+/* Galeri: grid kartu, label terbaca, jarak antar foto */
+#galeri-list {
+    float: none; width: auto; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;
+}
+#galeri-list .galeri-kartu {
+    display: block; height: 100%; overflow: hidden; border-radius: var(--radius);
+    background: var(--perm); border: 1px solid var(--garis); box-shadow: var(--bayangan);
+    transition: border-color .2s;
+}
+#galeri-list .galeri-kartu:hover { border-color: var(--aksen); }
+#galeri-list .galeri-kartu img {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin: 0;
+}
+#galeri-list .galeri-label {
+    margin: 0; padding: 12px 16px; text-align: center; font-weight: 600;
+    color: var(--judul) !important; line-height: 1.4;
+}
+#galeri-list .alert { grid-column: 1 / -1; }
+
+/* Pagination: tombol selalu terlihat di tema gelap */
+#pagination-container { color: var(--redup); clear: both; }
+#pagination-info { color: var(--redup) !important; }
+#pagination-list, #pagination-list .pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 8px 0; padding: 0; }
+#pagination-list .pagination > li > a, #pagination-list > li > a {
+    display: inline-block; min-width: 42px; text-align: center;
+    background: rgba(255, 255, 255, .06) !important; color: var(--teks) !important;
+    border: 1px solid var(--garis-kuat) !important; border-radius: 999px !important; padding: 8px 14px;
+}
+#pagination-list .pagination > li > a:hover { border-color: var(--aksen) !important; color: var(--aksen) !important; }
+#pagination-list .pagination > li.active > a { background: var(--aksen) !important; color: var(--gelap) !important; border-color: var(--aksen) !important; }
+
+/* Arsip: tabel dalam wadah geser, judul boleh membungkus */
+.single_page_area .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--garis); border-radius: 16px; }
+#arsip-artikel { min-width: 560px; margin: 0; }
+#arsip-artikel td, #arsip-artikel th { white-space: normal !important; padding: 10px 12px !important; vertical-align: top; }
+#arsip-artikel td:nth-child(3) { min-width: 220px; }
+#arsip-artikel a { color: var(--judul); }
+#arsip-artikel a:hover { color: var(--aksen); }
+.dataTables_wrapper .dataTables_filter input, .dataTables_wrapper .dataTables_length select {
+    background: rgba(255, 255, 255, .05); border: 1px solid var(--garis-kuat); border-radius: 10px; color: #fff; padding: 6px 10px;
+}
+
+/* Pengaduan: toolbar menumpuk rapi di HP, daftar gelap */
+.toolbar-pengaduan { width: 100%; border-collapse: separate; border-spacing: 0; }
+#pengaduan-list .list-group-item { background: var(--perm) !important; color: var(--teks) !important; border-color: var(--garis) !important; }
+#pengaduan-list .list-group-item:hover { background: var(--perm-2) !important; }
+#pengaduan-list h4 { color: var(--judul) !important; }
+.support-content-comment { background: var(--perm-2) !important; border-top: 1px solid var(--garis) !important; color: var(--teks); }
+.modal-header.bg-blue { background: var(--perm-2) !important; color: var(--judul); border-bottom: 1px solid var(--garis); }
+
+/* SOTK: daftar vertikal berkelompok di HP, bagan di desktop */
+#sotk-mobile { display: none; }
+.sotk-grup { margin: 0 0 22px; }
+.sotk-grup > h3 { font-size: 16px; margin: 0 0 10px; color: var(--aksen); text-transform: uppercase; letter-spacing: .06em; }
+.sotk-kartu {
+    display: flex; align-items: center; gap: 14px; padding: 12px 16px; margin-bottom: 10px;
+    background: var(--perm-2); border: 1px solid var(--garis); border-radius: 16px;
+}
+.sotk-kartu img { flex: none; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: top; background: var(--perm); }
+.sotk-kartu .sotk-ikon {
+    flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--aksen-latar); color: var(--aksen); font-size: 20px;
+}
+.sotk-kartu b { display: block; color: var(--judul); line-height: 1.35; }
+.sotk-kartu small { display: block; color: var(--redup); font-size: 13px; }
+
+/* Footer: ikon sosmed font-awesome, ikon statistik lebih besar,
+   ruang bawah supaya tombol kembali-ke-atas tidak menutupi copyright */
+.footer-sosmed a { color: var(--teks); font-size: 19px; }
+.footer-sosmed a:hover { color: var(--gelap); }
+.grid-statistik img { width: 72px; height: 72px; }
+.grid-statistik a { color: var(--judul) !important; }
+.footer_bottom { padding-bottom: 84px; }
+.scrollToTop {
+    width: 46px; height: 46px; line-height: 46px; font-size: 24px;
+    right: 16px; bottom: 16px; z-index: 1001; opacity: .92;
+}
+
+/* Peta lokasi: sudut membulat, kontrol terbaca */
+#map_canvas { border-radius: 14px; overflow: hidden; z-index: 0; }
+.leaflet-container { font-family: var(--font); }
+
+/* Menu HP: submenu ketuk buka/tutup (JS di custom.js), mendorong item
+   di bawahnya, caret penanda */
+.navbar-nav .caret-submenu { margin-left: 8px; font-size: 12px; transition: transform .2s; }
+.navbar-nav li.open > a .caret-submenu { transform: rotate(180deg); }
+
+@media (max-width: 767px) {
+    body { background-attachment: scroll !important; }
+    .navbar-default {
+        -webkit-backdrop-filter: none; backdrop-filter: none;
+        background: rgba(14, 31, 23, .97) !important;
+    }
+    .navbar-collapse { border-top: 1px solid var(--garis); box-shadow: none; max-height: none; }
+    .navbar-nav { margin: 6px 0; }
+    .navbar-nav > li > .dropdown-menu, .navbar-nav .dropdown-menu {
+        position: static !important; float: none; width: auto; margin: 2px 0 8px;
+        box-shadow: none; visibility: visible !important; opacity: 1 !important;
+        display: none;
+    }
+    .navbar-nav > li.open > .dropdown-menu, .navbar-nav li.open > .dropdown-menu { display: block; }
+    .dropdown > .dropdown-menu > .dropdown > .dropdown-menu { position: static !important; left: auto; }
+    .dropdown-menu > li > a { padding: 11px 16px; white-space: normal; }
+    #pemerintah-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    #galeri-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    #galeri-list .galeri-label { padding: 10px; font-size: 13.5px; }
+    .single_page_content table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .toolbar-pengaduan, .toolbar-pengaduan tbody, .toolbar-pengaduan tr, .toolbar-pengaduan td {
+        display: block; width: 100% !important; padding: 0 0 10px !important;
+    }
+    .toolbar-pengaduan .btn, .toolbar-pengaduan .form-control { width: 100%; }
+    #sotk-mobile { display: block; }
+    .sotk-desktop { display: none; }
+    .single_category h2 { font-size: 23px; }
+    .footer_top { padding: 40px 0 20px; }
+}
+@media (max-width: 420px) {
+    #galeri-list { grid-template-columns: minmax(0, 1fr); }
+}

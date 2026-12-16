@@ -56,10 +56,27 @@
                         <img src="{{ asset('assets/images/bsre.png?v', false) }}" alt="Bsre" class="img-responsive" style="width: 185px; margin-bottom: 12px;" />
                     @endif
                     <div class="footer-sosmed">
+                        @php
+                            $ikon_sosmed = [
+                                'facebook' => 'fa-facebook', 'instagram' => 'fa-instagram',
+                                'youtube' => 'fa-youtube-play', 'twitter' => 'fa-twitter',
+                                'telegram' => 'fa-telegram', 'whatsapp' => 'fa-whatsapp',
+                                'tiktok' => 'fa-music', 'email' => 'fa-envelope',
+                            ];
+                        @endphp
                         @foreach ($sosmed as $data)
                             @if (!empty($data['link']))
-                                <a href="{{ $data['link'] }}" rel="noopener noreferrer" target="_blank" title="{{ $data['nama'] }}">
-                                    <img src="{{ $data['icon'] }}" alt="{{ $data['nama'] }}" />
+                                @php
+                                    $ikon = 'fa-share-alt';
+                                    foreach ($ikon_sosmed as $kunci => $kelas) {
+                                        if (stripos($data['nama'], $kunci) !== false) {
+                                            $ikon = $kelas;
+                                            break;
+                                        }
+                                    }
+                                @endphp
+                                <a href="{{ $data['link'] }}" rel="noopener noreferrer" target="_blank" title="{{ $data['nama'] }}" aria-label="{{ $data['nama'] }}">
+                                    <i class="fa {{ $ikon }}"></i>
                                 </a>
                             @endif
                         @endforeach

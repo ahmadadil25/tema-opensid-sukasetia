@@ -59,6 +59,8 @@ function initPagination(data) {
 
         paginationList.html(paginationListHTML);
     } else {
+        paginationContainer.hide();
         paginationInfo.empty();
+        paginationList.empty();
     }
 }

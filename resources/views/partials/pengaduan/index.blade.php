@@ -362,7 +362,7 @@
     <div class="row">
         <div class="col-md-12">
 
-            <table style="width: -webkit-fill-available">
+            <table class="toolbar-pengaduan">
                 <tr>
                     <td style="padding-right: 5px"><button type="button" class="btn btn-success btn-block" data-toggle="modal" data-target="#newpengaduan">Formulir Pengaduan</button></td>
                     <td style="width: 20%; padding-right: 5px">
