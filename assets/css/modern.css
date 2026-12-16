@@ -813,3 +813,13 @@ img, video, iframe { max-width: 100%; }
     .navbar-nav > li.dropdown:hover > .dropdown-menu,
     .navbar-nav > li.open > .dropdown-menu { display: block; }
 }
+
+/* Tombol kembali-ke-atas di HP lebih kecil dan mepet tepi supaya
+   tidak menutupi kartu Artikel Terkini */
+@media (max-width: 767px) {
+    .scrollToTop {
+        width: 40px; height: 40px; line-height: 40px; font-size: 20px;
+        right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        opacity: .88;
+    }
+}
