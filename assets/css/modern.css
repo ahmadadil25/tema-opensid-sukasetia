@@ -794,3 +794,10 @@ img, video, iframe { max-width: 100%; }
     .single_page_content table { font-size: 12.5px; }
     .single_page_content th, .single_page_content td { padding: 5px 5px !important; }
 }
+
+/* Submenu HP: paksa tertutup saat tidak .open, menimpa display inline
+   dari fadeIn hover yang membuat submenu tidak bisa ditutup lagi */
+@media (max-width: 767px) {
+    .navbar-nav > li > .dropdown-menu, .navbar-nav .dropdown-menu { display: none !important; }
+    .navbar-nav > li.open > .dropdown-menu, .navbar-nav li.open > .dropdown-menu { display: block !important; }
+}

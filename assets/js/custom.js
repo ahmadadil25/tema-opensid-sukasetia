@@ -8,6 +8,9 @@ jQuery(document).ready(function ($) {
     return $(this).children(".dropdown-menu").length > 0;
   });
   $menuInduk.children("a").each(function () {
+    // Lepas toggle Bootstrap: handler di bawah yang mengatur buka/tutup,
+    // kalau keduanya jalan submenu tidak bisa ditutup lagi di HP.
+    $(this).removeAttr("data-toggle");
     $(this)
       .attr("aria-haspopup", "true")
       .attr("aria-expanded", "false")
@@ -30,6 +33,7 @@ jQuery(document).ready(function ($) {
       return;
     }
     e.preventDefault();
+    e.stopPropagation();
     var $li = $(this).parent("li");
     var akanDibuka = !$li.hasClass("open");
     $menuInduk.removeClass("open").children("a").attr("aria-expanded", "false");
