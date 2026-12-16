@@ -63,19 +63,13 @@ jQuery(document).ready(function ($) {
     cssEase: "linear",
   });
   //Check to see if the window is top if not then display button
-  var posisiTerakhir = 0;
   $(window).scroll(function () {
-    var posisi = $(this).scrollTop();
-    // Hanya tampil saat menggulir ke atas, supaya tidak menutupi
-    // kartu artikel saat warga menggulir ke bawah membaca.
-    if (posisi > 300 && posisi < posisiTerakhir - 4) {
+    if ($(this).scrollTop() > 300) {
       $(".scrollToTop").fadeIn();
-    } else if (posisi <= 300 || posisi > posisiTerakhir + 4) {
+    } else {
       $(".scrollToTop").fadeOut();
     }
-    posisiTerakhir = posisi;
   });
-  //Click event to scroll to top
   $(".scrollToTop").on("click", function (e) {
     e.preventDefault();
     // Gulir native: animasi jQuery html,body tidak jalan di sebagian
