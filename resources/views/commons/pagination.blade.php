@@ -15,5 +15,5 @@
 </div>
 
 @push('scripts')
-    <script src="{{ theme_asset('js/pagination.js') }}&amp;r=20261216ad"></script>
+    <script src="{{ theme_asset('js/pagination.js') }}&amp;r=20261216ae"></script>
 @endpush

@@ -1,7 +1,7 @@
 <section class="hari-ini" aria-label="Jadwal sholat dan cuaca">
     <div class="hari-ini-judul">
         <h2>Hari ini di Sukasetia</h2>
-        <p>Jadwal sholat dan prakiraan cuaca resmi BMKG untuk desa kita. <a href="https://www.bmkg.go.id/cuaca/prakiraan-cuaca/32.06.32.2009" target="_blank" rel="noopener noreferrer">Prakiraan lengkap →</a></p>
+        <p>Jadwal sholat dan prakiraan cuaca resmi BMKG untuk desa kita.</p><p class="tautan-lengkap"><a href="https://www.bmkg.go.id/cuaca/prakiraan-cuaca/32.06.32.2009" target="_blank" rel="noopener noreferrer">Prakiraan lengkap →</a></p>
     </div>
     <div class="hari-ini-grid">
         <article class="kartu-sholat">
