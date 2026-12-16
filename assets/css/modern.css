@@ -828,3 +828,10 @@ img, video, iframe { max-width: 100%; }
    keluar tepi kanan) dan kunci posisi tombol kembali-ke-atas */
 html, body { overflow-x: clip !important; max-width: 100%; }
 .scrollToTop { position: fixed !important; left: auto !important; transform: none !important; }
+@media (max-width: 767px) {
+    .scrollToTop {
+        right: 14px !important; bottom: 14px !important;
+        width: 44px !important; height: 44px !important; line-height: 44px !important;
+        margin: 0 !important;
+    }
+}
