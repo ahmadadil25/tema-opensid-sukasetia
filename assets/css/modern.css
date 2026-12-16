@@ -848,3 +848,6 @@ html, body { overflow-x: clip !important; max-width: 100%; }
 @media (max-width: 767px) {
     .scrollToTop { left: auto !important; right: 14px !important; bottom: 14px !important; }
 }
+@media (max-width: 767px) {
+    .navbar-collapse { border-top: none !important; box-shadow: none !important; }
+}
