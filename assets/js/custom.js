@@ -16,22 +16,10 @@ jQuery(document).ready(function ($) {
       .attr("aria-expanded", "false")
       .append('<i class="fa fa-chevron-down caret-submenu" aria-hidden="true"></i>');
   });
-  $("ul.nav li.dropdown").hover(
-    function () {
-      if (window.innerWidth > 767) {
-        $(this).find(".dropdown-menu").stop(true, true).delay(200).fadeIn(200);
-      }
-    },
-    function () {
-      if (window.innerWidth > 767) {
-        $(this).find(".dropdown-menu").stop(true, true).delay(200).fadeOut(200);
-      }
-    },
-  );
+  // Desktop: submenu tampil lewat CSS :hover/.open (tanpa fade JS
+  // yang memutus hover di celah antara bar dan submenu).
   $menuInduk.children("a").on("click", function (e) {
-    if (window.innerWidth > 767) {
-      return;
-    }
+    // Semua lebar layar: klik/ketuk induk hanya membuka-menutup submenu.
     e.preventDefault();
     e.stopPropagation();
     var $li = $(this).parent("li");
@@ -43,7 +31,7 @@ jQuery(document).ready(function ($) {
     }
   });
   $(document).on("click", function (e) {
-    if (window.innerWidth <= 767 && !$(e.target).closest("ul.nav").length) {
+    if (!$(e.target).closest("ul.nav").length) {
       $menuInduk.removeClass("open").children("a").attr("aria-expanded", "false");
     }
   });

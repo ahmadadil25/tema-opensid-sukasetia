@@ -801,3 +801,15 @@ img, video, iframe { max-width: 100%; }
     .navbar-nav > li > .dropdown-menu, .navbar-nav .dropdown-menu { display: none !important; }
     .navbar-nav > li.open > .dropdown-menu, .navbar-nav li.open > .dropdown-menu { display: block !important; }
 }
+
+/* Menu desktop: submenu nempel bar (tanpa celah pemutus hover),
+   klik induk menoggle .open, garis persegi custom_nav dihapus */
+.custom_nav { border: 0 !important; }
+@media (min-width: 768px) {
+    .navbar-nav > li > .dropdown-menu { margin-top: 0; top: 100%; }
+    .navbar-nav > li > .dropdown-menu::before {
+        content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px;
+    }
+    .navbar-nav > li.dropdown:hover > .dropdown-menu,
+    .navbar-nav > li.open > .dropdown-menu { display: block; }
+}
