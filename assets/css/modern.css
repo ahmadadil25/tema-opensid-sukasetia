@@ -823,3 +823,25 @@ img, video, iframe { max-width: 100%; }
         opacity: .88;
     }
 }
+
+/* Cegah halaman melebar melewati layar HP (tombol melayang ikut
+   keluar tepi kanan) dan kunci posisi tombol kembali-ke-atas */
+html, body { overflow-x: clip !important; max-width: 100%; }
+.scrollToTop { position: fixed !important; left: auto !important; transform: none !important; }
+@media (max-width: 767px) {
+    .scrollToTop {
+        right: 14px !important; bottom: 14px !important;
+        width: 44px !important; height: 44px !important; line-height: 44px !important;
+        margin: 0 !important;
+    }
+}
+@media (max-width: 767px) {
+    .scrollToTop { left: calc(100vw - 58px) !important; right: auto !important; }
+}
+@media (max-width: 767px) {
+    .scrollToTop { bottom: 84px !important; }
+}
+@media (max-width: 767px) {
+    .scrollToTop { left: 14px !important; right: auto !important; bottom: 84px !important; }
+}
+.scrollToTop { z-index: 99999 !important; }
