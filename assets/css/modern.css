@@ -838,3 +838,6 @@ html, body { overflow-x: clip !important; max-width: 100%; }
 @media (max-width: 767px) {
     .scrollToTop { left: calc(100vw - 58px) !important; right: auto !important; }
 }
+@media (max-width: 767px) {
+    .scrollToTop { bottom: 84px !important; }
+}
