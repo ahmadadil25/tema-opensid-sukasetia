@@ -77,7 +77,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ theme_asset('css/modern.css') }}&amp;r=20261216ae">
+<link rel="stylesheet" href="{{ theme_asset('css/modern.css') }}&amp;r=20261216af">
 @if (theme_config('jam', true))
     <script type="text/javascript">
         window.setTimeout("renderDate()", 1);

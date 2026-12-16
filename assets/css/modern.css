@@ -917,3 +917,5 @@ html, body { overflow-x: clip !important; max-width: 100%; }
 .kotak-sholat.aktif { background: #fff; }
 .sholat-berikutnya #hitung-mundur { display: inline-block; background: rgba(255,255,255,.16); border-radius: 999px; padding: 5px 14px; }
 .kartu-cuaca a { color: #bae6fd; }
+.item-cuaca small, .item-cuaca span { color: rgba(255,255,255,.92) !important; }
+.strip-cuaca { scrollbar-width: thin; }
