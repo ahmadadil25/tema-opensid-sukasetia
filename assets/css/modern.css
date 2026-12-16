@@ -928,3 +928,4 @@ html, body { overflow-x: clip !important; max-width: 100%; }
 .siluet-masjid-svg { width: calc(100% + 40px); margin: auto -20px -8px; }
 .kartu-sholat { justify-content: space-between; }
 .siluet-masjid-svg { max-width: none !important; }
+.siluet-masjid-svg { margin-top: 0; }
