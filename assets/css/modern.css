@@ -919,3 +919,13 @@ html, body { overflow-x: clip !important; max-width: 100%; }
 .kartu-cuaca a { color: #bae6fd; }
 .item-cuaca small, .item-cuaca span { color: rgba(255,255,255,.92) !important; }
 .strip-cuaca { scrollbar-width: thin; }
+.kartu-sholat { display: flex; flex-direction: column; }
+.siluet-masjid-svg { width: 100%; margin: auto 0 -8px; padding-top: 14px; }
+.strip-cuaca { scrollbar-color: rgba(255,255,255,.35) transparent; }
+.strip-cuaca::-webkit-scrollbar { height: 6px; }
+.strip-cuaca::-webkit-scrollbar-track { background: transparent; }
+.strip-cuaca::-webkit-scrollbar-thumb { background: rgba(255,255,255,.35); border-radius: 999px; }
+.siluet-masjid-svg { width: calc(100% + 40px); margin: auto -20px -8px; }
+.kartu-sholat { justify-content: space-between; }
+.siluet-masjid-svg { max-width: none !important; }
+.siluet-masjid-svg { margin-top: 0; }
