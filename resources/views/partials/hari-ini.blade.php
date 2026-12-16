@@ -1,7 +1,7 @@
 <section class="hari-ini" aria-label="Jadwal sholat dan cuaca">
     <div class="hari-ini-judul">
         <h2>Hari ini di Sukasetia</h2>
-        <p>Jadwal sholat dan prakiraan cuaca resmi BMKG untuk desa kita.</p>
+        <p>Jadwal sholat dan prakiraan cuaca resmi BMKG untuk desa kita. <a href="https://www.bmkg.go.id/cuaca/prakiraan-cuaca/32.06.32.2009" target="_blank" rel="noopener noreferrer">Prakiraan lengkap →</a></p>
     </div>
     <div class="hari-ini-grid">
         <article class="kartu-sholat">
@@ -9,6 +9,7 @@
             <div class="sholat-berikutnya"><span id="nama-berikutnya">Memuat jadwal…</span><strong id="jam-berikutnya">--.--</strong><span id="hitung-mundur"></span></div>
             <div class="daftar-sholat" id="daftar-sholat"></div>
             <p class="catatan-kartu" id="imsak-terbit"></p>
+            <svg class="siluet-masjid-svg" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V52h70V34l8-14 8 14v18h84V48c0-18 18-24 42-34 24-10 38-20 42-34 4 14 18 24 42 34 24 10 42 16 42 34v4h84V34l8-14 8 14v18h70v18z"/></svg>
             <p class="catatan-kartu">Desa Sukasetia dan sekitarnya · kriteria Kemenag RI · Ashar Syafi'i</p>
         </article>
         <article class="kartu-cuaca">
@@ -18,6 +19,7 @@
             <p id="hujan-berikutnya"></p>
             <div class="chip-cuaca"><span id="lembap-cuaca"></span><span id="angin-cuaca"></span></div>
             <div class="strip-cuaca" id="strip-cuaca"></div>
+            <div class="ringkasan-cuaca" id="ringkasan-cuaca"></div>
             <p class="catatan-kartu" id="diperbarui-cuaca"></p>
             <p class="catatan-kartu">Sumber: <a href="https://www.bmkg.go.id/" target="_blank" rel="noopener noreferrer">BMKG</a></p>
         </article>
@@ -78,11 +80,20 @@
             var strip = document.getElementById('strip-cuaca');
             tampil.forEach(function (slot, i) {
                 var item = document.createElement('div'); item.className = 'item-cuaca';
-                item.innerHTML = '<span></span><i></i><strong></strong><small></small><em></em>';
+                item.innerHTML = '<span></span><i></i><strong></strong><small></small><div class="batang-hujan"><b></b></div><em></em>';
                 item.querySelector('span').textContent = slot.local_datetime.slice(11, 16).replace(':', '.');
                 item.querySelector('i').className = 'fa ' + ikonCuaca(slot.weather_desc);
                 item.querySelector('strong').textContent = slot.t + '°'; item.querySelector('small').textContent = slot.weather_desc;
-                item.querySelector('em').textContent = String(slot.tp).replace('.', ',') + ' mm'; strip.appendChild(item);
+                item.querySelector('em').textContent = String(slot.tp).replace('.', ',') + ' mm'; item.querySelector('.batang-hujan b').style.height = Math.min(34, 3 + slot.tp * 3) + 'px'; strip.appendChild(item);
+            });
+            var ringkasan = document.getElementById('ringkasan-cuaca');
+            hasil.data[0].cuaca.slice(0, 3).forEach(function (hari, i) {
+                var suhu = hari.map(function (slot) { return slot.t; });
+                var nama = i === 0 ? (hari.length < 8 ? 'Malam ini' : 'Hari ini') : new Date(hari[0].local_datetime.replace(' ', 'T')).toLocaleDateString('id-ID', { weekday: 'long' });
+                var kotak = document.createElement('div'); kotak.innerHTML = '<span></span><strong></strong>';
+                kotak.querySelector('span').textContent = nama;
+                kotak.querySelector('strong').textContent = Math.max.apply(null, suhu) + '°/ ' + Math.min.apply(null, suhu) + '°';
+                ringkasan.appendChild(kotak);
             });
             document.getElementById('diperbarui-cuaca').textContent = 'Prakiraan per 3 jam · diperbarui ' + kini.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.') + ' WIB';
         })
