@@ -889,3 +889,12 @@ html, body { overflow-x: clip !important; max-width: 100%; }
 .chip-cuaca span:empty { display: none; }
 .cuaca-utama i { font-size: 48px; color: #f59e0b; }
 .item-cuaca i { display: block; font-size: 30px; color: #f59e0b; margin: 6px auto; }
+.hari-ini-judul a { color: #34d399; font-weight: 700; }
+.kartu-sholat { position: relative; }
+.siluet-masjid { height: 34px; margin: 14px -20px -8px; background: rgba(20,8,35,.38); clip-path: polygon(0 100%,0 62%,12% 62%,15% 30%,18% 62%,34% 62%,42% 18%,50% 0,58% 18%,66% 62%,82% 62%,85% 30%,88% 62%,100% 62%,100% 100%); }
+.batang-hujan { height: 36px; display: flex; align-items: flex-end; justify-content: center; margin: 4px 0; }
+.batang-hujan b { display: block; width: 14px; min-height: 3px; background: #38bdf8; border-radius: 4px 4px 0 0; }
+.ringkasan-cuaca { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin-top: 12px; }
+.ringkasan-cuaca div { background: #eef5fa; border-radius: 12px; padding: 10px 6px; text-align: center; }
+.ringkasan-cuaca span, .ringkasan-cuaca strong { display: block; }
+.ringkasan-cuaca span { color: #5b7183; font-size: 12px; }
