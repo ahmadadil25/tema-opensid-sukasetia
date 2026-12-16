@@ -63,12 +63,17 @@ jQuery(document).ready(function ($) {
     cssEase: "linear",
   });
   //Check to see if the window is top if not then display button
+  var posisiTerakhir = 0;
   $(window).scroll(function () {
-    if ($(this).scrollTop() > 300) {
+    var posisi = $(this).scrollTop();
+    // Hanya tampil saat menggulir ke atas, supaya tidak menutupi
+    // kartu artikel saat warga menggulir ke bawah membaca.
+    if (posisi > 300 && posisi < posisiTerakhir - 4) {
       $(".scrollToTop").fadeIn();
-    } else {
+    } else if (posisi <= 300 || posisi > posisiTerakhir + 4) {
       $(".scrollToTop").fadeOut();
     }
+    posisiTerakhir = posisi;
   });
   //Click event to scroll to top
   $(".scrollToTop").on("click", function (e) {
