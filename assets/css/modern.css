@@ -884,3 +884,6 @@ html, body { overflow-x: clip !important; max-width: 100%; }
 .item-cuaca small { min-height: 30px; }
 .item-cuaca em { color: #0878b8; font-style: normal; font-size: 12px; }
 @media (min-width: 992px) { .hari-ini-grid { grid-template-columns: 1fr 1fr; } }
+.kartu-cuaca h3 { color: #17324a !important; }
+.cuaca-utama strong { white-space: nowrap; }
+.chip-cuaca span:empty { display: none; }

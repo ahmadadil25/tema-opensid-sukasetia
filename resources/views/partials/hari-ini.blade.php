@@ -59,7 +59,7 @@
             perbarui(); setInterval(perbarui, 1000);
         })
         .catch(function () { document.getElementById('nama-berikutnya').textContent = 'Jadwal sholat belum dapat dimuat'; });
-    fetch('https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=32.06.32.2009')
+    fetch('https://www.bmkg.go.id/publik/cuaca/32.06.32.2009')
         .then(function (r) { return r.json(); })
         .then(function (hasil) {
             var semua = [];
