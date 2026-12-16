@@ -823,3 +823,8 @@ img, video, iframe { max-width: 100%; }
         opacity: .88;
     }
 }
+
+/* Cegah halaman melebar melewati layar HP (tombol melayang ikut
+   keluar tepi kanan) dan kunci posisi tombol kembali-ke-atas */
+html, body { overflow-x: clip !important; max-width: 100%; }
+.scrollToTop { position: fixed !important; left: auto !important; transform: none !important; }
