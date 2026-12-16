@@ -72,14 +72,14 @@
             document.getElementById('kondisi-cuaca').textContent = pertama.weather_desc;
             document.getElementById('ikon-cuaca').className = 'fa ' + ikonCuaca(pertama.weather_desc);
             document.getElementById('lembap-cuaca').textContent = 'Lembap ' + pertama.hu + '%';
-            document.getElementById('angin-cuaca').textContent = 'Angin ' + String(Math.round(pertama.ws * 3.6 * 10) / 10).replace('.', ',') + ' km/j';
+            document.getElementById('angin-cuaca').textContent = 'Angin ' + String(pertama.ws).replace('.', ',') + ' km/j';
             var hujan = tampil.slice(1).filter(function (slot) { return slot.tp > 0; })[0];
-            document.getElementById('hujan-berikutnya').textContent = hujan ? 'Hujan diperkirakan pukul ' + hujan.local_datetime.slice(11, 16).replace(':', '.') : 'Tidak ada hujan pada prakiraan terdekat';
+            document.getElementById('hujan-berikutnya').textContent = 'Prakiraan pukul ' + pertama.local_datetime.slice(11, 16).replace(':', '.') + ' WIB' + (hujan ? ' · hujan berikutnya pukul ' + hujan.local_datetime.slice(11, 16).replace(':', '.') : '');
             var strip = document.getElementById('strip-cuaca');
             tampil.forEach(function (slot, i) {
                 var item = document.createElement('div'); item.className = 'item-cuaca';
                 item.innerHTML = '<span></span><i></i><strong></strong><small></small><em></em>';
-                item.querySelector('span').textContent = i === 0 ? 'Kini' : slot.local_datetime.slice(11, 16).replace(':', '.');
+                item.querySelector('span').textContent = slot.local_datetime.slice(11, 16).replace(':', '.');
                 item.querySelector('i').className = 'fa ' + ikonCuaca(slot.weather_desc);
                 item.querySelector('strong').textContent = slot.t + '°'; item.querySelector('small').textContent = slot.weather_desc;
                 item.querySelector('em').textContent = String(slot.tp).replace('.', ',') + ' mm'; strip.appendChild(item);
