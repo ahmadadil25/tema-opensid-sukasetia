@@ -2,7 +2,7 @@
 
 <script src="{{ theme_asset('js/wow.min.js') }}"></script>
 <script src="{{ theme_asset('js/slick.min.js') }}"></script>
-<script src="{{ theme_asset('js/custom.js') }}&amp;r=20261217c"></script>
+<script src="{{ theme_asset('js/custom.js') }}&amp;r=20261217d"></script>
 <script>
     $.extend($.fn.dataTable.defaults, {
         lengthMenu: [

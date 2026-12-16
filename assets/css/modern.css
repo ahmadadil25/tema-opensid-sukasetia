@@ -927,3 +927,4 @@ html, body { overflow-x: clip !important; max-width: 100%; }
 .strip-cuaca::-webkit-scrollbar-thumb { background: rgba(255,255,255,.35); border-radius: 999px; }
 .siluet-masjid-svg { width: calc(100% + 40px); margin: auto -20px -8px; }
 .kartu-sholat { justify-content: space-between; }
+.siluet-masjid-svg { max-width: none !important; }
