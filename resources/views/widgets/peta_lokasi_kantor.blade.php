@@ -101,7 +101,8 @@
     //Jika posisi kantor desa belum ada, maka posisi peta akan menampilkan seluruh Indonesia
     @if (!empty($desa['lat']) && !empty($desa['lng']))
         var posisi = [{{ $desa['lat'] }}, {{ $desa['lng'] }}];
-        var zoom = {{ $desa['zoom'] ?: 10 }};
+        // Zoom tersimpan bisa terlalu jauh (tampil se-Indonesia); kunci ke skala desa.
+        var zoom = Math.min(Math.max({{ $desa['zoom'] ?: 14 }}, 14), 16);
     @else
         var posisi = [-1.0546279422758742, 116.71875000000001];
         var zoom = 10;
@@ -113,6 +114,19 @@
     };
 
     var lokasi_kantor = L.map('map_canvas', options).setView(posisi, zoom);
+
+    // Di layar sentuh, geser jari di atas peta harus menggulir halaman,
+    // bukan menggeser peta. Pin dan tombol zoom tetap terlihat; peta
+    // penuh dibuka lewat tombol "Buka Peta".
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+        lokasi_kantor.dragging.disable();
+        if (lokasi_kantor.scrollWheelZoom) {
+            lokasi_kantor.scrollWheelZoom.disable();
+        }
+        if (lokasi_kantor.tap) {
+            lokasi_kantor.tap.disable();
+        }
+    }
 
     //Menampilkan BaseLayers Peta
     var baseLayers = getBaseLayers(lokasi_kantor, "{{ setting('mapbox_key') }}", "{{ setting('jenis_peta') }}");
@@ -126,4 +140,11 @@
     @if (!empty($desa['lat']) && !empty($desa['lng']))
         var kantor_desa = L.marker(posisi).addTo(lokasi_kantor);
     @endif
+
+    // Peta di sidebar lengket bisa terinisialisasi sebelum ukurannya final,
+    // membuat pin terpotong di tepi; hitung ulang setelah halaman tampil.
+    setTimeout(function() {
+        lokasi_kantor.invalidateSize();
+        lokasi_kantor.setView(posisi, zoom);
+    }, 300);
 </script>

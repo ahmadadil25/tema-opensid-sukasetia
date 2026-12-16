@@ -3,14 +3,19 @@ function initPagination(data) {
     var paginationInfo = $("#pagination-info");
     var paginationList = $("#pagination-list");
 
-    paginationContainer.show();
     paginationInfo.empty();
     paginationList.empty();
 
-    var totalPages = data.meta.pagination.total_pages;
-    var currentPage = data.meta.pagination.current_page;
+    var pagination = (data && data.meta && data.meta.pagination) || {};
+    var totalPages = pagination.total_pages || 0;
+    var currentPage = pagination.current_page || 1;
+    var adaData = !!(data && Array.isArray(data.data) && data.data.length);
+    var totalData = typeof pagination.total === "number" ? pagination.total : null;
 
-    if (totalPages > 1) {
+    // Data kosong / satu halaman: wadah pagination tidak ditampilkan sama
+    // sekali (teks bawaan "Halaman 1 dari 2" tidak boleh tersisa).
+    if (adaData && totalData !== 0 && totalPages > 1) {
+        paginationContainer.show();
         var paginationInfoHTML = `Halaman ${currentPage} dari ${totalPages}`;
         paginationInfo.html(paginationInfoHTML);
 
@@ -59,6 +64,8 @@ function initPagination(data) {
 
         paginationList.html(paginationListHTML);
     } else {
+        paginationContainer.hide();
         paginationInfo.empty();
+        paginationList.empty();
     }
 }
