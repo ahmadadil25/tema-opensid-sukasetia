@@ -3,7 +3,7 @@
 @section('content')
     <div class="single_category wow fadeInDown">
         <h2><span class="bold_line"><span></span></span> <span class="solid_line"></span> <span class="title_text">
-                @if ($is_detail)
+                @if (!empty($parent))
                     <a href="{{ ci_route('galeri') }}">Album Galeri</a><span id="nama-album">{{ $title_galeri ? ' — ' . $title_galeri : '' }}</span>
                 @else
                     Album {{ $title_galeri }}
