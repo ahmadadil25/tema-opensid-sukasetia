@@ -845,3 +845,6 @@ html, body { overflow-x: clip !important; max-width: 100%; }
     .scrollToTop { left: 14px !important; right: auto !important; bottom: 84px !important; }
 }
 .scrollToTop { z-index: 99999 !important; }
+@media (max-width: 767px) {
+    .scrollToTop { left: auto !important; right: 14px !important; bottom: 14px !important; }
+}
