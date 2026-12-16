@@ -466,3 +466,11 @@ table.dataTable tbody tr { background: transparent; }
     .beranda-atas .slick_slider .single_iteam > img, .beranda-atas .slick_slider .single_iteam img.tlClogo { height: 210px; }
     .teks-berjalan-wrap { border-radius: 18px; }
 }
+
+/* Perbaikan v5.1: timpa aturan Natra (lebar 49%, float, max-height 350px) */
+.beranda-atas > .business_category_left { width: 100% !important; float: none; display: block; margin: 0; padding-top: 0; }
+.beranda-atas > .slick_slider { max-height: none; align-self: stretch; margin: 0 !important; }
+.beranda-atas .slick_slider .single_iteam > img, .beranda-atas .slick_slider .single_iteam img.tlClogo { height: 400px; }
+.beranda-atas .slick_slider .textgambar { top: auto; left: 0; }
+@media (max-width: 991px) { .beranda-atas .slick_slider .single_iteam > img, .beranda-atas .slick_slider .single_iteam img.tlClogo { height: 300px; } }
+@media (max-width: 767px) { .beranda-atas .slick_slider .single_iteam > img, .beranda-atas .slick_slider .single_iteam img.tlClogo { height: 210px; } }
