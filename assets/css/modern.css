@@ -925,3 +925,4 @@ html, body { overflow-x: clip !important; max-width: 100%; }
 .strip-cuaca::-webkit-scrollbar { height: 6px; }
 .strip-cuaca::-webkit-scrollbar-track { background: transparent; }
 .strip-cuaca::-webkit-scrollbar-thumb { background: rgba(255,255,255,.35); border-radius: 999px; }
+.siluet-masjid-svg { width: calc(100% + 40px); margin: auto -20px -8px; }
