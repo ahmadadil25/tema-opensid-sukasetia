@@ -898,3 +898,4 @@ html, body { overflow-x: clip !important; max-width: 100%; }
 .ringkasan-cuaca div { background: #eef5fa; border-radius: 12px; padding: 10px 6px; text-align: center; }
 .ringkasan-cuaca span, .ringkasan-cuaca strong { display: block; }
 .ringkasan-cuaca span { color: #5b7183; font-size: 12px; }
+.siluet-masjid { height: 52px; clip-path: polygon(0 100%,0 70%,8% 70%,9% 22%,11% 8%,13% 22%,14% 70%,30% 70%,38% 38%,46% 22%,50% 12%,54% 22%,62% 38%,70% 70%,86% 70%,87% 22%,89% 8%,91% 22%,92% 70%,100% 70%,100% 100%); }

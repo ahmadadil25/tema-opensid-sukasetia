@@ -1,7 +1,7 @@
 <section class="hari-ini" aria-label="Jadwal sholat dan cuaca">
     <div class="hari-ini-judul">
         <h2>Hari ini di Sukasetia</h2>
-        <p>Jadwal sholat dan prakiraan cuaca resmi BMKG untuk desa kita. <a href="https://www.bmkg.go.id/cuaca/prakiraan-cuaca/32.06.32.2009" target="_blank" rel="noopener noreferrer">Jadwal &amp; prakiraan lengkap →</a></p>
+        <p>Jadwal sholat dan prakiraan cuaca resmi BMKG untuk desa kita. <a href="https://www.bmkg.go.id/cuaca/prakiraan-cuaca/32.06.32.2009" target="_blank" rel="noopener noreferrer">Prakiraan lengkap →</a></p>
     </div>
     <div class="hari-ini-grid">
         <article class="kartu-sholat">
@@ -89,7 +89,7 @@
             var ringkasan = document.getElementById('ringkasan-cuaca');
             hasil.data[0].cuaca.slice(0, 3).forEach(function (hari, i) {
                 var suhu = hari.map(function (slot) { return slot.t; });
-                var nama = i === 0 ? 'Hari ini' : new Date(hari[0].local_datetime.replace(' ', 'T')).toLocaleDateString('id-ID', { weekday: 'long' });
+                var nama = i === 0 ? (hari.length < 8 ? 'Malam ini' : 'Hari ini') : new Date(hari[0].local_datetime.replace(' ', 'T')).toLocaleDateString('id-ID', { weekday: 'long' });
                 var kotak = document.createElement('div'); kotak.innerHTML = '<span></span><strong></strong>';
                 kotak.querySelector('span').textContent = nama;
                 kotak.querySelector('strong').textContent = Math.max.apply(null, suhu) + '°/ ' + Math.min.apply(null, suhu) + '°';
