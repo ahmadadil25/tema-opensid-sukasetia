@@ -69,7 +69,7 @@
             var tampil = semua.slice(mulai, mulai + 8), pertama = tampil[0];
             document.getElementById('suhu-cuaca').textContent = pertama.t + '°';
             document.getElementById('kondisi-cuaca').textContent = pertama.weather_desc;
-            var ikon = document.getElementById('ikon-cuaca'); ikon.src = pertama.image; ikon.alt = pertama.weather_desc; ikon.hidden = false;
+            var ikon = document.getElementById('ikon-cuaca'); ikon.src = encodeURI(pertama.image); ikon.alt = pertama.weather_desc; ikon.hidden = false;
             document.getElementById('lembap-cuaca').textContent = 'Lembap ' + pertama.hu + '%';
             document.getElementById('angin-cuaca').textContent = 'Angin ' + String(Math.round(pertama.ws * 3.6 * 10) / 10).replace('.', ',') + ' km/j';
             var hujan = tampil.slice(1).filter(function (slot) { return slot.tp > 0; })[0];
@@ -79,7 +79,7 @@
                 var item = document.createElement('div'); item.className = 'item-cuaca';
                 item.innerHTML = '<span></span><img alt=""><strong></strong><small></small><em></em>';
                 item.querySelector('span').textContent = i === 0 ? 'Kini' : slot.local_datetime.slice(11, 16).replace(':', '.');
-                var gambar = item.querySelector('img'); gambar.src = slot.image; gambar.alt = slot.weather_desc;
+                var gambar = item.querySelector('img'); gambar.src = encodeURI(slot.image); gambar.alt = slot.weather_desc;
                 item.querySelector('strong').textContent = slot.t + '°'; item.querySelector('small').textContent = slot.weather_desc;
                 item.querySelector('em').textContent = String(slot.tp).replace('.', ',') + ' mm'; strip.appendChild(item);
             });
