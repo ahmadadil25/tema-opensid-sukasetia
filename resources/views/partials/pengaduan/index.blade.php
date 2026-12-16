@@ -562,6 +562,7 @@
                 pengaduanList.innerHTML = '';
                 if (!dataPengaduan.data.length) {
                     pengaduanList.innerHTML = `<div class="alert alert-info" role="alert">Data tidak tersedia</div>`
+                    $('#pagination-container').hide();
                     return
                 }
                 const ulBlock = document.createElement('ul');

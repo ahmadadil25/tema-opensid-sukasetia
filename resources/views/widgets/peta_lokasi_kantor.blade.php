@@ -115,6 +115,19 @@
 
     var lokasi_kantor = L.map('map_canvas', options).setView(posisi, zoom);
 
+    // Di layar sentuh, geser jari di atas peta harus menggulir halaman,
+    // bukan menggeser peta. Pin dan tombol zoom tetap terlihat; peta
+    // penuh dibuka lewat tombol "Buka Peta".
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+        lokasi_kantor.dragging.disable();
+        if (lokasi_kantor.scrollWheelZoom) {
+            lokasi_kantor.scrollWheelZoom.disable();
+        }
+        if (lokasi_kantor.tap) {
+            lokasi_kantor.tap.disable();
+        }
+    }
+
     //Menampilkan BaseLayers Peta
     var baseLayers = getBaseLayers(lokasi_kantor, "{{ setting('mapbox_key') }}", "{{ setting('jenis_peta') }}");
 

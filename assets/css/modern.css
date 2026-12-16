@@ -655,3 +655,142 @@ img, video, iframe { max-width: 100%; }
 @media (max-width: 420px) {
     #galeri-list { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ==========================================================================
+   Perbaikan audit 16 Des 2026 tahap 2 — sisa cacat verifikasi HP 540px.
+   Akar panel putih halaman full-content: #mainContent di style.min.css
+   berlatar #f6f6f6 + float, belum pernah ditimpa modern.css.
+   ========================================================================== */
+
+/* Wadah halaman dalam (Pemerintahan/Galeri/Pengaduan): gelap transparan,
+   bukan strip terang; float lama dibuang supaya tidak menggeser isi */
+#mainContent {
+    background: transparent !important; background-color: transparent !important;
+    float: none !important; display: block !important; width: auto !important;
+    padding-top: 0; padding-bottom: 0; color: var(--teks);
+}
+#mainContent .row { margin-left: 0; margin-right: 0; }
+.single_category {
+    float: none !important; display: block !important; width: auto !important;
+    background: transparent !important; opacity: 1 !important; visibility: visible !important;
+}
+.single_category h2 { background: transparent !important; color: var(--judul) !important; }
+.single_category h2 .title_text, .single_category h2 .title_text a, .single_category h2 .title_text span {
+    background: transparent !important; color: var(--judul) !important;
+    opacity: 1 !important; visibility: visible !important;
+}
+.wow, .fadeInDown { opacity: 1 !important; visibility: visible !important; animation: none !important; }
+
+/* Pemerintah: ::before/::after .row Bootstrap ikut jadi item grid dan
+   menggeser kartu pertama ke kolom kanan (lubang di kiri) — buang */
+#pemerintah-list { grid-auto-flow: dense; }
+#pemerintah-list::before, #pemerintah-list::after { content: none !important; display: none !important; }
+#pemerintah-list .row-pemerintah { margin: 0 !important; min-width: 0; }
+#pemerintah-list .card-pemerintah { height: auto; min-height: 100%; }
+
+/* Galeri: kartu WAJIB terlihat. height:100% + overflow:hidden pada grid
+   item membuat tinggi baris kolaps (kartu ada & bisa diklik tapi tak
+   kasatmata); pakai tinggi otomatis + min-height + opacity paksa */
+#galeri-list {
+    float: none !important; width: auto !important; max-width: 100%;
+    opacity: 1 !important; visibility: visible !important;
+}
+#galeri-list .galeri-kartu {
+    display: flex !important; flex-direction: column;
+    height: auto !important; min-height: 180px; min-width: 0;
+    opacity: 1 !important; visibility: visible !important;
+    background: var(--perm) !important; color: var(--judul) !important;
+}
+#galeri-list .galeri-kartu img {
+    flex: none; width: 100% !important; height: auto !important; min-height: 140px;
+    aspect-ratio: 4 / 3; object-fit: cover;
+    opacity: 1 !important; visibility: visible !important; background: var(--perm-2);
+}
+#galeri-list .galeri-label {
+    opacity: 1 !important; visibility: visible !important;
+    background: transparent !important; overflow-wrap: anywhere;
+}
+
+/* Pengaduan: tombol/filter terbaca di atas latar gelap */
+.toolbar-pengaduan .btn-success {
+    background: var(--aksen) !important; border-color: var(--aksen) !important; color: var(--gelap) !important;
+}
+.toolbar-pengaduan .btn-success:hover, .toolbar-pengaduan .btn-success:focus {
+    background: #fff !important; border-color: #fff !important; color: var(--gelap) !important;
+}
+.toolbar-pengaduan .form-control, .toolbar-pengaduan select.form-control {
+    background: var(--perm) !important; color: var(--judul) !important; border: 1px solid var(--garis-kuat) !important;
+}
+.toolbar-pengaduan select.form-control option { background: var(--perm); color: var(--judul); }
+#pengaduan-list .alert { margin-top: 4px; }
+
+/* Judul artikel detail: jangan ikut gaya kartu (line-clamp/-webkit-box
+   menyembunyikannya); tampil penuh di bawah label ARTIKEL */
+#printableArea > .catg_titile {
+    display: block !important; float: none !important;
+    height: auto !important; width: auto !important; max-width: 100%;
+    overflow: visible !important; -webkit-line-clamp: unset !important;
+    background: transparent !important; border: 0 !important; padding: 0 !important;
+    margin: 0 0 10px !important; color: var(--judul) !important;
+    opacity: 1 !important; visibility: visible !important; line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+.single_page_area { float: none !important; width: auto !important; max-width: 100%; }
+.single_page_content { max-width: 100%; overflow-wrap: break-word; }
+.single_page_content .title_text {
+    display: block; position: static; top: auto; z-index: auto;
+    background: transparent !important; color: var(--teks) !important;
+    font-family: var(--font) !important; font-weight: 400; letter-spacing: 0;
+    padding: 0; max-width: 100%; overflow-wrap: break-word;
+}
+.single_page_content table { max-width: 100%; }
+.single_page_content th, .single_page_content td { overflow-wrap: anywhere; }
+
+/* Peta: geser jari menggulir halaman, bukan menggeser peta (JS mematikan
+   dragging Leaflet di layar sentuh; ini pengaman sentuhnya) */
+#map_canvas, #map_canvas .leaflet-container { touch-action: pan-y; }
+
+@media (max-width: 767px) {
+    .box-body { padding: 14px; }
+    .single_page_area { padding: 20px 16px; }
+    .single_page_area .box-body { padding: 0; }
+    #printableArea > .catg_titile { font-size: 24px !important; }
+    .single_page_content { font-size: 15.5px; }
+    .single_page_content .sampul img {
+        float: none !important; width: 100% !important; max-width: 100%;
+        height: auto !important; margin: 0 0 12px !important;
+    }
+    /* Tabel artikel (Profil Desa dll) muat selebar layar tanpa geser:
+       bukan display:block selebar isi, melainkan tabel 100% yang menyusut */
+    .single_page_content table {
+        display: table !important; width: 100% !important; max-width: 100%;
+        table-layout: auto; font-size: 13.5px;
+    }
+    .single_page_content th, .single_page_content td { padding: 6px 7px !important; }
+
+    /* Arsip: judul terbaca tanpa geser horizontal; kolom Penulis
+       disembunyikan di HP, Dibaca tetap kecil di kanan */
+    .single_page_area .table-responsive { overflow-x: visible; }
+    #arsip-artikel {
+        min-width: 0 !important; width: 100% !important; max-width: 100%;
+        table-layout: fixed; font-size: 13px;
+    }
+    #arsip-artikel td, #arsip-artikel th { padding: 8px 6px !important; overflow-wrap: anywhere; }
+    #arsip-artikel td:nth-child(1), #arsip-artikel th:nth-child(1) { width: 32px; }
+    #arsip-artikel td:nth-child(2), #arsip-artikel th:nth-child(2) { width: 82px; }
+    #arsip-artikel td:nth-child(3), #arsip-artikel th:nth-child(3) { width: auto; min-width: 0; }
+    #arsip-artikel td:nth-child(4), #arsip-artikel th:nth-child(4) { display: none !important; }
+    #arsip-artikel td:nth-child(5), #arsip-artikel th:nth-child(5) { width: 50px; text-align: right; }
+    #arsip-artikel a { overflow-wrap: anywhere; }
+    .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter,
+    .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_paginate {
+        float: none !important; text-align: left !important; font-size: 13px; margin: 8px 0;
+    }
+    .dataTables_wrapper .dataTables_filter input { max-width: 62vw; }
+    .dataTables_wrapper .dataTables_paginate .pagination { display: flex; flex-wrap: wrap; gap: 4px; }
+}
+@media (max-width: 420px) {
+    #galeri-list .galeri-label { font-size: 13px; padding: 10px; }
+    .single_page_content table { font-size: 12.5px; }
+    .single_page_content th, .single_page_content td { padding: 5px 5px !important; }
+}

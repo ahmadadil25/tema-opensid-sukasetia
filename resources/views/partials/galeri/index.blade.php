@@ -1,22 +1,5 @@
 @extends('theme::layouts.full-content')
 
-@push('styles')
-    <style>
-        #galeri-list .card {
-            height: 400px;
-            padding: 5px;
-            margin: 5px
-        }
-
-        #galeri-list .card img {
-            height: 360px;
-            background-size: cover;
-            margin: 0 auto;
-            width: 100%;
-        }
-    </style>
-@endpush
-
 @section('content')
     <div class="single_category wow fadeInDown">
         <h2><span class="bold_line"><span></span></span> <span class="solid_line"></span> <span class="title_text">
@@ -28,8 +11,8 @@
             </span></h2>
     </div>
 
-    <div style="content_left">
-        <div class="col-md-12 col-lg-12" id="galeri-list"></div>
+    <div class="content_left">
+        <div id="galeri-list"></div>
         @include('theme::commons.pagination')
     </div>
 @endsection
@@ -98,7 +81,10 @@
                         const image = document.createElement('img');
                         image.src = item.attributes.src_gambar;
                         image.alt = item.attributes.nama;
-                        image.loading = 'lazy';
+                        // Bukan lazy: foto album harus pasti tampil, tidak
+                        // bergantung lazy-load (yall/native) yang bisa gagal.
+                        image.loading = 'eager';
+                        image.decoding = 'async';
                         card.appendChild(image);
                     }
                     const label = document.createElement('p');
