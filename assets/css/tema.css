@@ -236,3 +236,14 @@ body.tanpa-hero #konten { padding-top: 36px; }
 .single_bottom_rightbar td, .single_bottom_rightbar th { font-size: 12.5px; }
 #jam { float: none !important; clear: both; width: 100% !important; }
 .single_bottom_rightbar .box-body, #agenda, #agenda .tab-content { background: transparent !important; }
+
+/* v6.3: lebar konsisten */
+:root { --lebar-halaman: 1180px; }
+body .container { max-width: var(--lebar-halaman); }
+.bar-dalam { max-width: var(--lebar-halaman); }
+.hero-foto { width: calc(100% - 48px); max-width: calc(var(--lebar-halaman) - 48px); margin: 24px auto 0; border: 1px solid var(--garis); border-radius: 24px; overflow: hidden; }
+.akses-cepat { margin-top: 0; }
+@media (max-width: 767px) { .hero-foto { width: calc(100% - 36px); margin-top: 16px; border-radius: 18px; } }
+@media (min-width: 1700px) { :root { --lebar-halaman: 1360px; } body { font-size: 16px; } }
+@media (min-width: 2200px) { html { zoom: 1.35; } }
+@media (min-width: 3000px) { html { zoom: 1.8; } }
