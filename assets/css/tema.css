@@ -247,3 +247,20 @@ body .container { max-width: var(--lebar-halaman); }
 @media (min-width: 1700px) { :root { --lebar-halaman: 1360px; } body { font-size: 16px; } }
 @media (min-width: 2200px) { html { zoom: 1.35; } }
 @media (min-width: 3000px) { html { zoom: 1.8; } }
+
+/* v6.4: font Inter + tombol */
+:root { --font: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif; --font-judul: var(--font); }
+body, input, button, select, textarea { font-family: var(--font); }
+h1, h2, h3, h4, h5, h6, .brand-nama, .title_text { letter-spacing: -.02em; font-weight: 650; }
+.btn, .btn-aksen, .tombol-tema { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 8px; font-size: 14px; font-weight: 600; line-height: 1; text-transform: none; box-shadow: none !important; transform: none !important; transition: background-color .15s, border-color .15s, color .15s; }
+.btn-aksen, .btn-primary { background: var(--aksen) !important; border: 1px solid var(--aksen) !important; color: var(--gelap) !important; }
+.btn-aksen:hover, .btn-aksen:focus, .btn-primary:hover, .btn-primary:focus { background: var(--aksen-tua) !important; border-color: var(--aksen-tua) !important; }
+.btn-default, .btn-success, .btn-info, .btn-warning, .btn-dark, .btn-secondary { background: transparent !important; border: 1px solid var(--garis-kuat) !important; color: var(--judul) !important; }
+.btn-default:hover, .btn-success:hover, .btn-info:hover, .btn-warning:hover, .btn-dark:hover, .btn-secondary:hover { border-color: var(--aksen) !important; color: var(--aksen) !important; background: var(--aksen-latar) !important; }
+.btn-danger { background: transparent !important; border: 1px solid var(--bahaya) !important; color: var(--bahaya) !important; }
+.btn-block { width: 100%; }
+.btn-block + .btn-block { margin-top: 8px; }
+.btn-sm, .btn-xs { height: 32px; padding: 0 12px; font-size: 13px; }
+.bar-alat .btn-aksen { height: 34px; padding: 0 14px; font-size: 13px; }
+.tombol-tema { width: 34px; height: 34px; padding: 0; }
+.pagination > li > a, .pagination > li > span, .page-link { border-radius: 8px !important; }
