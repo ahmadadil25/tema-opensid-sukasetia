@@ -69,6 +69,6 @@ setuju, dipasang sebagai tema terpisah tanpa menimpa Natra bawaan.
 
 Tema Natra adalah bagian dari OpenSID (OpenDesa), berlisensi GPL v3.
 
-## Tema Profesional Terang (pro.css)
+## Tema Minimalis Gelap (minimal.css)
 
-`assets/css/pro.css` dimuat setelah `modern.css` dan menimpa palet gelap menjadi terang (hijau tua, putih, kuning padi). Daftar artikel berupa list, statistik dan artikel tanpa foto memakai ikon Font Awesome. Untuk kembali ke tema gelap, hapus baris `pro.css` di `commons/meta.blade.php`.
+`assets/css/minimal.css` dimuat setelah `modern.css`: hero tanpa kotak (judul besar kiri, penjelasan dan tombol kanan), menu berupa teks, artikel berupa daftar bergaris tipis, statistik dan artikel tanpa foto memakai ikon Font Awesome, border dikurangi. Untuk kembali ke gaya sebelumnya, hapus baris `minimal.css` di `commons/meta.blade.php`.
