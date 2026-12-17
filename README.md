@@ -68,3 +68,7 @@ setuju, dipasang sebagai tema terpisah tanpa menimpa Natra bawaan.
 ## Lisensi
 
 Tema Natra adalah bagian dari OpenSID (OpenDesa), berlisensi GPL v3.
+
+## Tema Profesional Terang (pro.css)
+
+`assets/css/pro.css` dimuat setelah `modern.css` dan menimpa palet gelap menjadi terang (hijau tua, putih, kuning padi). Daftar artikel berupa list, statistik dan artikel tanpa foto memakai ikon Font Awesome. Untuk kembali ke tema gelap, hapus baris `pro.css` di `commons/meta.blade.php`.

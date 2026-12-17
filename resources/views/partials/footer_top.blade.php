@@ -10,12 +10,12 @@
             <h2>Statistik {{ ucwords(setting('sebutan_desa')) }}</h2>
             <p class="sub">Keterbukaan informasi data kependudukan dan wilayah.</p>
             <div class="grid-statistik">
-                <a href="{{ site_url('data-wilayah') }}"><img alt="Statistik Wilayah" src="{{ theme_asset('images/statistik_wil.png') }}" />Wilayah</a>
-                <a href="{{ site_url('data-statistik/pendidikan-dalam-kk') }}"><img alt="Statistik Pendidikan Dalam Kartu Keluarga" src="{{ theme_asset('images/statistik_pend.png') }}" />Pendidikan</a>
-                <a href="{{ site_url('data-statistik/pekerjaan') }}"><img alt="Statistik Pekerjaan" src="{{ theme_asset('images/statistik_pekerjaan.png') }}" />Pekerjaan</a>
-                <a href="{{ site_url('data-statistik/agama') }}"><img alt="Statistik Agama" src="{{ theme_asset('images/statistik_agama.png') }}" />Agama</a>
-                <a href="{{ site_url('data-statistik/jenis-kelamin') }}"><img alt="Statistik Jenis Kelamin" src="{{ theme_asset('images/statistik_kelamin.png') }}" />Jenis Kelamin</a>
-                <a href="{{ site_url('data-statistik/rentang-umur') }}"><img alt="Statistik Umur" src="{{ theme_asset('images/statistik_umur.png') }}" />Rentang Umur</a>
+                <a href="{{ site_url('data-wilayah') }}"><span class="ikon-stat"><i class="fa fa-map-marker"></i></span>Wilayah</a>
+                <a href="{{ site_url('data-statistik/pendidikan-dalam-kk') }}"><span class="ikon-stat"><i class="fa fa-graduation-cap"></i></span>Pendidikan</a>
+                <a href="{{ site_url('data-statistik/pekerjaan') }}"><span class="ikon-stat"><i class="fa fa-briefcase"></i></span>Pekerjaan</a>
+                <a href="{{ site_url('data-statistik/agama') }}"><span class="ikon-stat"><i class="fa fa-university"></i></span>Agama</a>
+                <a href="{{ site_url('data-statistik/jenis-kelamin') }}"><span class="ikon-stat"><i class="fa fa-users"></i></span>Jenis Kelamin</a>
+                <a href="{{ site_url('data-statistik/rentang-umur') }}"><span class="ikon-stat"><i class="fa fa-bar-chart"></i></span>Rentang Umur</a>
             </div>
         </div>
     </div>
