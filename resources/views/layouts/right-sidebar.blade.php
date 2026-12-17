@@ -8,14 +8,18 @@
                     <div class="beranda-grid">
                         <div class="beranda-kiri">
                             @yield('content')
+                            <section class="agenda-kegiatan" aria-label="Agenda dan kegiatan terdekat">
+                                @includeIf('theme::widgets.agenda', ['judul_widget' => 'Agenda & Kegiatan Terdekat'])
+                            </section>
                         </div>
                         <aside class="beranda-kanan" aria-label="Informasi harian desa">
+                            @includeIf('theme::widgets.aparatur_desa', ['judul_widget' => 'Aparatur Desa'])
                             @include('theme::partials.hari-ini')
-                            @foreach (['aparatur_desa' => 'Aparatur Desa', 'agenda' => 'Agenda'] as $w => $j)
-                                @includeIf("theme::widgets.{$w}", ['judul_widget' => $j])
-                            @endforeach
                         </aside>
                     </div>
+                    <section class="lokasi-kantor" aria-label="Lokasi kantor desa">
+                        @includeIf('theme::widgets.peta_lokasi_kantor', ['judul_widget' => 'Lokasi Kantor Desa'])
+                    </section>
                 </div>
             @else
                 <div class="row tata-utama">

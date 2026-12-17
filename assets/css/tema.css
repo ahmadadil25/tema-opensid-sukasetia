@@ -387,3 +387,98 @@ a:hover, a:focus { color: var(--judul); }
     .ringkas-beranda .artikel-item { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; }
     .ringkas-beranda .artikel-item h3 { font-size: 16px; }
 }
+
+/* ==========================================================================
+   v6.7 - Kolom seimbang: kiri = berita + agenda, kanan = aparatur(3) + sholat + cuaca
+   ========================================================================== */
+.beranda-grid { align-items: start; }
+.beranda-kiri { display: flex; flex-direction: column; gap: 48px; }
+.beranda-kiri .content_left { margin: 0 !important; }
+
+/* Agenda: bersih, tanpa kotak, selevel dengan judul berita */
+.agenda-kegiatan .single_bottom_rightbar { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+.agenda-kegiatan .single_bottom_rightbar > h2 { font-size: 26px; font-weight: 700; margin: 0 0 18px; padding: 0; border: 0 !important; color: var(--judul); letter-spacing: -.02em; }
+.agenda-kegiatan .single_bottom_rightbar > h2 i { display: none; }
+.agenda-kegiatan #agenda { padding: 0; }
+.agenda-kegiatan .nav-tabs { border: 0 !important; display: flex; gap: 8px; margin: 0 0 14px; }
+.agenda-kegiatan .nav-tabs > li { float: none; margin: 0; }
+.agenda-kegiatan .nav-tabs > li > a { margin: 0; padding: 6px 14px; border: 0 !important; border-radius: 999px; background: var(--perm) !important; color: var(--redup) !important; font-size: 13px; font-weight: 600; }
+.agenda-kegiatan .nav-tabs > li.active > a, .agenda-kegiatan .nav-tabs > li.active > a:hover, .agenda-kegiatan .nav-tabs > li > a:hover { background: var(--aksen-latar) !important; color: var(--aksen-teks) !important; }
+.agenda-kegiatan .sidebar-latest { list-style: none; margin: 0; padding: 0; }
+.agenda-kegiatan .sidebar-latest li { padding: 16px 0; border-bottom: 1px solid var(--garis); }
+.agenda-kegiatan .sidebar-latest li:first-child { padding-top: 0; }
+.agenda-kegiatan .sidebar-latest li:last-child { border-bottom: 0; }
+.agenda-kegiatan table { width: 100%; background: transparent !important; font-size: 13.5px; }
+.agenda-kegiatan td, .agenda-kegiatan th { background: transparent !important; border: 0 !important; padding: 2px 0; color: var(--redup) !important; font-weight: 400; vertical-align: top; }
+.agenda-kegiatan td:first-child[colspan] { padding-bottom: 6px; }
+.agenda-kegiatan td[colspan] a { color: var(--judul); font-size: 16px; font-weight: 600; }
+.agenda-kegiatan td[colspan] a:hover { color: var(--aksen-teks); }
+.agenda-kegiatan #isi-meta-agenda { color: var(--teks) !important; }
+.agenda-kegiatan .tab-pane { background: transparent; }
+
+/* Aparatur: tampil 3 saja, tautan ke daftar lengkap */
+.beranda-kanan .daftar-aparatur li:nth-child(n+4) { display: none; }
+.beranda-kanan .widget-aparatur .lihat-semua { background: transparent; border: 1px solid var(--garis-kuat); color: var(--aksen-teks); border-radius: 10px; }
+.beranda-kanan .widget-aparatur .lihat-semua:hover { background: var(--aksen-latar); color: var(--aksen-teks); }
+.beranda-kanan .daftar-aparatur li { border-color: var(--garis); }
+
+/* Tema gelap konsisten: matikan sisa blok putih bawaan Bootstrap/Natra */
+html[data-tema="gelap"], html[data-tema="gelap"] body { background: var(--bg) !important; color: var(--teks); }
+html[data-tema="gelap"] .content_bottom, html[data-tema="gelap"] .content_left, html[data-tema="gelap"] .beranda-utama,
+html[data-tema="gelap"] body > .container, html[data-tema="gelap"] #wrapper, html[data-tema="gelap"] section { background-color: transparent !important; }
+html[data-tema="gelap"] .box, html[data-tema="gelap"] .panel, html[data-tema="gelap"] .well,
+html[data-tema="gelap"] .single_page_area, html[data-tema="gelap"] .tab-pane { background-color: var(--perm); color: var(--teks); border-color: var(--garis); box-shadow: none; }
+html[data-tema="gelap"] .agenda-kegiatan .tab-pane { background-color: transparent; }
+html[data-tema="gelap"] .form-control { background: var(--perm-2); color: var(--teks); border-color: var(--garis-kuat); }
+html[data-tema="gelap"] .dropdown-menu { background: var(--perm); border: 1px solid var(--garis); box-shadow: 0 12px 32px rgba(0, 0, 0, .4); }
+html[data-tema="gelap"] .dropdown-menu > li > a { color: var(--teks); }
+html[data-tema="gelap"] .dropdown-menu > li > a:hover { background: var(--aksen-latar); color: var(--aksen-teks); }
+html[data-tema="gelap"] .table, html[data-tema="gelap"] table { color: var(--teks); }
+html[data-tema="gelap"] hr { border-color: var(--garis); }
+
+/* Sambungan antar-section lebih rapat agar tinggi kolom mendekati */
+.lihat-semua-berita { margin-top: 20px; }
+.ringkas-beranda .artikel-item { padding: 18px 0; }
+.ringkas-beranda .artikel-item .foto { aspect-ratio: 16 / 10; }
+@media (max-width: 991px) { .beranda-kiri { gap: 36px; } }
+
+/* ==========================================================================
+   v6.8 - Peta kantor kembali sebagai band lebar; widget kanan flat (hairline, tanpa kotak)
+   ========================================================================== */
+/* Widget kanan: tanpa kotak, dipisah garis tipis */
+.beranda-kanan { gap: 0; }
+.beranda-kanan .hari-ini-grid { gap: 0; }
+.beranda-kanan .single_bottom_rightbar, .beranda-kanan .kartu-sholat, .beranda-kanan .kartu-cuaca {
+    background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--garis) !important;
+    border-radius: 0 !important; padding: 0 0 26px !important; margin: 0 0 26px !important;
+}
+.beranda-kanan > :last-child, .beranda-kanan .hari-ini-grid > :last-child { border-bottom: 0 !important; margin-bottom: 0 !important; padding-bottom: 0 !important; }
+.beranda-kanan .single_bottom_rightbar > h2 { border: 0; padding: 0; margin: 0 0 14px; font-size: 16px; }
+.beranda-kanan .kartu-atas h3, .beranda-kanan .kartu-cuaca h3 { font-size: 16px !important; }
+.beranda-kanan .widget-aparatur .lihat-semua { background: transparent; border: 0; padding: 8px 0 0; text-align: left; color: var(--aksen-teks); }
+.beranda-kanan .widget-aparatur .lihat-semua:hover { background: transparent; text-decoration: underline; }
+
+/* Peta lokasi kantor: peta kiri (8) + alamat kanan (4), selebar kolom di atas */
+.lokasi-kantor { max-width: var(--lebar-halaman); margin: 64px auto 0; padding: 40px 24px 0; border-top: 1px solid var(--garis); }
+.lokasi-kantor .single_bottom_rightbar { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; overflow: visible; }
+.lokasi-kantor .single_bottom_rightbar > h2 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; margin: 0 0 20px; padding: 0; border: 0 !important; color: var(--judul); }
+.lokasi-kantor .single_bottom_rightbar > h2 i { display: none; }
+.lokasi-kantor .box-body { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); grid-auto-rows: min-content; column-gap: 48px; row-gap: 14px; align-items: start; }
+.lokasi-kantor #map_canvas { grid-column: 1; grid-row: 1 / span 4; height: 300px !important; border-radius: 14px; overflow: hidden; background: var(--perm); border: 1px solid var(--garis); }
+.lokasi-kantor .leaflet-container { background: var(--perm); border-radius: 14px; }
+.lokasi-kantor button[data-toggle="collapse"] { display: none; }
+.lokasi-kantor #collapse2 { display: block !important; height: auto !important; grid-column: 2; grid-row: 1; margin: 0 !important; }
+.lokasi-kantor #collapse2 br, .lokasi-kantor #collapse2 hr, .lokasi-kantor #collapse2 img { display: none; }
+.lokasi-kantor .tabel-info, .lokasi-kantor .info-desa table { width: 100%; font-size: 14px; background: transparent !important; }
+.lokasi-kantor .info-desa td { border: 0 !important; padding: 6px 0 !important; height: auto !important; color: var(--teks) !important; vertical-align: top; background: transparent !important; }
+.lokasi-kantor .info-desa td:first-child { color: var(--redup) !important; width: 30%; }
+.lokasi-kantor .info-desa td:nth-child(2) { display: none; }
+.lokasi-kantor button.btn { grid-column: 2; grid-row: 2; justify-self: start; height: 40px; padding: 0 18px; margin: 0 !important; background: transparent !important; border: 1px solid var(--garis-kuat) !important; border-radius: 8px; width: auto; }
+.lokasi-kantor button.btn a { color: var(--aksen-teks) !important; font-weight: 600; font-size: 14px; }
+.lokasi-kantor button.btn:hover { background: var(--aksen-latar) !important; border-color: var(--aksen) !important; }
+@media (max-width: 991px) {
+    .lokasi-kantor { margin-top: 48px; padding: 32px 18px 0; }
+    .lokasi-kantor .box-body { grid-template-columns: 1fr; }
+    .lokasi-kantor #map_canvas, .lokasi-kantor #collapse2, .lokasi-kantor button.btn { grid-column: 1; grid-row: auto; }
+    .lokasi-kantor #map_canvas { height: 240px !important; }
+}
