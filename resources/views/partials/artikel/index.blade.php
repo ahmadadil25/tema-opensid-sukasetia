@@ -41,11 +41,11 @@
         <nav class="akses-cepat" aria-label="Akses cepat">
             <div class="container">
                 @if ((bool) setting('layanan_mandiri'))
-                    <a href="{{ site_url('layanan-mandiri') }}"><i class="fa fa-file-text-o" aria-hidden="true"></i><span><span class="judul-akses">Layanan Mandiri</span><small>Administrasi &amp; Surat</small></span></a>
+                    <a href="{{ site_url('layanan-mandiri') }}"><i class="fa fa-file-text-o" aria-hidden="true"></i><span><span class="judul-akses">Layanan Mandiri</span><small>Surat &amp; administrasi</small></span></a>
                 @endif
-                <a href="{{ site_url('pengaduan') }}"><i class="fa fa-comment-o" aria-hidden="true"></i><span><span class="judul-akses">Pengaduan Warga</span><small>Keluhan &amp; Saran</small></span></a>
-                <a href="{{ site_url('pemerintah') }}"><i class="fa fa-users" aria-hidden="true"></i><span><span class="judul-akses">Aparatur Pemerintahan</span><small>Perangkat {{ ucwords(setting('sebutan_desa')) }}</small></span></a>
-                <a href="{{ site_url('galeri') }}"><i class="fa fa-picture-o" aria-hidden="true"></i><span><span class="judul-akses">Galeri {{ ucwords(setting('sebutan_desa')) }}</span><small>Kegiatan Warga</small></span></a>
+                <a href="{{ site_url('pengaduan') }}"><i class="fa fa-comment-o" aria-hidden="true"></i><span><span class="judul-akses">Pengaduan Warga</span><small>Keluhan &amp; saran</small></span></a>
+                <a href="{{ site_url('pembangunan') }}"><i class="fa fa-bar-chart" aria-hidden="true"></i><span><span class="judul-akses">Transparansi</span><small>Pembangunan &amp; anggaran</small></span></a>
+                <a href="{{ site_url('galeri') }}"><i class="fa fa-picture-o" aria-hidden="true"></i><span><span class="judul-akses">Potensi &amp; Galeri</span><small>Wisata dan kegiatan desa</small></span></a>
             </div>
         </nav>
     @endif
@@ -54,7 +54,7 @@
 @section('content')
     @php
         $beranda = empty($judul_kategori) && empty($cari);
-        $title = (!empty($judul_kategori)) ? $judul_kategori : 'Berita & Artikel Terkini';
+        $title = (!empty($judul_kategori)) ? $judul_kategori : 'Berita & Kegiatan Terbaru';
         if (is_array($title)) {
             foreach ($title as $item) {
                 $title = $item;
@@ -77,7 +77,7 @@
         @endif
         <div class="judul-berita">
             <h2>{{ $title }}</h2>
-            @if (!empty($menu_kiri))
+            @if (!empty($menu_kiri) && !$beranda)
                 <div class="tab-kategori">
                     <a href="{{ site_url() }}" class="{{ $beranda ? 'aktif' : '' }}">Semua</a>
                     @foreach (collect($menu_kiri)->take(4) as $kat)
@@ -87,17 +87,21 @@
             @endif
         </div>
         @if ($artikel->count() > 0)
-            <div class="daftar-artikel">
-                @foreach ($artikel as $post)
+            <div class="daftar-artikel {{ $beranda ? 'ringkas-beranda' : '' }}">
+                @foreach ($beranda ? $artikel->take(4) : $artikel as $post)
                     @include('theme::partials.artikel.list', ['post' => $post])
                 @endforeach
             </div>
-            @include('theme::commons.page')
+            @if ($beranda)
+                @php $kat_pertama = !empty($menu_kiri) ? collect($menu_kiri)->first() : null; @endphp
+                @if ($kat_pertama)
+                    <p class="lihat-semua-berita"><a href="{{ ci_route('artikel/kategori/' . $kat_pertama['slug']) }}">Lihat semua berita <i class="fa fa-arrow-right" aria-hidden="true"></i></a></p>
+                @endif
+            @else
+                @include('theme::commons.page')
+            @endif
         @else
             @include('theme::partials.artikel.empty', ['title' => $title])
-        @endif
-        @if ($beranda)
-            @include('theme::partials.hari-ini')
         @endif
     </div>
 @endsection

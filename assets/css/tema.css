@@ -264,3 +264,21 @@ h1, h2, h3, h4, h5, h6, .brand-nama, .title_text { letter-spacing: -.02em; font-
 .bar-alat .btn-aksen { height: 34px; padding: 0 14px; font-size: 13px; }
 .tombol-tema { width: 34px; height: 34px; padding: 0; }
 .pagination > li > a, .pagination > li > span, .page-link { border-radius: 8px !important; }
+
+/* v6.5: beranda ringkas */
+.beranda-utama { padding-top: 56px; }
+.akses-cepat { border: 0; background: transparent; padding-top: 24px; }
+.akses-cepat .container { gap: 16px; }
+.akses-cepat a { padding: 20px; border-radius: 12px; background: var(--perm); border: 0; }
+.akses-cepat a:hover { background: var(--aksen-latar); }
+.akses-cepat small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--redup); }
+.judul-berita { margin-bottom: 24px; }
+.judul-berita h2 { font-size: 26px; }
+.ringkas-beranda { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
+.ringkas-beranda .artikel-item { margin: 0; }
+.lihat-semua-berita { margin: 28px 0 0; }
+.lihat-semua-berita a { font-weight: 600; font-size: 14.5px; color: var(--aksen); }
+.info-ringkas { margin-top: 72px; padding: 56px 0; background: var(--perm); }
+.info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; max-width: var(--lebar-halaman, 1180px); margin: 0 auto; padding: 0 24px; }
+.info-grid .single_bottom_rightbar { margin: 0; background: transparent; border: 0; box-shadow: none; padding: 0; }
+@media (max-width: 991px) { .info-grid { grid-template-columns: 1fr; gap: 28px; } .ringkas-beranda { grid-template-columns: 1fr; } .akses-cepat .container { gap: 10px; } }
