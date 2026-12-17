@@ -14,6 +14,7 @@
                         @endforeach
                     </div>
                 </section>
+                @include('theme::partials.hari-ini')
             @else
                 <div class="row tata-utama">
                     <div class="col-lg-9 col-md-9">
