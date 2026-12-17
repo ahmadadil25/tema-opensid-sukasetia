@@ -9,7 +9,7 @@
         var t = null;
         try { t = localStorage.getItem('tema-sukasetia'); } catch (e) {}
         if (t !== 'terang' && t !== 'gelap') {
-            t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'terang' : 'gelap';
+            t = 'gelap';
         }
         document.documentElement.setAttribute('data-tema', t);
     })();

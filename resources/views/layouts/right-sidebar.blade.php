@@ -5,16 +5,18 @@
         <div class="content_bottom">
             @if (empty($judul_kategori) && empty($cari) && $__env->yieldContent('hero'))
                 <div class="beranda-utama">
-                    @yield('content')
-                </div>
-                <section class="info-ringkas" aria-label="Informasi desa">
-                    <div class="info-grid">
-                        @foreach (['aparatur_desa' => 'Aparatur Desa', 'agenda' => 'Agenda', 'peta_lokasi_kantor' => 'Lokasi Kantor'] as $w => $j)
-                            @includeIf("theme::widgets.{$w}", ['judul_widget' => $j])
-                        @endforeach
+                    <div class="beranda-grid">
+                        <div class="beranda-kiri">
+                            @yield('content')
+                        </div>
+                        <aside class="beranda-kanan" aria-label="Informasi harian desa">
+                            @include('theme::partials.hari-ini')
+                            @foreach (['aparatur_desa' => 'Aparatur Desa', 'agenda' => 'Agenda'] as $w => $j)
+                                @includeIf("theme::widgets.{$w}", ['judul_widget' => $j])
+                            @endforeach
+                        </aside>
                     </div>
-                </section>
-                @include('theme::partials.hari-ini')
+                </div>
             @else
                 <div class="row tata-utama">
                     <div class="col-lg-9 col-md-9">
