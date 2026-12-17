@@ -135,3 +135,8 @@ body .container { max-width: 1160px; }
     .kartu-berita.kartu-utama .foto img, .kartu-utama .foto-kosong { height: 210px; }
     .navbar-default .navbar-nav > li > a { margin: 0; padding: 12px 4px; }
 }
+
+/* Perbaikan: #header dan #navarea di-float oleh Natra (width 100%). Hero grid berkolom
+   minmax(0, ...) bisa menyempit jadi lebar 0 di sebelah float. Paksa turun di bawahnya. */
+.zona-atas > .container::after { content: ""; display: table; clear: both; }
+.hero-desa { clear: both; width: 100%; }
