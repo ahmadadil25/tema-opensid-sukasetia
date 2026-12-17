@@ -214,3 +214,25 @@ body.tanpa-hero #konten { padding-top: 36px; }
     .judul-berita h2 { font-size: 20px; }
 }
 @media (max-width: 480px) { .akses-cepat a { padding: 16px 4px; gap: 10px; } .akses-cepat i { width: 20px; font-size: 18px; } }
+
+/* ---------- Perbaikan sidebar (v6.2) ---------- */
+/* Natra: .single_bottom_rightbar { float: left } membuat widget dan jam saling menyelip */
+.content_bottom > .row.tata-utama > [class*="col-"] { display: flow-root; }
+.single_bottom_rightbar { float: none !important; display: block; width: 100% !important; clear: both; }
+.single_bottom_rightbar > h2, .single_bottom_rightbar h2 { padding: 0 !important; margin: 0 0 12px !important; text-indent: -.5em; text-transform: none; font-size: 14px; line-height: 1.3; position: static; }
+.single_bottom_rightbar > h2::after { display: none !important; }
+.single_bottom_rightbar ul li > a::before { display: none; }
+.single_bottom_rightbar .tab-content, .single_bottom_rightbar .tab-pane, .single_bottom_rightbar .sidebar-latest,
+.single_bottom_rightbar .sidebar-latest li, .single_bottom_rightbar table, .single_bottom_rightbar td, .single_bottom_rightbar th { background: transparent !important; }
+.single_bottom_rightbar .tab-content { padding-top: 12px; }
+.single_bottom_rightbar .nav-tabs { border-bottom: 1px solid var(--garis) !important; margin: 0; }
+.single_bottom_rightbar .nav-tabs > li > a, .single_bottom_rightbar .nav-tabs > li.active > a, .single_bottom_rightbar .nav-tabs > li.active > a:hover, .single_bottom_rightbar .nav-tabs > li.active > a:focus {
+    background: none !important; border: 0 !important; border-bottom: 2px solid transparent !important; border-radius: 0; margin: 0 14px -1px 0; padding: 4px 0 8px; font-size: 13px; font-weight: 500; color: var(--redup) !important;
+}
+.single_bottom_rightbar .nav-tabs > li.active > a { color: var(--aksen) !important; border-bottom-color: var(--aksen) !important; font-weight: 600; }
+.single_bottom_rightbar .nav-tabs > li > a:hover { background: none !important; color: var(--judul) !important; }
+.single_bottom_rightbar #table-agenda { margin-bottom: 14px; }
+.single_bottom_rightbar #table-agenda td a { display: block; padding: 0 0 4px; border: 0; font-weight: 600; color: var(--judul); }
+.single_bottom_rightbar td, .single_bottom_rightbar th { font-size: 12.5px; }
+#jam { float: none !important; clear: both; width: 100% !important; }
+.single_bottom_rightbar .box-body, #agenda, #agenda .tab-content { background: transparent !important; }
