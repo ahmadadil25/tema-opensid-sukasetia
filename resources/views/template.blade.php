@@ -7,21 +7,21 @@
     <!-- </head> -->
 </head>
 
-<body onLoad="renderDate()">
+<body onLoad="renderDate()" class="{{ trim($__env->yieldContent('hero')) !== '' ? '' : 'tanpa-hero' }}">
     <a class="scrollToTop" href="#"><i class="fa fa-angle-up"></i></a>
     @php $ada_hero = trim($__env->yieldContent('hero')) !== ''; @endphp
-    <div class="zona-atas {{ $ada_hero ? '' : 'ringkas' }}">
-        <div class="container">
-            <header id="header">
-                @include('theme::partials.header')
-            </header>
-            <div id="navarea">
+    <a class="lompat" href="#konten">Lewati ke konten</a>
+    <header class="bar-atas">
+        <div class="container bar-dalam">
+            @include('theme::partials.header')
+            <div class="bar-menu">
                 @include('theme::partials.menu_head')
             </div>
-            @yield('hero')
+            @include('theme::partials.bar_alat')
         </div>
-    </div>
-    <div class="container">
+    </header>
+    @yield('hero')
+    <div class="container" id="konten">
         @yield('layout')
     </div>
     <footer id="footer">
@@ -47,6 +47,19 @@
         }
     </script>
     @stack('scripts')
+    <script>
+        (function () {
+            var root = document.documentElement;
+            document.addEventListener('click', function (e) {
+                var tombol = e.target.closest ? e.target.closest('.tombol-tema') : null;
+                if (!tombol) return;
+                var baru = root.getAttribute('data-tema') === 'terang' ? 'gelap' : 'terang';
+                root.setAttribute('data-tema', baru);
+                try { localStorage.setItem('tema-sukasetia', baru); } catch (err) {}
+                tombol.setAttribute('aria-pressed', baru === 'gelap' ? 'true' : 'false');
+            });
+        })();
+    </script>
 </body>
 
 </html>

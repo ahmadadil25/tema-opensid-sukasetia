@@ -3,6 +3,17 @@
 @php defined('FOTO_TIDAK_TERSEDIA') or define('FOTO_TIDAK_TERSEDIA', theme_config('foto_tidak_tersedia') ? base_url(theme_config('foto_tidak_tersedia')) : asset('images/404-image-not-found.jpg')) @endphp
 @php $desa_title =  ucwords(setting('sebutan_desa')) . ' '. $desa['nama_desa'] . ' '. ucwords(setting('sebutan_kecamatan')) . ' '. $desa['nama_kecamatan'] . ' '. ucwords(setting('sebutan_kabupaten')) . ' '. $desa['nama_kabupaten']; @endphp
 
+<script>
+    /* Mode tampilan: simpan pilihan, default ikut pengaturan perangkat. Dijalankan sebelum CSS agar tidak berkedip. */
+    (function () {
+        var t = null;
+        try { t = localStorage.getItem('tema-sukasetia'); } catch (e) {}
+        if (t !== 'terang' && t !== 'gelap') {
+            t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'terang' : 'gelap';
+        }
+        document.documentElement.setAttribute('data-tema', t);
+    })();
+</script>
 <meta http-equiv="encoding" content="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name='viewport' content='width=device-width, initial-scale=1' />
@@ -79,6 +90,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ theme_asset('css/modern.css') }}&amp;r=20261217e">
 <link rel="stylesheet" href="{{ theme_asset('css/minimal.css') }}&amp;r=20261218c">
+<link rel=\"stylesheet\" href=\"{{ theme_asset('css/tema.css') }}&amp;r=20261219a\">
 @if (theme_config('jam', true))
     <script type="text/javascript">
         window.setTimeout("renderDate()", 1);
