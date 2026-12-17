@@ -10,7 +10,7 @@
                     @if ($ada_foto)
                         <img data-src="{{ AmbilFotoArtikel($post['gambar'], 'sedang') }}" src="{{ asset('images/img-loader.gif') }}" class="yall_lazy" alt="{{ $post['judul'] }}" />
                     @else
-                        <img src="{{ theme_asset('images/noimage.png') }}" alt="{{ $post['judul'] }}" />
+                        <span class="foto-kosong"><i class="fa fa-newspaper-o"></i></span>
                     @endif
                 </a>
                 <div class="teks">

@@ -17,8 +17,8 @@
                                     <img data-src="{{ AmbilFotoArtikel($headline['gambar'], 'sedang') }}" src="{{ asset('images/img-loader.gif') }}" width="300" class="yall_lazy img-fluid img-thumbnail hidden-sm hidden-xs" style="float:left; margin:0 8px 4px 0;" />
                                     <img data-src="{{ AmbilFotoArtikel($headline['gambar'], 'sedang') }}" src="{{ asset('images/img-loader.gif') }}" width="100%" class="yall_lazy img-fluid img-thumbnail hidden-lg hidden-md" style="float:left; margin:0 8px 4px 0;" />
                                 @else
-                                    <img src="{{ theme_asset('images/noimage.png') }}" width="300px" class="img-fluid img-thumbnail hidden-sm hidden-xs" style="float:left; margin:0 8px 4px 0;" />
-                                    <img src="{{ theme_asset('images/noimage.png') }}" width="100%" class="img-fluid img-thumbnail hidden-lg hidden-md" style="float:left; margin:0 8px 4px 0;" />
+                                    <span class="foto-kosong"><i class="fa fa-newspaper-o"></i></span>
+                                    <span class="foto-kosong"><i class="fa fa-newspaper-o"></i></span>
                                 @endif
                             @endif
                         </a>
