@@ -543,3 +543,8 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
     .lokasi-kantor #collapse2 { display: block !important; visibility: visible !important; height: auto !important; }
     .lokasi-kantor button.btn { align-self: flex-start; }
 }
+
+/* v6.14 - Alamat lokasi kantor: jarak baris dilonggarkan */
+.lokasi-kantor .info-desa td { padding: 10px 0 !important; line-height: 1.6; font-size: 14.5px; }
+.lokasi-kantor .info-desa tr { border-bottom: 1px solid var(--garis) !important; }
+.lokasi-kantor .info-desa tr:last-child { border-bottom: 0 !important; }
