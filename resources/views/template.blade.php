@@ -8,6 +8,33 @@
 </head>
 
 <body onLoad="renderDate()" class="{{ trim($__env->yieldContent('hero')) !== '' ? '' : 'tanpa-hero' }}">
+    <div id="layer-intro" role="status" aria-label="Memuat website">
+        <img src="{{ gambar_desa($desa['logo']) }}" alt="Logo Kabupaten Tasikmalaya">
+        <p class="intro-judul">Website Resmi<br>Desa Sukasetia</p>
+        <p class="intro-sub">Kecamatan Cisayong, Kabupaten Tasikmalaya</p>
+        <div class="intro-loading" aria-hidden="true"></div>
+    </div>
+    <script>
+        (function () {
+            var intro = document.getElementById('layer-intro');
+            if (!intro) return;
+            var sudah = false;
+            try { sudah = sessionStorage.getItem('intro-sukasetia') === '1'; } catch (e) {}
+            if (sudah) { intro.remove(); return; }
+            try { sessionStorage.setItem('intro-sukasetia', '1'); } catch (e) {}
+            var mulai = Date.now();
+            function hilang() {
+                if (!intro.parentNode) return;
+                intro.classList.add('intro-hilang');
+                setTimeout(function () { intro.remove(); }, 450);
+            }
+            intro.addEventListener('click', hilang);
+            window.addEventListener('load', function () {
+                setTimeout(hilang, Math.max(0, 900 - (Date.now() - mulai)));
+            });
+            setTimeout(hilang, 1600);
+        })();
+    </script>
     <a class="scrollToTop" href="#"><i class="fa fa-angle-up"></i></a>
     @php $ada_hero = trim($__env->yieldContent('hero')) !== ''; @endphp
     <a class="lompat" href="#konten">Lewati ke konten</a>
