@@ -71,7 +71,7 @@
             document.getElementById('ikon-cuaca').className = 'fa ' + ikonCuaca(pertama.weather_desc);
             document.getElementById('lembap-cuaca').textContent = 'Lembap ' + pertama.hu + '%';
             document.getElementById('angin-cuaca').textContent = 'Angin ' + String(pertama.ws).replace('.', ',') + ' km/j';
-            var hujan = tampil.slice(1).filter(function (slot) { return slot.tp > 0; })[0];
+            var hujan = tampil.slice(1).filter(function (slot) { return (slot.tp ?? 0) > 0 || /hujan|petir/i.test(slot.weather_desc); })[0];
             document.getElementById('hujan-berikutnya').textContent = 'Prakiraan pukul ' + pertama.local_datetime.slice(11, 16).replace(':', '.') + ' WIB' + (hujan ? ' · hujan berikutnya pukul ' + hujan.local_datetime.slice(11, 16).replace(':', '.') : '');
             var strip = document.getElementById('strip-cuaca');
             tampil.forEach(function (slot, i) {
@@ -80,7 +80,7 @@
                 item.querySelector('span').textContent = slot.local_datetime.slice(11, 16).replace(':', '.');
                 item.querySelector('i').className = 'fa ' + ikonCuaca(slot.weather_desc);
                 item.querySelector('strong').textContent = slot.t + '°'; item.querySelector('small').textContent = slot.weather_desc;
-                item.querySelector('em').textContent = String(slot.tp ?? 0).replace('.', ',') + ' mm'; item.querySelector('.batang-hujan b').style.height = Math.min(34, 3 + (slot.tp ?? 0) * 3) + 'px'; strip.appendChild(item);
+                if (slot.tp == null) { item.querySelector('em').style.display = 'none'; item.querySelector('.batang-hujan').style.display = 'none'; } else { item.querySelector('em').textContent = String(slot.tp).replace('.', ',') + ' mm'; item.querySelector('.batang-hujan b').style.height = Math.min(34, 3 + slot.tp * 3) + 'px'; } strip.appendChild(item);
             });
             var ringkasan = document.getElementById('ringkasan-cuaca');
             hasil.data[0].cuaca.slice(0, 3).forEach(function (hari, i) {
