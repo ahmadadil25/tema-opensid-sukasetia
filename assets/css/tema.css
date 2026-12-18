@@ -677,3 +677,6 @@ html[data-tema="terang"] .ringkas-beranda .foto, html[data-tema="terang"] .kartu
 html[data-tema="terang"] .card-pemerintah, html[data-tema="terang"] .box.box-primary {
     border: 0 !important; background: transparent !important; box-shadow: none !important;
 }
+html[data-tema="terang"] .box, html[data-tema="terang"] .box-body, html[data-tema="terang"] .panel {
+    border: 0 !important; background: transparent !important; box-shadow: none !important;
+}
