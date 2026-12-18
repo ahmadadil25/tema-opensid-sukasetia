@@ -24,103 +24,94 @@
             @php $merge = array_merge($hari_ini, $yad, $lama); @endphp
             @if (count($merge ?? []) > 0)
                 <div id="hari-ini" class="tab-pane fade in active">
-                    <ul class="sidebar-latest">
+                    <div class="agenda-list">
                         @foreach ($hari_ini as $agenda)
-                            <li>
-                                <table id="table-agenda" width="100%">
-                                    <tr>
-                                        <td colspan="3"><a href="{{ site_url('artikel/' . buat_slug($agenda)) }}">{{ $agenda['judul'] }}</a></td>
-                                    </tr>
-                                    <tr>
-                                        <th id="label-meta-agenda" width="30%">Waktu</th>
-                                        <td width="5%">:</td>
-                                        <td id="isi-meta-agenda" width="65%">{{ tgl_indo($agenda["tgl_agenda"]) }}</td>
-                                    </tr>
-                                    <tr>
-                                        <th id="label-meta-agenda">Lokasi</th>
-                                        <td>:</td>
-                                        <td id="isi-meta-agenda">{{ $agenda['lokasi_kegiatan'] }}</td>
-                                    </tr>
-                                    <tr>
-                                        <th id="label-meta-agenda">Koordinator</th>
-                                        <td>:</td>
-                                        <td id="isi-meta-agenda">{{ $agenda['koordinator_kegiatan'] }}</td>
-                                    </tr>
-                                </table>
-                            </li>
+                            @php
+                                $tgl = strtotime($agenda['tgl_agenda']);
+                                $bulan = ['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES'][date('n', $tgl) - 1];
+                            @endphp
+                            <article class="agenda-card">
+                                <div class="date-badge">
+                                    <div class="month">{{ $bulan }}</div>
+                                    <div class="day">{{ date('j', $tgl) }}</div>
+                                    <div class="year">{{ date('Y', $tgl) }}</div>
+                                </div>
+                                <div class="agenda-body">
+                                    <h4><a href="{{ site_url('artikel/' . buat_slug($agenda)) }}">{{ $agenda['judul'] }}</a></h4>
+                                    <div class="agenda-meta-row">
+                                        @if (!empty($agenda['lokasi_kegiatan']))
+                                            <span class="agenda-meta-item"><i class="fa fa-map-marker"></i> {{ $agenda['lokasi_kegiatan'] }}</span>
+                                        @endif
+                                        @if (!empty($agenda['koordinator_kegiatan']))
+                                            <span class="agenda-meta-item"><i class="fa fa-users"></i> {{ $agenda['koordinator_kegiatan'] }}</span>
+                                        @endif
+                                    </div>
+                                </div>
+                            </article>
                         @endforeach
-                    </ul>
+                    </div>
                 </div>
 
                 <div id="yad" class="tab-pane fade @if (count($hari_ini ?? []) == 0) in active @endif">
-                    <ul class="sidebar-latest">
+                    <div class="agenda-list">
                         @if (count($yad ?? []) > 0)
                             @foreach ($yad as $agenda)
-                                <li>
-                                    <table id="table-agenda" width="100%">
-                                        <tr>
-                                            <td colspan="3"><a href="{{ site_url('artikel/' . buat_slug($agenda)) }}">{{ $agenda['judul'] }}</a></td>
-                                        </tr>
-                                        <tr>
-                                            <th id="label-meta-agenda" width="30%">Waktu</th>
-                                            <td width="5%">:</td>
-                                            <td id="isi-meta-agenda" width="65%">{{ tgl_indo($agenda["tgl_agenda"]) }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th id="label-meta-agenda">Lokasi</th>
-                                            <td>:</td>
-                                            <td id="isi-meta-agenda">{{ $agenda['lokasi_kegiatan'] }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th id="label-meta-agenda">Koordinator</th>
-                                            <td>:</td>
-                                            <td id="isi-meta-agenda">{{ $agenda['koordinator_kegiatan'] }}</td>
-                                        </tr>
-                                    </table>
-                                </li>
+                                @php
+                                $tgl = strtotime($agenda['tgl_agenda']);
+                                $bulan = ['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES'][date('n', $tgl) - 1];
+                            @endphp
+                            <article class="agenda-card">
+                                <div class="date-badge">
+                                    <div class="month">{{ $bulan }}</div>
+                                    <div class="day">{{ date('j', $tgl) }}</div>
+                                    <div class="year">{{ date('Y', $tgl) }}</div>
+                                </div>
+                                <div class="agenda-body">
+                                    <h4><a href="{{ site_url('artikel/' . buat_slug($agenda)) }}">{{ $agenda['judul'] }}</a></h4>
+                                    <div class="agenda-meta-row">
+                                        @if (!empty($agenda['lokasi_kegiatan']))
+                                            <span class="agenda-meta-item"><i class="fa fa-map-marker"></i> {{ $agenda['lokasi_kegiatan'] }}</span>
+                                        @endif
+                                        @if (!empty($agenda['koordinator_kegiatan']))
+                                            <span class="agenda-meta-item"><i class="fa fa-users"></i> {{ $agenda['koordinator_kegiatan'] }}</span>
+                                        @endif
+                                    </div>
+                                </div>
+                            </article>
                             @endforeach
                         @endif
-                    </ul>
+                    </div>
                 </div>
 
                 <div id="lama" class="tab-pane fade @if (count($merge ?? []) == 0) in active @endif">
-                    <marquee
-                        onmouseover="this.stop()"
-                        onmouseout="this.start()"
-                        scrollamount="2"
-                        direction="up"
-                        width="100%"
-                        height="100"
-                        align="center"
-                        behavior="alternate"
-                    >
-                        <ul class="sidebar-latest">
+                    
+                        <div class="agenda-list">
                             @foreach ($lama as $agenda)
-                                <li>
-                                    <table id="table-agenda" width="100%">
-                                        <tr>
-                                            <td colspan="3"><a href="{{ site_url('artikel/' . buat_slug($agenda)) }}">{{ $agenda['judul'] }}</a></td>
-                                        </tr>
-                                        <tr>
-                                            <th id="label-meta-agenda" width="30%">Waktu</th>
-                                            <td width="5%">:</td>
-                                            <td id="isi-meta-agenda" width="65%">{{ tgl_indo($agenda["tgl_agenda"]) }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th id="label-meta-agenda">Lokasi</th>
-                                            <td>:</td>
-                                            <td id="isi-meta-agenda">{{ $agenda['lokasi_kegiatan'] }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th id="label-meta-agenda">Koordinator</th>
-                                            <td>:</td>
-                                            <td id="isi-meta-agenda">{{ $agenda['koordinator_kegiatan'] }}</td>
-                                        </tr>
-                                    </table>
-                                </li>
+                                @php
+                                $tgl = strtotime($agenda['tgl_agenda']);
+                                $bulan = ['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES'][date('n', $tgl) - 1];
+                            @endphp
+                            <article class="agenda-card">
+                                <div class="date-badge">
+                                    <div class="month">{{ $bulan }}</div>
+                                    <div class="day">{{ date('j', $tgl) }}</div>
+                                    <div class="year">{{ date('Y', $tgl) }}</div>
+                                </div>
+                                <div class="agenda-body">
+                                    <h4><a href="{{ site_url('artikel/' . buat_slug($agenda)) }}">{{ $agenda['judul'] }}</a></h4>
+                                    <div class="agenda-meta-row">
+                                        @if (!empty($agenda['lokasi_kegiatan']))
+                                            <span class="agenda-meta-item"><i class="fa fa-map-marker"></i> {{ $agenda['lokasi_kegiatan'] }}</span>
+                                        @endif
+                                        @if (!empty($agenda['koordinator_kegiatan']))
+                                            <span class="agenda-meta-item"><i class="fa fa-users"></i> {{ $agenda['koordinator_kegiatan'] }}</span>
+                                        @endif
+                                    </div>
+                                </div>
+                            </article>
                             @endforeach
                         </ul>
-                    </marquee>
+                    
                 </div>
             @else
                 <p>Belum ada agenda</p>
