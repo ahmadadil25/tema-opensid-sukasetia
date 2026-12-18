@@ -67,7 +67,8 @@
             if (!alat || !dalam) return;
             function atur() {
                 var panel = document.querySelector('.navbar-collapse');
-                var pindah = window.innerWidth <= 991 && window.scrollY > 120 && panel;
+                var sudahPindah = alat.parentNode === panel;
+                var pindah = window.innerWidth <= 991 && panel && (sudahPindah ? window.scrollY > 60 : window.scrollY > 180);
                 document.body.classList.toggle('tergulir', pindah);
                 var kepala = document.querySelector('.bar-atas');
                 if (panel && kepala) panel.style.top = kepala.getBoundingClientRect().bottom + 'px';
