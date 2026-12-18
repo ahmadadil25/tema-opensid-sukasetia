@@ -80,7 +80,7 @@
                 item.querySelector('span').textContent = slot.local_datetime.slice(11, 16).replace(':', '.');
                 item.querySelector('i').className = 'fa ' + ikonCuaca(slot.weather_desc);
                 item.querySelector('strong').textContent = slot.t + '°'; item.querySelector('small').textContent = slot.weather_desc;
-                item.querySelector('em').textContent = String(slot.tp).replace('.', ',') + ' mm'; item.querySelector('.batang-hujan b').style.height = Math.min(34, 3 + slot.tp * 3) + 'px'; strip.appendChild(item);
+                item.querySelector('em').textContent = String(slot.tp ?? 0).replace('.', ',') + ' mm'; item.querySelector('.batang-hujan b').style.height = Math.min(34, 3 + (slot.tp ?? 0) * 3) + 'px'; strip.appendChild(item);
             });
             var ringkasan = document.getElementById('ringkasan-cuaca');
             hasil.data[0].cuaca.slice(0, 3).forEach(function (hari, i) {

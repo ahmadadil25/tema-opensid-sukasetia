@@ -4,22 +4,7 @@
     @include('theme::partials.apbdesa-tema', $transparansi)
 @endif
 
-@if (theme_config('statistik_desa'))
-    <div class="blok-statistik">
-        <div class="container">
-            <h2>Statistik {{ ucwords(setting('sebutan_desa')) }}</h2>
-            <p class="sub">Keterbukaan informasi data kependudukan dan wilayah.</p>
-            <div class="grid-statistik">
-                <a href="{{ site_url('data-wilayah') }}"><span class="ikon-stat"><i class="fa fa-map-marker"></i></span>Wilayah</a>
-                <a href="{{ site_url('data-statistik/pendidikan-dalam-kk') }}"><span class="ikon-stat"><i class="fa fa-graduation-cap"></i></span>Pendidikan</a>
-                <a href="{{ site_url('data-statistik/pekerjaan') }}"><span class="ikon-stat"><i class="fa fa-briefcase"></i></span>Pekerjaan</a>
-                <a href="{{ site_url('data-statistik/agama') }}"><span class="ikon-stat"><i class="fa fa-university"></i></span>Agama</a>
-                <a href="{{ site_url('data-statistik/jenis-kelamin') }}"><span class="ikon-stat"><i class="fa fa-users"></i></span>Jenis Kelamin</a>
-                <a href="{{ site_url('data-statistik/rentang-umur') }}"><span class="ikon-stat"><i class="fa fa-bar-chart"></i></span>Rentang Umur</a>
-            </div>
-        </div>
-    </div>
-@endif
+<!-- Blok Statistik Desa disembunyikan: modul statistik belum aktif (data penduduk per orang belum masuk), tautannya mentok di Menu Belum Aktif. Aktifkan lagi setelah data masuk. -->
 
 <div class="footer_top">
     <div class="container">
