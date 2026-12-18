@@ -513,3 +513,17 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
 @media (min-width: 768px) {
     #sotk-mobile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; align-items: start; }
 }
+
+/* v6.11 - Agenda gaya mockup: kartu lencana kalender */
+.agenda-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.agenda-card { display: flex; gap: 14px; align-items: flex-start; padding: 16px; background: var(--perm); border: 1px solid var(--garis); border-radius: 14px; }
+.agenda-card:hover { border-color: var(--aksen); }
+.date-badge { width: 58px; flex: none; border-radius: 12px; overflow: hidden; border: 1px solid var(--garis-kuat); text-align: center; background: var(--perm-2); }
+.date-badge .month { background: var(--aksen); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; padding: 3px 0; }
+.date-badge .day { font-size: 22px; font-weight: 800; line-height: 1.15; color: var(--judul); padding-top: 4px; }
+.date-badge .year { font-size: 10.5px; color: var(--redup); padding-bottom: 5px; }
+.agenda-body h4 { font-size: 14.5px; font-weight: 700; line-height: 1.35; margin: 0 0 8px; }
+.agenda-body h4 a { color: var(--judul); }
+.agenda-meta-row { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--redup); }
+.agenda-meta-item i { color: var(--aksen-teks); margin-right: 4px; }
+@media (max-width: 767px) { .agenda-list { grid-template-columns: 1fr; } }
