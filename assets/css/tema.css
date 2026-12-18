@@ -666,3 +666,11 @@ html[data-tema="terang"] .ringkas-beranda, html[data-tema="terang"] .kartu-berit
     border: 0 !important; background: transparent !important;
 }
 html[data-tema="terang"] .ringkas-beranda .artikel-item { border-bottom: 1px solid #d7e0d9; }
+
+/* v6.25 - Wadah luar tema terang tanpa kotak */
+html[data-tema="terang"] .single_bottom_rightbar, html[data-tema="terang"] .lokasi-kantor,
+html[data-tema="terang"] .kartu-sholat, html[data-tema="terang"] .kartu-cuaca,
+html[data-tema="terang"] .hari-ini .kartu, html[data-tema="terang"] .kartu-perangkat {
+    border: 0 !important; background: transparent !important; box-shadow: none !important;
+}
+html[data-tema="terang"] .ringkas-beranda .foto, html[data-tema="terang"] .kartu-berita .foto { border: 0 !important; }
