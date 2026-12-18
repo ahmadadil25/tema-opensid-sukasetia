@@ -85,9 +85,6 @@
 </script>
 <script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
 @include('theme::commons.style')
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ theme_asset('css/modern.css') }}&amp;r=20261217e">
 <link rel="stylesheet" href="{{ theme_asset('css/minimal.css') }}&amp;r=20261218f">
 <link rel="stylesheet" href="{{ theme_asset('css/tema.css') }}&amp;r=20261218f">
