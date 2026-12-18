@@ -561,7 +561,7 @@
                 const pengaduanList = document.getElementById('pengaduan-list');
                 pengaduanList.innerHTML = '';
                 if (!dataPengaduan.data.length) {
-                    pengaduanList.innerHTML = `<div class="alert alert-info" role="alert">Data tidak tersedia</div>`
+                    pengaduanList.innerHTML = `<div class="keadaan-kosong" role="status"><i class="fa fa-inbox" aria-hidden="true"></i><p>Belum ada pengaduan warga yang ditampilkan.</p><p class="kecil">Sampaikan aspirasi atau keluhan melalui tombol Buat Pengaduan.</p></div>`
                     $('#pagination-container').hide();
                     return
                 }
