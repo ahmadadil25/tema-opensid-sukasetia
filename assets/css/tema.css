@@ -482,3 +482,19 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
     .lokasi-kantor #map_canvas, .lokasi-kantor #collapse2, .lokasi-kantor button.btn { grid-column: 1; grid-row: auto; }
     .lokasi-kantor #map_canvas { height: 240px !important; }
 }
+
+/* v6.9 - Paket HP untuk warga (audit 17 Des): header ringkas, hero terbaca,
+   sidebar tidak menumpuk di bawah artikel */
+@media (max-width: 767px) {
+    .bar-dalam { flex-wrap: wrap; }
+    .bar-atas .brand-link { flex: 1 1 auto; min-width: 0; }
+    .bar-atas .brand-sub { display: none; }
+    .bar-atas .brand-nama { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+    .bar-atas .navbar-header .row .col-xs-6:first-child { display: none !important; }
+    .bar-atas .navbar-header .row { margin: 0; }
+    .bar-atas .navbar-header .col-xs-6 { width: auto; float: right; padding: 0; }
+    .hero-foto::before { background: linear-gradient(180deg, rgba(var(--scrim), .92) 0%, rgba(var(--scrim), .82) 55%, rgba(var(--scrim), .94) 100%); }
+    .content_bottom > .row.tata-utama > .col-lg-3 { display: none; }
+}
+.hero-foto h1 span { color: var(--aksen-teks); }
+.hero-foto h1, .hero-tagline, .hero-sub { text-shadow: 0 1px 12px rgba(0, 0, 0, .45); }
