@@ -635,3 +635,11 @@ html[data-tema="terang"] .subjudul-bagian { color: #475569 !important; }
     .bar-alat .pencarian { width: 150px; }
     .tata-utama .agenda-list, .content_bottom .single_bottom_rightbar .agenda-list { grid-template-columns: 1fr !important; }
 }
+@media (min-width: 992px) {
+    .brand-nama { font-size: 13.5px !important; }
+    .brand-sub { font-size: 10px !important; }
+    .brand-link { margin-right: 10px; flex: none; }
+    .bar-menu .navbar-nav > li > a { padding-left: 8px !important; padding-right: 8px !important; font-size: 13.5px; }
+    .bar-alat .pencarian, .bar-alat form { width: 118px !important; }
+    .bar-alat .btn-aksen { padding-left: 12px; padding-right: 12px; white-space: nowrap; }
+}
