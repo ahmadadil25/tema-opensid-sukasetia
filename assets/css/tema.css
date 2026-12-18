@@ -498,3 +498,6 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
 }
 .hero-foto h1 span { color: var(--aksen-teks); }
 .hero-foto h1, .hero-tagline, .hero-sub { text-shadow: 0 1px 12px rgba(0, 0, 0, .45); }
+@media (max-width: 767px) {
+    .bar-atas .navbar-collapse { left: 50%; right: auto; width: 100vw; transform: translateX(-50%); }
+}
