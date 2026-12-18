@@ -603,3 +603,5 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
 .single_page_area marquee:empty { display: none !important; }
 .single_category::before, .single_category::after, .single_category h2::before, .single_category h2::after { display: none !important; content: none !important; }
 .single_page_area > div:first-child:empty { display: none !important; }
+.single_page_area { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+@media (max-width: 767px) { .single_page_area { padding: 18px 0 !important; } }
