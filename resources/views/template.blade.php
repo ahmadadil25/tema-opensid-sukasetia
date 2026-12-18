@@ -68,6 +68,7 @@
             function atur() {
                 var panel = document.querySelector('.navbar-collapse');
                 var pindah = window.innerWidth <= 991 && window.scrollY > 120 && panel;
+                document.body.classList.toggle('tergulir', pindah);
                 if (pindah && alat.parentNode !== panel) {
                     alat.classList.add('alat-di-panel');
                     panel.insertBefore(alat, panel.firstChild);

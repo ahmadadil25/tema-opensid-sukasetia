@@ -555,15 +555,13 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
 .bar-alat.alat-di-panel .cari-form { flex: 1; min-width: 0; }
 .bar-alat.alat-di-panel .btn-aksen { display: none; }
 
-/* v6.16 - Panel menu HP full layar saat dibuka */
-@media (max-width: 991px) {
-    .bar-atas .navbar-collapse.in, .bar-atas .navbar-collapse.collapsing {
-        position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important;
-        max-height: none !important; transform: none !important; overflow-y: auto !important;
-        background: var(--bg) !important; z-index: 1001 !important; padding: 76px 8px 32px !important;
-    }
-}
 .bar-alat.alat-di-panel { width: 100%; box-sizing: border-box; }
 .bar-alat.alat-di-panel .cari-form { flex: 1 1 auto; min-width: 0; width: auto; }
 .bar-alat.alat-di-panel .cari-form input { width: 100% !important; min-width: 0; box-sizing: border-box; }
 .bar-alat.alat-di-panel .tombol-tema { flex: none; }
+
+/* v6.16 - Panel menu HP selebar layar penuh ke kiri, tanpa jarak */
+@media (max-width: 991px) {
+    .bar-atas .navbar-collapse { left: 0 !important; right: 0 !important; width: 100vw !important; transform: none !important; margin: 0 !important; }
+    body.tergulir .bar-atas .navbar-collapse { top: 100% !important; }
+}
