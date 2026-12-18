@@ -505,3 +505,11 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
     .bar-atas .navbar-collapse { top: calc(100% + 56px); z-index: 1001; }
     .bar-alat { position: relative; z-index: 1; }
 }
+
+/* v6.10 - SOTK daftar berkelompok di semua lebar; bagan Highcharts namanya
+   terpotong di desktop sehingga tidak terbaca */
+#sotk-mobile { display: block; }
+.sotk-desktop { display: none; }
+@media (min-width: 768px) {
+    #sotk-mobile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; align-items: start; }
+}
