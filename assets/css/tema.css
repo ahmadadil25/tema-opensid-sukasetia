@@ -645,3 +645,18 @@ html[data-tema="terang"] .subjudul-bagian { color: #475569 !important; }
 }
 html[data-tema="terang"] .kartu-sholat, html[data-tema="terang"] .kartu-cuaca,
 html[data-tema="terang"] .hari-ini .kartu { border: 1px solid #d7e0d9 !important; background: #fff !important; }
+
+/* v6.23 - Variabel gelap eksplisit agar tombol tema benar-benar berganti */
+html[data-tema="gelap"] {
+    color-scheme: dark;
+    --bg: #0E1310; --perm: #151C18; --perm-2: #1a231e;
+    --kaca: rgba(14, 19, 16, .86); --kaca-pekat: rgba(21, 28, 24, .98);
+    --garis: #222C26; --garis-kuat: #2d3a33;
+    --teks: #F3F5F2; --judul: #F3F5F2; --redup: #9AA39E;
+    --aksen: #2E6F4E; --aksen-tua: #25593f; --aksen-latar: rgba(46, 111, 78, .22); --aksen-teks: #6fbf94;
+    --gelap: #ffffff; --scrim: 14, 19, 16;
+}
+html[data-tema="terang"] {
+    --bg: #f5f7f4; --perm: #ffffff; --perm-2: #edf1ed;
+    --teks: #33463a; --judul: #102017; --redup: #5c6f63;
+}
