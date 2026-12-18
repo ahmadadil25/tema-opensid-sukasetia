@@ -580,3 +580,4 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
 .intro-sub { margin: 0; font-size: 14px; color: var(--redup); }
 .intro-loading { width: 38px; height: 38px; margin-top: 10px; border-radius: 50%; border: 3px solid var(--garis-kuat); border-top-color: var(--aksen); animation: intro-putar .8s linear infinite; }
 @keyframes intro-putar { to { transform: rotate(360deg); } }
+.footer-sosmed .ikon-tiktok { vertical-align: -3px; }
