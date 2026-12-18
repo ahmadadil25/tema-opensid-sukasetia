@@ -592,3 +592,8 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
     .footer-sosmed a { min-width: 44px; min-height: 44px; }
     small, .kecil, .agenda-meta-row, .subjudul-bagian { font-size: 13px; }
 }
+
+/* v6.20 - Label Artikel tanpa kotak dekoratif kosong */
+.single_category .bold_line, .single_category .solid_line { display: none !important; }
+.single_category { margin: 0 0 8px !important; padding: 0 !important; }
+.single_category h2 { margin: 0 !important; }
