@@ -79,6 +79,7 @@
 
                         mediaSosialPlatforms.forEach((platform) => {
                             var link = mediaSosialPengurus[platform];
+                            if (!link) return;
                             mediaSosial += `
                             <a href="${link}" target="_blank" style="padding: 5px;">
                                 <span style="color:#fff;"><i class="fa fa-${platform} fa-2x"></i></span>
