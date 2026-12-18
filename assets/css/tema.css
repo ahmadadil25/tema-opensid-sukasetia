@@ -660,3 +660,9 @@ html[data-tema="terang"] {
     --bg: #f5f7f4; --perm: #ffffff; --perm-2: #edf1ed;
     --teks: #33463a; --judul: #102017; --redup: #5c6f63;
 }
+
+/* v6.24 - Daftar berita tema terang tanpa kotak luar */
+html[data-tema="terang"] .ringkas-beranda, html[data-tema="terang"] .kartu-berita {
+    border: 0 !important; background: transparent !important;
+}
+html[data-tema="terang"] .ringkas-beranda .artikel-item { border-bottom: 1px solid #d7e0d9; }
