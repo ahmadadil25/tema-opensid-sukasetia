@@ -601,3 +601,5 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
 .single_category .title_text { letter-spacing: .12em; font-size: 13px; }
 .single_category h2 > span:not(.title_text) { display: none !important; }
 .single_page_area marquee:empty { display: none !important; }
+.single_category::before, .single_category::after, .single_category h2::before, .single_category h2::after { display: none !important; content: none !important; }
+.single_page_area > div:first-child:empty { display: none !important; }
