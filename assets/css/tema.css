@@ -597,3 +597,5 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
 .single_category .bold_line, .single_category .solid_line { display: none !important; }
 .single_category { margin: 0 0 8px !important; padding: 0 !important; }
 .single_category h2 { margin: 0 !important; }
+.single_category { margin-bottom: 14px !important; }
+.single_category .title_text { letter-spacing: .12em; font-size: 13px; }
