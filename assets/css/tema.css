@@ -599,3 +599,5 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
 .single_category h2 { margin: 0 !important; }
 .single_category { margin-bottom: 14px !important; }
 .single_category .title_text { letter-spacing: .12em; font-size: 13px; }
+.single_category h2 > span:not(.title_text) { display: none !important; }
+.single_page_area marquee:empty { display: none !important; }
