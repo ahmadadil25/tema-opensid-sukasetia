@@ -605,3 +605,10 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
 .single_page_area > div:first-child:empty { display: none !important; }
 .single_page_area { background: transparent !important; border: 0 !important; box-shadow: none !important; }
 @media (max-width: 767px) { .single_page_area { padding: 18px 0 !important; } }
+
+/* v6.21 - Header desktop longgar */
+@media (min-width: 992px) {
+    .brand-sub { font-size: 11px !important; white-space: nowrap; }
+    .brand-link { margin-right: 18px; }
+    .bar-menu .navbar-nav > li > a { padding-left: 12px !important; padding-right: 12px !important; }
+}

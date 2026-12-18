@@ -98,7 +98,7 @@
                 var pindah = window.innerWidth <= 991 && panel && (sudahPindah ? window.scrollY > 60 : window.scrollY > 180);
                 document.body.classList.toggle('tergulir', pindah);
                 var kepala = document.querySelector('.bar-atas');
-                if (panel && kepala) panel.style.top = kepala.getBoundingClientRect().bottom + 'px';
+                if (panel && kepala) panel.style.top = window.innerWidth <= 991 ? kepala.getBoundingClientRect().bottom + 'px' : '';
                 if (pindah && alat.parentNode !== panel) {
                     alat.classList.add('alat-di-panel');
                     panel.insertBefore(alat, panel.firstChild);
