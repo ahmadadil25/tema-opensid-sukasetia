@@ -674,3 +674,6 @@ html[data-tema="terang"] .hari-ini .kartu, html[data-tema="terang"] .kartu-peran
     border: 0 !important; background: transparent !important; box-shadow: none !important;
 }
 html[data-tema="terang"] .ringkas-beranda .foto, html[data-tema="terang"] .kartu-berita .foto { border: 0 !important; }
+html[data-tema="terang"] .card-pemerintah, html[data-tema="terang"] .box.box-primary {
+    border: 0 !important; background: transparent !important; box-shadow: none !important;
+}
