@@ -34,7 +34,7 @@
                                     <tr>
                                         <th id="label-meta-agenda" width="30%">Waktu</th>
                                         <td width="5%">:</td>
-                                        <td id="isi-meta-agenda" width="65%">{{ tgl_indo2($agenda['tgl_agenda']) }}</td>
+                                        <td id="isi-meta-agenda" width="65%">{{ tgl_indo($agenda["tgl_agenda"]) }}</td>
                                     </tr>
                                     <tr>
                                         <th id="label-meta-agenda">Lokasi</th>
@@ -64,7 +64,7 @@
                                         <tr>
                                             <th id="label-meta-agenda" width="30%">Waktu</th>
                                             <td width="5%">:</td>
-                                            <td id="isi-meta-agenda" width="65%">{{ tgl_indo2($agenda['tgl_agenda']) }}</td>
+                                            <td id="isi-meta-agenda" width="65%">{{ tgl_indo($agenda["tgl_agenda"]) }}</td>
                                         </tr>
                                         <tr>
                                             <th id="label-meta-agenda">Lokasi</th>
@@ -104,7 +104,7 @@
                                         <tr>
                                             <th id="label-meta-agenda" width="30%">Waktu</th>
                                             <td width="5%">:</td>
-                                            <td id="isi-meta-agenda" width="65%">{{ tgl_indo2($agenda['tgl_agenda']) }}</td>
+                                            <td id="isi-meta-agenda" width="65%">{{ tgl_indo($agenda["tgl_agenda"]) }}</td>
                                         </tr>
                                         <tr>
                                             <th id="label-meta-agenda">Lokasi</th>
