@@ -90,7 +90,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ theme_asset('css/modern.css') }}&amp;r=20261217e">
 <link rel="stylesheet" href="{{ theme_asset('css/minimal.css') }}&amp;r=20261218c">
-<link rel="stylesheet" href="{{ theme_asset('css/tema.css') }}tema.css') }}&amp;r=20261218aamp;r=20261218b">
+<link rel="stylesheet" href="{{ theme_asset('css/tema.css') }}&amp;r=20261218b">
 @if (theme_config('jam', true))
     <script type="text/javascript">
         window.setTimeout("renderDate()", 1);
