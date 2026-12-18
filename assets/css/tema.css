@@ -612,3 +612,26 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
     .brand-link { margin-right: 18px; }
     .bar-menu .navbar-nav > li > a { padding-left: 12px !important; padding-right: 12px !important; }
 }
+
+/* v6.22 - Tema terang tuntas */
+html[data-tema="terang"] .footer_top p, html[data-tema="terang"] .footer_top address,
+html[data-tema="terang"] .footer_top li, html[data-tema="terang"] .footer_bottom { color: #334155 !important; }
+html[data-tema="terang"] .footer-sosmed a { background: #14532d !important; color: #fff !important; }
+html[data-tema="terang"] .kartu-akses, html[data-tema="terang"] .kartu-berita,
+html[data-tema="terang"] .ringkas-beranda, html[data-tema="terang"] .single_bottom_rightbar,
+html[data-tema="terang"] .kartu-perangkat, html[data-tema="terang"] .album-card {
+    border: 1px solid #d7e0d9 !important; background: #fff !important;
+}
+html[data-tema="terang"] .modal-content input, html[data-tema="terang"] .modal-content textarea,
+html[data-tema="terang"] .modal-content select, html[data-tema="terang"] input.form-control,
+html[data-tema="terang"] textarea.form-control, html[data-tema="terang"] select.form-control {
+    border: 1px solid #94a3b8 !important; background: #fff !important; color: #0f172a !important;
+}
+html[data-tema="terang"] small, html[data-tema="terang"] .meta_date,
+html[data-tema="terang"] .subjudul-bagian { color: #475569 !important; }
+@media (min-width: 992px) {
+    .brand-nama { white-space: nowrap; overflow: visible !important; text-overflow: clip !important; font-size: 15px !important; }
+    .brand-sub { max-width: none !important; }
+    .bar-alat .pencarian { width: 150px; }
+    .tata-utama .agenda-list, .content_bottom .single_bottom_rightbar .agenda-list { grid-template-columns: 1fr !important; }
+}

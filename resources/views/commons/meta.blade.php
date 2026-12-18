@@ -89,8 +89,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=optional" rel="stylesheet">
 @include('theme::commons.style')
 <link rel="stylesheet" href="{{ theme_asset('css/modern.css') }}&amp;r=20261217e">
-<link rel="stylesheet" href="{{ theme_asset('css/minimal.css') }}&amp;r=20261219a">
-<link rel="stylesheet" href="{{ theme_asset('css/tema.css') }}&amp;r=20261219a">
+<link rel="stylesheet" href="{{ theme_asset('css/minimal.css') }}&amp;r=20261219b">
+<link rel="stylesheet" href="{{ theme_asset('css/tema.css') }}&amp;r=20261219b">
 @if (theme_config('jam', true))
     <script type="text/javascript">
         window.setTimeout("renderDate()", 1);
