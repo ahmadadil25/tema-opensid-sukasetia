@@ -112,6 +112,14 @@
             atur();
         })();
     </script>
+    <script>
+        (function () {
+            if (location.protocol !== 'https:') return;
+            document.querySelectorAll('a[href^="http://' + location.host + '"]').forEach(function (a) {
+                a.href = a.href.replace('http://', 'https://');
+            });
+        })();
+    </script>
 </body>
 
 </html>

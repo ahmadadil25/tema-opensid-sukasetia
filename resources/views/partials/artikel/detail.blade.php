@@ -15,7 +15,7 @@
                 <h2> <span class="bold_line"><span></span></span> <span class="solid_line"></span> <span class="title_text">Artikel</span> </h2>
             </div>
             <div id="printableArea">
-                <h4 class="catg_titile" style="font-size: 28px;">{{ $single_artikel['judul'] }}</h4>
+                <h1 class="catg_titile" style="font-size: 28px;">{{ $single_artikel['judul'] }}</h1>
                 <div class="post_commentbox">
                     <span class="meta_date">{{ $single_artikel['tgl_upload_local'] }}&nbsp;
                         <i class="fa fa-user"></i>{{ $single_artikel['owner'] }}&nbsp;
