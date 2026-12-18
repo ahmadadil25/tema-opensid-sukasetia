@@ -44,7 +44,7 @@
                     <a href="{{ site_url('layanan-mandiri') }}"><i class="fa fa-file-text-o" aria-hidden="true"></i><span><span class="judul-akses">Layanan Mandiri</span><small>Surat &amp; administrasi</small></span></a>
                 @endif
                 <a href="{{ site_url('pengaduan') }}"><i class="fa fa-comment-o" aria-hidden="true"></i><span><span class="judul-akses">Pengaduan Warga</span><small>Keluhan &amp; saran</small></span></a>
-                <a href="{{ site_url('pembangunan') }}"><i class="fa fa-bar-chart" aria-hidden="true"></i><span><span class="judul-akses">Transparansi</span><small>Pembangunan &amp; anggaran</small></span></a>
+                <a href="{{ site_url('pemerintah') }}"><i class="fa fa-home" aria-hidden="true"></i><span><span class="judul-akses">Perangkat Desa</span><small>Pemerintah desa</small></span></a>
                 <a href="{{ site_url('galeri') }}"><i class="fa fa-picture-o" aria-hidden="true"></i><span><span class="judul-akses">Potensi &amp; Galeri</span><small>Wisata dan kegiatan desa</small></span></a>
             </div>
         </nav>
