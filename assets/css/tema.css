@@ -661,6 +661,26 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
     small, .kecil, .agenda-meta-row, .subjudul-bagian { font-size: 13px; }
 }
 
+/* v6.20 - Label Artikel tanpa kotak dekoratif kosong */
+.single_category .bold_line, .single_category .solid_line { display: none !important; }
+.single_category { margin: 0 0 8px !important; padding: 0 !important; }
+.single_category h2 { margin: 0 !important; }
+.single_category { margin-bottom: 14px !important; }
+.single_category .title_text { letter-spacing: .12em; font-size: 13px; }
+.single_category h2 > span:not(.title_text) { display: none !important; }
+.single_page_area marquee:empty { display: none !important; }
+.single_category::before, .single_category::after, .single_category h2::before, .single_category h2::after { display: none !important; content: none !important; }
+.single_page_area > div:first-child:empty { display: none !important; }
+.single_page_area { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+@media (max-width: 767px) { .single_page_area { padding: 18px 0 !important; } }
+
+/* v6.21 - Header desktop longgar */
+@media (min-width: 992px) {
+    .brand-sub { font-size: 11px !important; white-space: nowrap; }
+    .brand-link { margin-right: 18px; }
+    .bar-menu .navbar-nav > li > a { padding-left: 12px !important; padding-right: 12px !important; }
+}
+
 /* Foundation overrides for legacy dark, colorful and gradient rules above. */
 html, html[data-tema="gelap"], html[data-tema="terang"] { color-scheme: light; }
 html, body {
@@ -865,3 +885,24 @@ body .single_page_content, body .single_page_content p, body .single_page_conten
 body .single_page_content td, body .single_page_content th { font-size: var(--font-size-base) !important; line-height: var(--line-height-body) !important; }
 body .keadaan-kosong p { font-size: var(--font-size-base) !important; line-height: var(--line-height-body) !important; }
 :root { --lebar-halaman: var(--content-max); }
+
+
+/* Keep the PR #42 desktop subtitle readable and untruncated in the light theme. */
+@media (min-width: 992px) {
+    .bar-atas .brand-sub {
+        max-width: 280px !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        white-space: normal !important;
+        font-size: var(--font-size-xs) !important;
+    }
+}
+
+/* Preserve PR #41's unboxed article card in both existing theme modes. */
+html[data-tema="gelap"] .single_page_area,
+html[data-tema="terang"] .single_page_area {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
