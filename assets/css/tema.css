@@ -527,3 +527,10 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
 .agenda-meta-row { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--redup); }
 .agenda-meta-item i { color: var(--aksen-teks); margin-right: 4px; }
 @media (max-width: 767px) { .agenda-list { grid-template-columns: 1fr; } }
+
+/* v6.12 - Paket mockup: berita utama besar, subjudul bagian */
+.subjudul-bagian { margin: 6px 0 0; font-size: 13.5px; color: var(--redup); }
+.ringkas-beranda .artikel-item:first-child { grid-column: 1 / -1; flex-direction: column; }
+.ringkas-beranda .artikel-item:first-child .foto { width: 100%; height: 300px; border-radius: 14px; }
+.ringkas-beranda .artikel-item:first-child h3, .ringkas-beranda .artikel-item:first-child .judul-artikel { font-size: 22px; }
+@media (max-width: 767px) { .ringkas-beranda .artikel-item:first-child .foto { height: 200px; } }
