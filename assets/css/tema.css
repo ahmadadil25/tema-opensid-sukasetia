@@ -643,3 +643,5 @@ html[data-tema="terang"] .subjudul-bagian { color: #475569 !important; }
     .bar-alat .pencarian, .bar-alat form { width: 118px !important; }
     .bar-alat .btn-aksen { padding-left: 12px; padding-right: 12px; white-space: nowrap; }
 }
+html[data-tema="terang"] .kartu-sholat, html[data-tema="terang"] .kartu-cuaca,
+html[data-tema="terang"] .hari-ini .kartu { border: 1px solid #d7e0d9 !important; background: #fff !important; }
