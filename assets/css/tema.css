@@ -895,3 +895,29 @@ body :is(small, .small, [class*="meta"], .meta_date, .post_commentbox, .subjudul
     .bar-alat { order: 3; flex-basis: 100%; margin: 10px 0 0; }
     .bar-alat .cari-form { flex: 1; width: auto; }
 }
+/* PR #44 toggle fix: the existing explicit data-tema token maps above keep both modes active. */
+/* PR #45: remove light-mode outer boxes while preserving the branch palette via tokens. */
+html[data-tema="terang"] .ringkas-beranda,
+html[data-tema="terang"] .kartu-berita,
+html[data-tema="terang"] .single_bottom_rightbar,
+html[data-tema="terang"] .lokasi-kantor,
+html[data-tema="terang"] .kartu-sholat,
+html[data-tema="terang"] .kartu-cuaca,
+html[data-tema="terang"] .hari-ini .kartu,
+html[data-tema="terang"] .kartu-perangkat,
+html[data-tema="terang"] .card-pemerintah,
+html[data-tema="terang"] .box.box-primary,
+html[data-tema="terang"] .box,
+html[data-tema="terang"] .box-body,
+html[data-tema="terang"] .panel {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+html[data-tema="terang"] .ringkas-beranda .artikel-item {
+    border-bottom: 1px solid var(--color-border) !important;
+}
+html[data-tema="terang"] .ringkas-beranda .foto,
+html[data-tema="terang"] .kartu-berita .foto {
+    border: 0 !important;
+}
