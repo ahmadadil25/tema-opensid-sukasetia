@@ -60,6 +60,30 @@
             });
         })();
     </script>
+    <script>
+        (function () {
+            var alat = document.querySelector('.bar-alat');
+            var dalam = document.querySelector('.bar-dalam');
+            if (!alat || !dalam) return;
+            function atur() {
+                var panel = document.querySelector('.navbar-collapse');
+                var pindah = window.innerWidth <= 991 && window.scrollY > 120 && panel;
+                document.body.classList.toggle('tergulir', pindah);
+                var kepala = document.querySelector('.bar-atas');
+                if (panel && kepala) panel.style.top = kepala.getBoundingClientRect().bottom + 'px';
+                if (pindah && alat.parentNode !== panel) {
+                    alat.classList.add('alat-di-panel');
+                    panel.insertBefore(alat, panel.firstChild);
+                } else if (!pindah && alat.parentNode !== dalam) {
+                    alat.classList.remove('alat-di-panel');
+                    dalam.appendChild(alat);
+                }
+            }
+            window.addEventListener('scroll', atur, { passive: true });
+            window.addEventListener('resize', atur);
+            atur();
+        })();
+    </script>
 </body>
 
 </html>
