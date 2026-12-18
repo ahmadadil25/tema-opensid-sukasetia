@@ -549,3 +549,8 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
 .lokasi-kantor .info-desa tr { border-bottom: 1px solid var(--garis) !important; }
 .lokasi-kantor .info-desa tr:last-child { border-bottom: 0 !important; }
 .lokasi-kantor .info-desa td:first-child { width: 34% !important; padding-right: 16px !important; white-space: nowrap; }
+
+/* v6.15 - Saat scroll HP: pencarian + tombol tema masuk panel menu */
+.bar-alat.alat-di-panel { display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--garis); }
+.bar-alat.alat-di-panel .cari-form { flex: 1; min-width: 0; }
+.bar-alat.alat-di-panel .btn-aksen { display: none; }
