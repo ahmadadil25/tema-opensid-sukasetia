@@ -563,3 +563,7 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
         background: var(--bg) !important; z-index: 1001 !important; padding: 76px 8px 32px !important;
     }
 }
+.bar-alat.alat-di-panel { width: 100%; box-sizing: border-box; }
+.bar-alat.alat-di-panel .cari-form { flex: 1 1 auto; min-width: 0; width: auto; }
+.bar-alat.alat-di-panel .cari-form input { width: 100% !important; min-width: 0; box-sizing: border-box; }
+.bar-alat.alat-di-panel .tombol-tema { flex: none; }
