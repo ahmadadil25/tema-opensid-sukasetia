@@ -41,10 +41,10 @@
         <nav class="akses-cepat" aria-label="Akses cepat">
             <div class="container">
                 @if ((bool) setting('layanan_mandiri'))
-                    <a href="{{ site_url('layanan-mandiri') }}"><i class="fa fa-file-text-o" aria-hidden="true"></i><span><span class="judul-akses">Layanan Mandiri</span><small>Surat &amp; administrasi</small></span></a>
+                    <a href="{{ site_url('layanan-mandiri') }}"><i class="fa fa-file-text-o" aria-hidden="true"></i><span><span class="judul-akses">Layanan Mandiri</span><small>Untuk warga terdaftar</small></span></a>
                 @endif
-                <a href="{{ site_url('pengaduan') }}"><i class="fa fa-comment-o" aria-hidden="true"></i><span><span class="judul-akses">Pengaduan Warga</span><small>Keluhan &amp; saran</small></span></a>
-                <a href="{{ site_url('pemerintah') }}"><i class="fa fa-home" aria-hidden="true"></i><span><span class="judul-akses">Perangkat Desa</span><small>Pemerintah desa</small></span></a>
+                <a href="{{ site_url('pengaduan') }}"><i class="fa fa-comment-o" aria-hidden="true"></i><span><span class="judul-akses">Pengaduan Warga</span><small>Aspirasi, keluhan &amp; saran</small></span></a>
+                <a href="{{ site_url('pemerintah') }}"><i class="fa fa-home" aria-hidden="true"></i><span><span class="judul-akses">Perangkat Desa</span><small>Kenali perangkat desa kami</small></span></a>
                 <a href="{{ site_url('galeri') }}"><i class="fa fa-picture-o" aria-hidden="true"></i><span><span class="judul-akses">Potensi &amp; Galeri</span><small>Wisata dan kegiatan desa</small></span></a>
             </div>
         </nav>
@@ -76,7 +76,12 @@
             @include('theme::partials.corona-local')
         @endif
         <div class="judul-berita">
-            <h2>{{ $title }}</h2>
+            <div>
+                <h2>{{ $title }}</h2>
+                @if ($beranda)
+                    <p class="subjudul-bagian">Informasi resmi, program desa, dan dokumentasi kegiatan masyarakat Sukasetia.</p>
+                @endif
+            </div>
             @if (!empty($menu_kiri) && !$beranda)
                 <div class="tab-kategori">
                     <a href="{{ site_url() }}" class="{{ $beranda ? 'aktif' : '' }}">Semua</a>

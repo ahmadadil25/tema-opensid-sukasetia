@@ -8,6 +8,7 @@
 
 <div class="single_bottom_rightbar">
     <h2><i class="fa fa-calendar"></i>&ensp;{{ $judul_widget }}</h2>
+    <p class="subjudul-bagian">Jadwal kegiatan pemerintahan desa dan kolaborasi KKN Kelompok 46 Unsil.</p>
     <div id="agenda" class="box-body">
         <ul class="nav nav-tabs">
             @if (count($hari_ini ?? []) > 0)
