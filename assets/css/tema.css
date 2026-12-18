@@ -501,3 +501,7 @@ html[data-tema="gelap"] hr { border-color: var(--garis); }
 @media (max-width: 767px) {
     .bar-atas .navbar-collapse { left: 50%; right: auto; width: 100vw; transform: translateX(-50%); }
 }
+@media (max-width: 767px) {
+    .bar-atas .navbar-collapse { top: calc(100% + 56px); z-index: 1001; }
+    .bar-alat { position: relative; z-index: 1; }
+}
