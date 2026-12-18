@@ -8,6 +8,33 @@
 </head>
 
 <body onLoad="renderDate()" class="{{ trim($__env->yieldContent('hero')) !== '' ? '' : 'tanpa-hero' }}">
+    <div id="layer-intro" role="status" aria-label="Memuat website">
+        <img src="{{ gambar_desa($desa['logo']) }}" alt="Logo Kabupaten Tasikmalaya">
+        <p class="intro-judul">Website Resmi<br>Desa Sukasetia</p>
+        <p class="intro-sub">Kecamatan Cisayong, Kabupaten Tasikmalaya</p>
+        <div class="intro-loading" aria-hidden="true"></div>
+    </div>
+    <script>
+        (function () {
+            var intro = document.getElementById('layer-intro');
+            if (!intro) return;
+            var sudah = false;
+            try { sudah = sessionStorage.getItem('intro-sukasetia') === '1'; } catch (e) {}
+            if (sudah) { intro.remove(); return; }
+            try { sessionStorage.setItem('intro-sukasetia', '1'); } catch (e) {}
+            var mulai = Date.now();
+            function hilang() {
+                if (!intro.parentNode) return;
+                intro.classList.add('intro-hilang');
+                setTimeout(function () { intro.remove(); }, 450);
+            }
+            intro.addEventListener('click', hilang);
+            window.addEventListener('load', function () {
+                setTimeout(hilang, Math.max(0, 900 - (Date.now() - mulai)));
+            });
+            setTimeout(hilang, 1600);
+        })();
+    </script>
     <a class="scrollToTop" href="#"><i class="fa fa-angle-up"></i></a>
     @php $ada_hero = trim($__env->yieldContent('hero')) !== ''; @endphp
     <a class="lompat" href="#konten">Lewati ke konten</a>
@@ -57,6 +84,39 @@
                 root.setAttribute('data-tema', baru);
                 try { localStorage.setItem('tema-sukasetia', baru); } catch (err) {}
                 tombol.setAttribute('aria-pressed', baru === 'gelap' ? 'true' : 'false');
+            });
+        })();
+    </script>
+    <script>
+        (function () {
+            var alat = document.querySelector('.bar-alat');
+            var dalam = document.querySelector('.bar-dalam');
+            if (!alat || !dalam) return;
+            function atur() {
+                var panel = document.querySelector('.navbar-collapse');
+                var sudahPindah = alat.parentNode === panel;
+                var pindah = window.innerWidth <= 991 && panel && (sudahPindah ? window.scrollY > 60 : window.scrollY > 180);
+                document.body.classList.toggle('tergulir', pindah);
+                var kepala = document.querySelector('.bar-atas');
+                if (panel && kepala) panel.style.top = kepala.getBoundingClientRect().bottom + 'px';
+                if (pindah && alat.parentNode !== panel) {
+                    alat.classList.add('alat-di-panel');
+                    panel.insertBefore(alat, panel.firstChild);
+                } else if (!pindah && alat.parentNode !== dalam) {
+                    alat.classList.remove('alat-di-panel');
+                    dalam.appendChild(alat);
+                }
+            }
+            window.addEventListener('scroll', atur, { passive: true });
+            window.addEventListener('resize', atur);
+            atur();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (location.protocol !== 'https:') return;
+            document.querySelectorAll('a[href^="http://' + location.host + '"]').forEach(function (a) {
+                a.href = a.href.replace('http://', 'https://');
             });
         })();
     </script>
