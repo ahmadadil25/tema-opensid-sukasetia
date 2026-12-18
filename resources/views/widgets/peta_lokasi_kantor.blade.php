@@ -40,9 +40,7 @@
     <h2><i class="fa fa-map-marker"></i>&ensp;{{ $judul_widget }}</h2>
     <div class="box-body">
         <div id="map_canvas" style="height:200px;"></div>
-        <button class="btn btn-success btn-block">
-            <a href="https://www.google.com/maps/dir/?api=1&destination={{ $desa['lat'] }},{{ $desa['lng'] }}" style="color:#fff;" rel="noopener noreferrer" target="_blank"><i class="fa fa-location-arrow"></i> Penunjuk Arah</a>
-        </button>
+        <a class="btn btn-aksen btn-block tautan-peta" href="https://www.google.com/maps/dir/?api=1&destination={{ $desa['lat'] }},{{ $desa['lng'] }}" rel="noopener noreferrer" target="_blank"><i class="fa fa-location-arrow"></i> Penunjuk Arah</a>
         <button class="btn btn-success btn-block" data-toggle="collapse" data-target="#collapse2" aria-expanded="false">
             Detail
             <i class="fa fa-chevron-up pull-right"></i>

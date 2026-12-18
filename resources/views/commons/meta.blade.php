@@ -4,12 +4,12 @@
 @php $desa_title =  ucwords(setting('sebutan_desa')) . ' '. $desa['nama_desa'] . ' '. ucwords(setting('sebutan_kecamatan')) . ' '. $desa['nama_kecamatan'] . ' '. ucwords(setting('sebutan_kabupaten')) . ' '. $desa['nama_kabupaten']; @endphp
 
 <script>
-    /* Mode tampilan: simpan pilihan, default ikut pengaturan perangkat. Dijalankan sebelum CSS agar tidak berkedip. */
+    /* Mode terang sebagai default; preferensi valid di localStorage tetap diprioritaskan. */
     (function () {
         var t = null;
         try { t = localStorage.getItem('tema-sukasetia'); } catch (e) {}
         if (t !== 'terang' && t !== 'gelap') {
-            t = 'gelap';
+            t = 'terang';
         }
         document.documentElement.setAttribute('data-tema', t);
     })();
@@ -84,9 +84,6 @@
     var config = @json(identitas());
 </script>
 <script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=optional" rel="stylesheet">
 @include('theme::commons.style')
 <link rel="stylesheet" href="{{ theme_asset('css/modern.css') }}&amp;r=20261217e">
 <link rel="stylesheet" href="{{ theme_asset('css/minimal.css') }}&amp;r=20261219i">
