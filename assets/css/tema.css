@@ -935,6 +935,10 @@ html[data-tema="terang"] .kartu-berita .foto {
     to { opacity: 1; transform: translateY(0); }
 }
 .bar-alat.alat-masuk { animation: alat-masuk .3s ease; }
+/* Selama animasi perpindahan alat, scroll anchoring dimatikan agar browser
+   tidak menggeser scrollY melawan arah jari tiap frame (getaran panel
+   tertutup); kelas dipasang/dilepas JS template. */
+html.alat-animasi, html.alat-animasi body { overflow-anchor: none; }
 @media (prefers-reduced-motion: reduce) {
     .bar-alat.alat-masuk { animation: none; }
 }
