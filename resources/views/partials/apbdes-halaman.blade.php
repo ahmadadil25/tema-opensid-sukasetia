@@ -69,7 +69,7 @@
 <div class="apbdes-beranda{{ $apbTahun && $apbKelompok ? ' kartu-sudah-tersedia' : ' kartu-belum-tersedia' }}" id="apbdes-desa">
     <h3><i class="fa fa-money" aria-hidden="true"></i> APBDes &amp; Transparansi Anggaran{{ $apbTahun && $apbKelompok ? ' ' . $apbTahun : '' }}</h3>
     @if ($apbTahun && $apbKelompok)
-        <p class="apbdes-sub teks-berjalan" tabindex="0"><span class="teks-berjalan-rel"><span class="teks-berjalan-isi">Anggaran dan realisasi APBDes tahun {{ $apbTahun }} <strong>sudah tersedia</strong> berdasarkan data keuangan yang masuk ke sistem Pemerintah Desa.</span><span class="teks-berjalan-isi" aria-hidden="true">Anggaran dan realisasi APBDes tahun {{ $apbTahun }} <strong>sudah tersedia</strong> berdasarkan data keuangan yang masuk ke sistem Pemerintah Desa.</span></span></p>
+        <p class="apbdes-sub">Anggaran dan realisasi APBDes tahun {{ $apbTahun }} <strong>sudah tersedia</strong> berdasarkan data keuangan yang masuk ke sistem Pemerintah Desa.</p>
         <div class="grid-apbdes-kelompok">
         @foreach ($apbKelompok as $judulKelompok => $items)
             <section class="apbdes-kelompok">
@@ -87,7 +87,7 @@
             </section>
         @endforeach
         </div>
-        <p class="apbdes-catatan teks-berjalan" tabindex="0"><span class="teks-berjalan-rel"><span class="teks-berjalan-isi">Persentase adalah realisasi dibandingkan anggaran. Rincian per kegiatan dapat ditanyakan ke Pemerintah Desa.</span><span class="teks-berjalan-isi" aria-hidden="true">Persentase adalah realisasi dibandingkan anggaran. Rincian per kegiatan dapat ditanyakan ke Pemerintah Desa.</span></span></p>
+        <p class="apbdes-catatan">Persentase adalah realisasi dibandingkan anggaran. Rincian per kegiatan dapat ditanyakan ke Pemerintah Desa.</p>
     @else
         <div class="apbdes-kosong">
             <p class="teks-berjalan" tabindex="0"><span class="teks-berjalan-rel"><span class="teks-berjalan-isi">Anggaran dan realisasi APBDes <strong>belum tersedia</strong> di website ini. Dokumen anggarannya belum dimasukkan, jadi belum ada angka yang bisa ditampilkan. Bagian ini akan terisi sendiri begitu Pemerintah Desa memasukkan data keuangan ke sistem.</span><span class="teks-berjalan-isi" aria-hidden="true">Anggaran dan realisasi APBDes <strong>belum tersedia</strong> di website ini. Dokumen anggarannya belum dimasukkan, jadi belum ada angka yang bisa ditampilkan. Bagian ini akan terisi sendiri begitu Pemerintah Desa memasukkan data keuangan ke sistem.</span></span></p>
