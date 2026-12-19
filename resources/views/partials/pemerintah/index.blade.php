@@ -98,9 +98,9 @@
                                         alt="Foto ${item.attributes.nama}"
                                     />
                                     <hr class="line-pemerintah">
+                                    <span class="nama-perangkat">${item.attributes.nama}</span>
+                                    <span class="jabatan-perangkat">${item.attributes.nama_jabatan}</span>
                                     <b>
-                                        ${item.attributes.nama}<br>
-                                        ${item.attributes.nama_jabatan}<br>
                                         ${
                                             item.attributes.kehadiran == 1
                                                 ? `<span class="label label-${
