@@ -202,9 +202,9 @@
             <div class="kartu-belum-tersedia">
                 <h3><i class="fa fa-bar-chart" aria-hidden="true"></i> Statistik Penduduk</h3>
                 @if ($statistikSiap)
-                    <p>Data penduduk sudah masuk ke sistem. Halaman statistik rinciannya <strong>sedang disiapkan</strong> dan akan terbuka begitu menu statistiknya diaktifkan Pemerintah Desa.</p>
+                    <p class="teks-berjalan" tabindex="0"><span class="teks-berjalan-rel"><span class="teks-berjalan-isi">Data penduduk sudah masuk ke sistem. Halaman statistik rinciannya <strong>sedang disiapkan</strong> dan akan terbuka begitu menu statistiknya diaktifkan Pemerintah Desa.</span><span class="teks-berjalan-isi" aria-hidden="true">Data penduduk sudah masuk ke sistem. Halaman statistik rinciannya <strong>sedang disiapkan</strong> dan akan terbuka begitu menu statistiknya diaktifkan Pemerintah Desa.</span></span></p>
                 @else
-                    <p>Rincian penduduk menurut umur, pendidikan, dan pekerjaan <strong>belum tersedia</strong> di website ini. Data penduduk per orang belum masuk ke sistem, jadi grafik rinciannya belum bisa ditampilkan.</p>
+                    <p class="teks-berjalan" tabindex="0"><span class="teks-berjalan-rel"><span class="teks-berjalan-isi">Rincian penduduk menurut umur, pendidikan, dan pekerjaan <strong>belum tersedia</strong> di website ini. Data penduduk per orang belum masuk ke sistem, jadi grafik rinciannya belum bisa ditampilkan.</span><span class="teks-berjalan-isi" aria-hidden="true">Rincian penduduk menurut umur, pendidikan, dan pekerjaan <strong>belum tersedia</strong> di website ini. Data penduduk per orang belum masuk ke sistem, jadi grafik rinciannya belum bisa ditampilkan.</span></span></p>
                 @endif
             </div>
     </div>

@@ -961,6 +961,26 @@ html.alat-animasi, html.alat-animasi body { overflow-anchor: none; }
 .kartu-belum-tersedia h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.35; color: var(--judul); }
 .kartu-belum-tersedia h3 .fa { color: var(--aksen-teks, var(--color-accent)); margin-right: 6px; }
 .kartu-belum-tersedia p { margin: 0; line-height: 1.6; color: var(--teks); }
+/* Teks berjalan pelan info Statistik Penduduk & APBDes (keputusan
+   Ahmad 19 Des 2026): berhenti saat disentuh/difokuskan/dihover,
+   diam terbaca penuh bila pengurangan animasi aktif. Salinan kedua
+   hanya untuk loop mulus dan disembunyikan dari pembaca layar. */
+.teks-berjalan { overflow: hidden; white-space: nowrap; max-width: 100%; }
+.kartu-belum-tersedia { min-width: 0; }
+.teks-berjalan-rel { display: inline-flex; animation: teks-berjalan 30s linear infinite; will-change: transform; }
+.teks-berjalan-isi { padding-right: 3rem; }
+.teks-berjalan:hover .teks-berjalan-rel,
+.teks-berjalan:focus .teks-berjalan-rel,
+.teks-berjalan:focus-within .teks-berjalan-rel,
+.teks-berjalan:active .teks-berjalan-rel { animation-play-state: paused; }
+.teks-berjalan:focus-visible { outline: 2px solid var(--aksen-teks, var(--color-accent)); outline-offset: 2px; border-radius: 4px; }
+@keyframes teks-berjalan { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+    .teks-berjalan { white-space: normal; overflow: visible; }
+    .teks-berjalan-rel { display: block; animation: none; }
+    .teks-berjalan-isi { padding-right: 0; }
+    .teks-berjalan-isi[aria-hidden="true"] { display: none; }
+}
 .catatan-statistik-desa { color: var(--redup); font-size: 13.5px; line-height: 1.6; margin: 16px 0 0; }
 /* Enam pilihan Statistik Desa: kartu belum tersedia, beralih jadi tautan begitu data dan menu statistik aktif */
 .judul-pilihan-statistik { font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--judul); margin: 28px 0 12px; }
