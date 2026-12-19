@@ -17,7 +17,7 @@
                     <a href="https://opendesa.id/" rel="noopener noreferrer" target="_blank">OpenDesa</a>
                     <i class="fa fa-circle" style="font-size: smaller;"></i>
                     <a href="https://github.com/OpenSID/OpenSID" rel="noopener noreferrer" target="_blank">OpenSID {{ AmbilVersi() }}</a>
-                    <a href="{{ site_url() }}siteman" rel="noopener noreferrer" target="_blank"></a>
+                    <a class="tombol-login-admin" href="{{ site_url('siteman') }}"><i class="fa fa-lock" aria-hidden="true"></i> Login Admin</a>
                 </div>
             </div>
         </div>
