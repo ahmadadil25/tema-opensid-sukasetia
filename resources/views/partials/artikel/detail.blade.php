@@ -11,9 +11,27 @@
                     </marquee>
                 @endif
             </div>
-            <div class="single_category wow fadeInDown">
-                <h2> <span class="bold_line"><span></span></span> <span class="solid_line"></span> <span class="title_text">Artikel</span> </h2>
-            </div>
+            @php
+                // Halaman statis resmi desa (Profil Desa & Layanan) tidak memakai
+                // label "Artikel" di atas judul; label hanya untuk berita/kegiatan.
+                $slug_statis = [
+                    'profil-desa-sukasetia',
+                    'sambutan-kepala-desa',
+                    'sejarah-desa-sukasetia',
+                    'visi-dan-misi-desa-sukasetia',
+                    'syarat-dan-alur-permohonan-surat',
+                    'tautan-instansi-terkait',
+                    'nomor-darurat',
+                    'kebijakan-privasi',
+                ];
+                $halaman_statis = ($single_artikel['tipe'] ?? '') === 'statis'
+                    || in_array($single_artikel['slug'] ?? '', $slug_statis, true);
+            @endphp
+            @unless ($halaman_statis)
+                <div class="single_category wow fadeInDown">
+                    <h2> <span class="bold_line"><span></span></span> <span class="solid_line"></span> <span class="title_text">Artikel</span> </h2>
+                </div>
+            @endunless
             <div id="printableArea">
                 <h1 class="catg_titile" style="font-size: 28px;">{{ $single_artikel['judul'] }}</h1>
                 <div class="post_commentbox">
