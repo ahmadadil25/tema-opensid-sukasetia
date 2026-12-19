@@ -107,60 +107,86 @@
                     dalam.appendChild(alat);
                 }
             }
-            // Perpindahan halus (FLIP): posisi lama alat + menu diukur, DOM
-            // dipindah, lalu keduanya digeser balik dengan transform dan
-            // dilepas bertransisi; tinggi header dianimasikan bersamaan dan
-            // top panel mengikuti dasar header tiap frame. Tanpa ini alat,
-            // menu, dan panel meloncat seketika saat ambang scroll dilewati
-            // (terasa terutama bila panel sedang terbuka).
+            // Perpindahan halus satu sumber animasi: satu loop rAF dengan
+            // satu easing yang sama menggerakkan tinggi header, top panel,
+            // dan transform alat + menu sekaligus. Versi sebelumnya memakai
+            // transisi CSS terpisah untuk tinggi header dan transform,
+            // ditambah top panel yang disalin dari dasar header tiap frame;
+            // panel tertinggal satu frame dan posisi alat overshoot lalu
+            // balik, sehingga gerakannya terasa bergetar di HP. Di sini
+            // posisi layar tiap elemen diinterpolasi lurus dari posisi lama
+            // ke posisi akhir dengan faktor easing yang sama, jadi gerakan
+            // monoton tanpa bolak-balik.
             function pindahHalus(pindah, panel, kepala) {
                 var panelTerbuka = panel.classList.contains('in') || panel.classList.contains('collapsing');
                 var menu = panel.querySelector('.navbar-nav');
                 var rAlat0 = alat.getBoundingClientRect();
                 var rMenu0 = panelTerbuka && menu ? menu.getBoundingClientRect() : null;
                 var tinggi0 = dalam.getBoundingClientRect().height;
+                var topPanel0 = panel.getBoundingClientRect().top;
                 pindahDom(pindah, panel);
                 var tinggi1 = dalam.getBoundingClientRect().height;
                 dalam.style.height = tinggi0 + 'px';
                 perbaruiTop(panel, kepala);
-                var geser = [];
+                // Dasar header akhir = dasar sekarang digeser selisih tinggi
+                // header (tinggi masih ditahan di tinggi0 saat ini).
+                var topPanel1 = topPanel0 + (tinggi1 - tinggi0);
+                // Posisi akhir alat/menu diukur pada top panel akhir.
+                panel.style.top = topPanel1 + 'px';
+                var rAlat1 = alat.getBoundingClientRect();
+                var rMenu1 = rMenu0 && menu ? menu.getBoundingClientRect() : null;
+                panel.style.top = topPanel0 + 'px';
+                var gerak = [];
                 if (panelTerbuka && rAlat0.height) {
-                    var rAlat1 = alat.getBoundingClientRect();
-                    geser.push([alat, rAlat0.left - rAlat1.left, rAlat0.top - rAlat1.top]);
-                    if (rMenu0 && menu) {
-                        var rMenu1 = menu.getBoundingClientRect();
-                        geser.push([menu, rMenu0.left - rMenu1.left, rMenu0.top - rMenu1.top]);
-                    }
+                    gerak.push([alat, rAlat0, rAlat1]);
+                    if (rMenu1) gerak.push([menu, rMenu0, rMenu1]);
                 } else if (!pindah) {
                     alat.classList.remove('alat-masuk');
                     void alat.offsetWidth;
                     alat.classList.add('alat-masuk');
                 }
-                geser.forEach(function (g) {
+                gerak.forEach(function (g) {
                     g[0].style.transition = 'none';
-                    g[0].style.transform = 'translate(' + g[1] + 'px,' + g[2] + 'px)';
+                    g[0].style.willChange = 'transform';
                 });
-                void dalam.offsetHeight;
                 animasiSampai = Date.now() + DURASI + 60;
-                requestAnimationFrame(function () {
-                    dalam.style.transition = 'height ' + DURASI + 'ms ease';
-                    dalam.style.height = tinggi1 + 'px';
-                    geser.forEach(function (g) {
-                        g[0].style.transition = 'transform ' + DURASI + 'ms ease';
-                        g[0].style.transform = '';
+                var mulai = null;
+                function langkah(saat) {
+                    if (mulai === null) mulai = saat;
+                    var t = Math.min(1, (saat - mulai) / DURASI);
+                    var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+                    dalam.style.height = (tinggi0 + (tinggi1 - tinggi0) * e) + 'px';
+                    var topPanel = topPanel0 + (topPanel1 - topPanel0) * e;
+                    panel.style.top = topPanel + 'px';
+                    gerak.forEach(function (g) {
+                        // Posisi layar yang diinginkan diinterpolasi lurus;
+                        // transform mengompensasi selisih terhadap posisi
+                        // layout saat ini (yang ikut bergerak bersama panel
+                        // bila elemen di dalam panel).
+                        var inginX = g[1].left + (g[2].left - g[1].left) * e;
+                        var inginY = g[1].top + (g[2].top - g[1].top) * e;
+                        var layoutX = g[2].left;
+                        var layoutY = g[2].top + (panel.contains(g[0]) ? topPanel - topPanel1 : 0);
+                        g[0].style.transform = 'translate3d(' + (inginX - layoutX) + 'px,' + (inginY - layoutY) + 'px,0)';
                     });
-                    (function ikutiTop() {
-                        perbaruiTop(panel, kepala);
-                        if (Date.now() < animasiSampai) requestAnimationFrame(ikutiTop);
-                    })();
-                    setTimeout(function () {
-                        dalam.style.transition = '';
+                    if (t < 1) {
+                        requestAnimationFrame(langkah);
+                    } else {
                         dalam.style.height = '';
-                        geser.forEach(function (g) { g[0].style.transition = ''; g[0].style.transform = ''; });
+                        gerak.forEach(function (g) {
+                            g[0].style.transition = '';
+                            g[0].style.transform = '';
+                            g[0].style.willChange = '';
+                        });
                         alat.classList.remove('alat-masuk');
+                        animasiSampai = 0;
                         perbaruiTop(panel, kepala);
-                    }, DURASI + 80);
-                });
+                        atur();
+                    }
+                }
+                // Frame pertama diterapkan seketika agar tidak ada satu frame
+                // pun elemen tampil di posisi layout barunya sebelum animasi.
+                langkah(performance.now());
             }
             function atur() {
                 var panel = document.querySelector('.navbar-collapse');
