@@ -1318,3 +1318,183 @@
 .contact_bottom .table tbody tr:nth-child(odd) {
     background: var(--color-bg-subtle) !important;
 }
+
+/* ==========================================================================
+   Langkah C — daftar artikel/kategori/pencarian sebagai grid kartu
+   Beranda tetap memakai susunan fitur ringkas-beranda.
+   ========================================================================== */
+
+.daftar-artikel:not(.ringkas-beranda) {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+    margin: 0 !important;
+}
+
+.daftar-artikel:not(.ringkas-beranda) .artikel-item {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0;
+    margin: 0 !important;
+    overflow: hidden;
+    background: var(--color-surface) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow-soft) !important;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.daftar-artikel:not(.ringkas-beranda) .artikel-item:hover {
+    transform: translateY(-2px) !important;
+    border-color: var(--color-accent) !important;
+}
+
+.daftar-artikel:not(.ringkas-beranda) .artikel-item .foto {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    overflow: hidden;
+    background: var(--color-bg-subtle) !important;
+}
+
+.daftar-artikel:not(.ringkas-beranda) .artikel-item .foto img {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block;
+    border-radius: 0 !important;
+    float: none !important;
+}
+
+.daftar-artikel:not(.ringkas-beranda) .artikel-item .foto-kosong {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    color: var(--color-text-muted) !important;
+    font-size: 32px;
+}
+
+.daftar-artikel:not(.ringkas-beranda) .artikel-item .isi {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    min-width: 0;
+    padding: 16px !important;
+}
+
+.daftar-artikel:not(.ringkas-beranda) .artikel-item .meta {
+    margin: 0 0 8px !important;
+    color: var(--color-text-muted) !important;
+    font-size: 13px !important;
+    line-height: 1.5;
+}
+
+.daftar-artikel:not(.ringkas-beranda) .artikel-item h3 {
+    margin: 0 0 8px !important;
+    color: var(--color-text) !important;
+    font-size: 18px !important;
+    line-height: 1.35;
+}
+
+.daftar-artikel:not(.ringkas-beranda) .artikel-item h3 a {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: var(--color-text) !important;
+    text-decoration: none;
+}
+
+.daftar-artikel:not(.ringkas-beranda) .artikel-item h3 a:hover,
+.daftar-artikel:not(.ringkas-beranda) .artikel-item h3 a:focus-visible {
+    color: var(--color-accent) !important;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.daftar-artikel:not(.ringkas-beranda) .artikel-item .ringkas {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0 0 12px !important;
+    color: var(--color-text-muted) !important;
+    font-size: 14px !important;
+    line-height: 1.6;
+}
+
+.daftar-artikel:not(.ringkas-beranda) .artikel-item .ringkas.hidden-xs {
+    display: -webkit-box !important;
+}
+
+.daftar-artikel:not(.ringkas-beranda) .artikel-item .lanjut {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto !important;
+    color: var(--color-accent) !important;
+    font-size: 13px !important;
+    font-weight: 600;
+}
+
+.daftar-artikel:not(.ringkas-beranda) .artikel-item .lanjut i {
+    font-size: 12px;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .daftar-artikel:not(.ringkas-beranda) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 767px) {
+    .daftar-artikel:not(.ringkas-beranda) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+}
+
+#artikel-blank .box-body > .btn {
+    margin-top: 16px;
+}
+
+.arsip-cari-form {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 24px;
+}
+
+.arsip-cari-form .form-control {
+    flex: 1 1 240px !important;
+}
+
+.arsip-cari-form .btn {
+    flex: 0 0 auto;
+}
+
+.daftar-artikel:not(.ringkas-beranda) .artikel-item .foto {
+    position: relative;
+}
+
+.daftar-artikel:not(.ringkas-beranda) .artikel-item .foto-kosong {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+}
+
+.daftar-artikel:not(.ringkas-beranda) .artikel-item .foto img {
+    position: relative;
+    z-index: 1;
+}
