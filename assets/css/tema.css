@@ -966,3 +966,17 @@ html.alat-animasi, html.alat-animasi body { overflow-anchor: none; }
     .grid-belum-tersedia { grid-template-columns: 1fr; }
     .angka-desa { font-size: 26px; }
 }
+
+/* v6.26 - Header desktop muat semua menu termasuk Statistik dan Galeri */
+@media (min-width: 992px) {
+    .bar-dalam { flex-wrap: nowrap !important; }
+    .brand-nama { font-size: 13px !important; }
+    .brand-sub { font-size: 9.5px !important; }
+    .brand-link { margin-right: 8px; }
+    .brand-link img { width: 38px; height: 38px; }
+    .bar-menu .navbar-nav { flex-wrap: nowrap !important; }
+    .bar-menu .navbar-nav > li > a { padding-left: 7px !important; padding-right: 7px !important; font-size: 13px; white-space: nowrap; }
+    .bar-alat .pencarian, .bar-alat form { width: 104px !important; }
+    .bar-alat { gap: 8px; flex: none; }
+    .bar-alat .btn-aksen { padding-left: 10px; padding-right: 10px; font-size: 12.5px; }
+}
