@@ -1123,3 +1123,5 @@ a.kartu-pilihan-aktif:focus-visible { outline: 2px solid var(--aksen-teks, var(-
 }
 .halaman-apbdes .apbdes-catatan { color: var(--redup); font-size: 13.5px; line-height: 1.6; margin-top: 20px; }
 .halaman-apbdes .apbdes-kosong p { color: var(--teks); line-height: 1.65; }
+html[data-tema="terang"] .halaman-apbdes .progress-bar span,
+html[data-tema="terang"] #transparansi-footer .progress-bar span { color: #fff; }
