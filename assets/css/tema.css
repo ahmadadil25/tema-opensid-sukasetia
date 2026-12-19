@@ -926,3 +926,15 @@ html[data-tema="terang"] .ringkas-beranda .foto,
 html[data-tema="terang"] .kartu-berita .foto {
     border: 0 !important;
 }
+
+/* v6.20 - Perpindahan pencarian + tombol tema header <-> panel menu halus:
+   animasi FLIP diatur JS template; kelas ini untuk kemunculan kembali di
+   header saat panel tertutup. */
+@keyframes alat-masuk {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.bar-alat.alat-masuk { animation: alat-masuk .3s ease; }
+@media (prefers-reduced-motion: reduce) {
+    .bar-alat.alat-masuk { animation: none; }
+}

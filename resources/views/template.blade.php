@@ -92,23 +92,98 @@
             var alat = document.querySelector('.bar-alat');
             var dalam = document.querySelector('.bar-dalam');
             if (!alat || !dalam) return;
+            var kurangiGerak = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var DURASI = 300;
+            var animasiSampai = 0;
+            function perbaruiTop(panel, kepala) {
+                if (panel && kepala) panel.style.top = window.innerWidth <= 991 ? kepala.getBoundingClientRect().bottom + 'px' : '';
+            }
+            function pindahDom(pindah, panel) {
+                if (pindah) {
+                    alat.classList.add('alat-di-panel');
+                    panel.insertBefore(alat, panel.firstChild);
+                } else {
+                    alat.classList.remove('alat-di-panel');
+                    dalam.appendChild(alat);
+                }
+            }
+            // Perpindahan halus (FLIP): posisi lama alat + menu diukur, DOM
+            // dipindah, lalu keduanya digeser balik dengan transform dan
+            // dilepas bertransisi; tinggi header dianimasikan bersamaan dan
+            // top panel mengikuti dasar header tiap frame. Tanpa ini alat,
+            // menu, dan panel meloncat seketika saat ambang scroll dilewati
+            // (terasa terutama bila panel sedang terbuka).
+            function pindahHalus(pindah, panel, kepala) {
+                var panelTerbuka = panel.classList.contains('in') || panel.classList.contains('collapsing');
+                var menu = panel.querySelector('.navbar-nav');
+                var rAlat0 = alat.getBoundingClientRect();
+                var rMenu0 = panelTerbuka && menu ? menu.getBoundingClientRect() : null;
+                var tinggi0 = dalam.getBoundingClientRect().height;
+                pindahDom(pindah, panel);
+                var tinggi1 = dalam.getBoundingClientRect().height;
+                dalam.style.height = tinggi0 + 'px';
+                perbaruiTop(panel, kepala);
+                var geser = [];
+                if (panelTerbuka && rAlat0.height) {
+                    var rAlat1 = alat.getBoundingClientRect();
+                    geser.push([alat, rAlat0.left - rAlat1.left, rAlat0.top - rAlat1.top]);
+                    if (rMenu0 && menu) {
+                        var rMenu1 = menu.getBoundingClientRect();
+                        geser.push([menu, rMenu0.left - rMenu1.left, rMenu0.top - rMenu1.top]);
+                    }
+                } else if (!pindah) {
+                    alat.classList.remove('alat-masuk');
+                    void alat.offsetWidth;
+                    alat.classList.add('alat-masuk');
+                }
+                geser.forEach(function (g) {
+                    g[0].style.transition = 'none';
+                    g[0].style.transform = 'translate(' + g[1] + 'px,' + g[2] + 'px)';
+                });
+                void dalam.offsetHeight;
+                animasiSampai = Date.now() + DURASI + 60;
+                requestAnimationFrame(function () {
+                    dalam.style.transition = 'height ' + DURASI + 'ms ease';
+                    dalam.style.height = tinggi1 + 'px';
+                    geser.forEach(function (g) {
+                        g[0].style.transition = 'transform ' + DURASI + 'ms ease';
+                        g[0].style.transform = '';
+                    });
+                    (function ikutiTop() {
+                        perbaruiTop(panel, kepala);
+                        if (Date.now() < animasiSampai) requestAnimationFrame(ikutiTop);
+                    })();
+                    setTimeout(function () {
+                        dalam.style.transition = '';
+                        dalam.style.height = '';
+                        geser.forEach(function (g) { g[0].style.transition = ''; g[0].style.transform = ''; });
+                        alat.classList.remove('alat-masuk');
+                        perbaruiTop(panel, kepala);
+                    }, DURASI + 80);
+                });
+            }
             function atur() {
                 var panel = document.querySelector('.navbar-collapse');
                 var sudahPindah = alat.parentNode === panel;
                 var pindah = window.innerWidth <= 991 && panel && (sudahPindah ? window.scrollY > 60 : window.scrollY > 180);
                 document.body.classList.toggle('tergulir', pindah);
                 var kepala = document.querySelector('.bar-atas');
-                if (panel && kepala) panel.style.top = window.innerWidth <= 991 ? kepala.getBoundingClientRect().bottom + 'px' : '';
-                if (pindah && alat.parentNode !== panel) {
-                    alat.classList.add('alat-di-panel');
-                    panel.insertBefore(alat, panel.firstChild);
-                } else if (!pindah && alat.parentNode !== dalam) {
-                    alat.classList.remove('alat-di-panel');
-                    dalam.appendChild(alat);
+                var perluPindah = panel && ((pindah && alat.parentNode !== panel) || (!pindah && alat.parentNode !== dalam));
+                if (perluPindah && !kurangiGerak && window.innerWidth <= 991 && Date.now() >= animasiSampai) {
+                    pindahHalus(pindah, panel, kepala);
+                } else {
+                    if (perluPindah) pindahDom(pindah, panel);
+                    if (Date.now() >= animasiSampai) perbaruiTop(panel, kepala);
                 }
             }
-            window.addEventListener('scroll', atur, { passive: true });
-            window.addEventListener('resize', atur);
+            var terjadwal = false;
+            function aturTerjadwal() {
+                if (terjadwal) return;
+                terjadwal = true;
+                requestAnimationFrame(function () { terjadwal = false; atur(); });
+            }
+            window.addEventListener('scroll', aturTerjadwal, { passive: true });
+            window.addEventListener('resize', aturTerjadwal);
             atur();
         })();
     </script>
