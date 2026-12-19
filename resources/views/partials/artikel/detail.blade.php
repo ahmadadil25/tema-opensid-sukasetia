@@ -40,6 +40,7 @@
                      pengaturan, jadi isi artikelnya tidak ditampilkan dan
                      tidak perlu diubah manual. --}}
                 @include('theme::partials.pendaftaran-mandiri', ['halaman_tersendiri' => true])
+            </div>
             @else
             <div id="printableArea">
                 <h1 class="catg_titile" style="font-size: 28px;">{{ $single_artikel['judul'] }}</h1>
