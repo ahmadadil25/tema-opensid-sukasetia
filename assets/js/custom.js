@@ -62,16 +62,40 @@ jQuery(document).ready(function ($) {
     slide: "div",
     cssEase: "linear",
   });
-  //Check to see if the window is top if not then display button
+  // Tombol kembali ke atas: tampil setelah scroll >300px. Begitu
+  // ditekan tombol langsung menghilang (laporan Ahmad 19 Des) dan
+  // tidak muncul lagi selama halaman bergulir naik; handler scroll
+  // ditahan oleh bendera naikKeAtas sampai tiba di atas, atau sampai
+  // pengguna menginterupsi dengan scroll turun manual.
+  var naikKeAtas = false;
+  var posisiTerakhir = $(window).scrollTop();
   $(window).scroll(function () {
-    if ($(this).scrollTop() > 300) {
-      $(".scrollToTop").fadeIn();
-    } else {
-      $(".scrollToTop").fadeOut();
+    var posisi = $(this).scrollTop();
+    if (naikKeAtas) {
+      if (posisi <= 300) {
+        naikKeAtas = false;
+      } else if (posisi > posisiTerakhir + 2) {
+        // Interupsi manual ke bawah: perilaku tombol kembali normal.
+        naikKeAtas = false;
+        $(".scrollToTop").stop(true, true).fadeIn(150);
+      }
+      posisiTerakhir = posisi;
+      return;
+    }
+    posisiTerakhir = posisi;
+    if (posisi > 300) {
+      if (!$(".scrollToTop").is(":visible")) {
+        $(".scrollToTop").stop(true, true).fadeIn(200);
+      }
+    } else if ($(".scrollToTop").is(":visible")) {
+      $(".scrollToTop").stop(true, true).fadeOut(200);
     }
   });
   $(".scrollToTop").on("click", function (e) {
     e.preventDefault();
+    naikKeAtas = true;
+    posisiTerakhir = $(window).scrollTop();
+    $(this).stop(true, true).fadeOut(100);
     // Gulir native: animasi jQuery html,body tidak jalan di sebagian
     // browser HP (laporan Ahmad tombol diketuk tidak kembali ke atas).
     if ("scrollBehavior" in document.documentElement.style) {
