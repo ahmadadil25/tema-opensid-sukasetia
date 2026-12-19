@@ -1,8 +1,8 @@
 @php defined('BASEPATH') || exit('No direct script access allowed'); @endphp
 
-<!-- Grafik APBDes dipindah ke halaman sendiri (artikel statis
-     apbdes-dan-transparansi-anggaran) atas keputusan Ahmad 19 Des 2026
-     supaya beranda dan footer tidak menumpuk. -->
+<!-- Grafik APBDes tampil di beranda dalam bagian Statistik &
+     Transparansi Desa (keputusan Ahmad 19 Des 2026), bukan di footer
+     dan bukan halaman artikel statis. -->
 
 <div class="footer_top">
     <div class="container">
