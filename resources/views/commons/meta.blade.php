@@ -88,6 +88,7 @@
 <link rel="stylesheet" href="{{ theme_asset('css/modern.css') }}&amp;r=20261217e">
 <link rel="stylesheet" href="{{ theme_asset('css/minimal.css') }}&amp;r=20261219s">
 <link rel="stylesheet" href="{{ theme_asset('css/tema.css') }}&amp;r=20261219s">
+<link rel="stylesheet" href="{{ theme_asset('css/redesign.css') }}&amp;r=20261219t1">
 @if (theme_config('jam', true))
     <script type="text/javascript">
         window.setTimeout("renderDate()", 1);

@@ -10,7 +10,7 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-4 col-md-4 col-sm-4">
-                <div class="single_footer_top wow fadeInRight">
+                <div class="single_footer_top footer-kolom footer-kolom--alamat wow fadeInRight">
                     <h2>{{ ucwords(setting('sebutan_desa')) }} {{ ucwords($desa['nama_desa']) }}</h2>
                     <p>{{ $desa['alamat_kantor'] }}<br>{{ ucwords(setting('sebutan_kecamatan') . ' ' . $desa['nama_kecamatan']) }} {{ ucwords(setting('sebutan_kabupaten') . ' ' . $desa['nama_kabupaten']) }} Provinsi {{ $desa['nama_propinsi'] }} Kode Pos {{ $desa['kode_pos'] }}</p>
                     <p>
@@ -25,7 +25,7 @@
                 </div>
             </div>
             <div class="col-lg-4 col-md-4 col-sm-4">
-                <div class="single_footer_top wow fadeInDown">
+                <div class="single_footer_top footer-kolom footer-kolom--kategori wow fadeInDown">
                     <h2>Kategori</h2>
                     <ul class="labels_nav">
                         @foreach ($menu_kiri as $data)
@@ -35,7 +35,7 @@
                 </div>
             </div>
             <div class="col-lg-4 col-md-4 col-sm-4">
-                <div class="single_footer_top wow fadeInRight">
+                <div class="single_footer_top footer-kolom footer-kolom--sosmed wow fadeInRight">
                     <h2>Media Sosial</h2>
                     @if (setting('tte'))
                         <img src="{{ asset('assets/images/bsre.png?v', false) }}" alt="Bsre" class="img-responsive" style="width: 185px; margin-bottom: 12px;" />
