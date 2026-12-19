@@ -27,7 +27,7 @@
     </style>
 @endpush
 @section('content')
-    <div class="box-body">
+    <div class="box-body halaman-statistik">
         <div class="single_page_area">
             <h2 class="post_titile">{{ $judul }}</h2>
         </div>
@@ -47,28 +47,28 @@
         @endif
         <div class="box-stats d-flex justify-content-end">
             <div class="btn-group-xs">
-                <a class="btn {{ ($default_chart_type ?? 'pie') == 'pie' ? 'btn-primary' : 'btn-default' }} btn-xs" onclick="switchType(this);">Bar Graph</a>
-                <a class="btn {{ ($default_chart_type ?? 'pie') == 'column' ? 'btn-primary' : 'btn-default' }} btn-xs" onclick="switchType(this);">Pie Cart</a>
-                <a href="{{ ci_route("data-statistik.{$slug_aktif}.cetak.cetak") }}?tahun={{ $selected_tahun }}" class="btn btn-primary btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Cetak Laporan" target="_blank">
+                <a class="btn {{ ($default_chart_type ?? 'pie') == 'column' ? 'btn-primary' : 'btn-default' }} btn-sm tombol-grafik" onclick="switchType(this, 'column');">Grafik Batang</a>
+                <a class="btn {{ ($default_chart_type ?? 'pie') == 'pie' ? 'btn-primary' : 'btn-default' }} btn-sm tombol-grafik" onclick="switchType(this, 'pie');">Grafik Lingkaran</a>
+                <a href="{{ ci_route("data-statistik.{$slug_aktif}.cetak.cetak") }}?tahun={{ $selected_tahun }}" class="btn btn-primary btn-sm" title="Cetak Laporan" target="_blank">
                     <i class="fa fa-print "></i> Cetak
                 </a>
-                <a href="{{ ci_route("data-statistik.{$slug_aktif}.cetak.unduh") }}?tahun={{ $selected_tahun }}" class="btn btn-success btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Unduh Laporan" target="_blank">
-                    <i class="fa fa-print "></i> Unduh
+                <a href="{{ ci_route("data-statistik.{$slug_aktif}.cetak.unduh") }}?tahun={{ $selected_tahun }}" class="btn btn-success btn-sm" title="Unduh Laporan" target="_blank">
+                    <i class="fa fa-download"></i> Unduh
                 </a>
             </div>
         </div>
     </div>
-    <div class="box-body">
+    <div class="box-body halaman-statistik">
         <div id="container"></div>
         <div id="contentpane">
             <div class="ui-layout-north panel top"></div>
         </div>
     </div>
 
-    <div class="box-header with-border">
+    <div class="box-header with-border halaman-statistik">
         <h2 class="post_titile">Tabel {{ $heading }}</h2>
     </div>
-    <div class="box-body">
+    <div class="box-body halaman-statistik">
         <div class="table-responsive">
             <table class="table table-striped" id="table-statistik">
                 <thead>
@@ -92,7 +92,7 @@
 
                 </tbody>
             </table>
-            <p style="color: red">
+            <p class="diperbarui-statistik">
                 Diperbarui pada : {{ tgl_indo($last_update) }}
             </p>
             <div style='float: left;'>
@@ -225,20 +225,25 @@
                 else $('#tampilkan').text('Sembunyikan Nol');
             }
 
-            function switchType(obj) {
-                var chartType = chart_penduduk.series[0].type;
+            function switchType(obj, tipeBaru) {
                 chart_penduduk.series[0].update({
-                    type: (chartType === 'pie') ? 'column' : 'pie'
+                    type: tipeBaru
                 });
-                $(obj).toggleClass('btn-primary btn-default')
-                $(obj).siblings().toggleClass('btn-primary btn-default')
+                $(obj).removeClass('btn-default').addClass('btn-primary');
+                $(obj).siblings('.tombol-grafik').removeClass('btn-primary').addClass('btn-default');
             }
 
             $(document).ready(function() {
+                const gelap = document.documentElement.getAttribute('data-tema') === 'gelap';
+                const warnaTeksGrafik = gelap ? '#E8EFEA' : '#334155';
+                const warnaGarisGrafik = gelap ? 'rgba(255,255,255,.14)' : 'rgba(15,23,42,.12)';
                 if ({{ setting('statistik_chart_3d') }}) {
                     chart_penduduk = new Highcharts.Chart({
                         chart: {
                             renderTo: 'container',
+                            backgroundColor: 'transparent',
+                            height: 400,
+                            spacing: [16, 12, 16, 12],
                             options3d: {
                                 enabled: true,
                                 alpha: 45
@@ -247,9 +252,18 @@
                         title: 0,
                         yAxis: {
                             showEmpty: false,
+                            title: { text: null },
+                            labels: { style: { color: warnaTeksGrafik } },
+                            gridLineColor: warnaGarisGrafik,
                         },
                         xAxis: {
                             categories: [],
+                            labels: {
+                                rotation: -35,
+                                style: { color: warnaTeksGrafik, fontSize: '11px' }
+                            },
+                            lineColor: warnaGarisGrafik,
+                            tickColor: warnaGarisGrafik,
                         },
                         plotOptions: {
                             series: {
@@ -266,12 +280,25 @@
                                 cursor: 'pointer',
                                 showInLegend: true,
                                 depth: 45,
-                                innerSize: 70
+                                innerSize: 70,
+                                size: '72%',
+                                dataLabels: {
+                                    enabled: true,
+                                    distance: 14,
+                                    style: { color: warnaTeksGrafik, fontSize: '11px', fontWeight: '600', textOutline: 'none' }
+                                }
                             }
                         },
                         legend: {
-                            enabled: legend
+                            enabled: legend,
+                            layout: 'horizontal',
+                            align: 'center',
+                            verticalAlign: 'bottom',
+                            maxHeight: 92,
+                            itemStyle: { color: warnaTeksGrafik, fontSize: '11.5px', fontWeight: '500' },
+                            itemHoverStyle: { color: warnaTeksGrafik }
                         },
+                        credits: { enabled: false },
                         series: [{
                             type: type,
                             name: 'Jumlah Populasi',
@@ -283,14 +310,26 @@
                 } else {
                     chart_penduduk = new Highcharts.Chart({
                         chart: {
-                            renderTo: 'container'
+                            renderTo: 'container',
+                            backgroundColor: 'transparent',
+                            height: 400,
+                            spacing: [16, 12, 16, 12]
                         },
                         title: 0,
                         yAxis: {
                             showEmpty: false,
+                            title: { text: null },
+                            labels: { style: { color: warnaTeksGrafik } },
+                            gridLineColor: warnaGarisGrafik,
                         },
                         xAxis: {
                             categories: [],
+                            labels: {
+                                rotation: -35,
+                                style: { color: warnaTeksGrafik, fontSize: '11px' }
+                            },
+                            lineColor: warnaGarisGrafik,
+                            tickColor: warnaGarisGrafik,
                         },
                         plotOptions: {
                             series: {
@@ -305,11 +344,24 @@
                                 allowPointSelect: true,
                                 cursor: 'pointer',
                                 showInLegend: true,
+                                size: '72%',
+                                dataLabels: {
+                                    enabled: true,
+                                    distance: 14,
+                                    style: { color: warnaTeksGrafik, fontSize: '11px', fontWeight: '600', textOutline: 'none' }
+                                }
                             }
                         },
                         legend: {
-                            enabled: legend
+                            enabled: legend,
+                            layout: 'horizontal',
+                            align: 'center',
+                            verticalAlign: 'bottom',
+                            maxHeight: 92,
+                            itemStyle: { color: warnaTeksGrafik, fontSize: '11.5px', fontWeight: '500' },
+                            itemHoverStyle: { color: warnaTeksGrafik }
                         },
+                        credits: { enabled: false },
                         series: [{
                             type: type,
                             name: 'Jumlah Populasi',
@@ -408,9 +460,9 @@
                         }
 
                         for (const stat of dataStats) {
-                            if (stat.nama !== 'TOTAL' && stat.nama !== 'JUMLAH' && stat.nama != 'PENERIMA') {
+                            if (stat.nama !== 'TOTAL' && stat.nama !== 'JUMLAH' && stat.nama != 'PENERIMA' && parseInt(stat.jumlah) > 0) {
                                 let filteredData = [stat.nama, parseInt(stat.jumlah)];
-                                categories.push(i);
+                                categories.push(stat.nama);
                                 data.push(filteredData);
                                 i++;
                             }
