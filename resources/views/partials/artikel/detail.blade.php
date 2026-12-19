@@ -23,6 +23,7 @@
                     'tautan-instansi-terkait',
                     'nomor-darurat',
                     'kebijakan-privasi',
+                    'apbdes-dan-transparansi-anggaran',
                 ];
                 $halaman_statis = ($single_artikel['tipe'] ?? '') === 'statis'
                     || in_array($single_artikel['slug'] ?? '', $slug_statis, true);
@@ -98,6 +99,9 @@
                         @endif
                     </div>
                     <div class="title_text">{!! $single_artikel['isi'] !!}</div>
+                    @if (($single_artikel['slug'] ?? '') === 'apbdes-dan-transparansi-anggaran')
+                        @include('theme::partials.apbdes-halaman')
+                    @endif
                     @if ($single_artikel['dokumen'] != '' && is_file(LOKASI_DOKUMEN . $single_artikel['dokumen']))
                         <p>Unduh Lampiran:<br><a href='{{ ci_route('first.unduh_dokumen_artikel', $single_artikel['id']) }}' title="">{{ $single_artikel['link_dokumen'] }}</a></p>
                     @endif

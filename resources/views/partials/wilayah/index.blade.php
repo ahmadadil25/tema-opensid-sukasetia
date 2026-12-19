@@ -1,7 +1,7 @@
 @extends('theme::layouts.right-sidebar')
 
 @section('content')
-    <div class="single_page_area">
+    <div class="single_page_area halaman-statistik halaman-wilayah">
         <h2 class="post_titile">{{ $heading }}</h2>
         <div class="box-body">
             <div class="table-responsive">

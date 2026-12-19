@@ -121,7 +121,17 @@
     } catch (\Throwable $e) {
         $apbdesAda = false;
     }
-    $apbdesTampil = $apbdesAda && ! empty($transparansi);
+    $apbdesTampil = $apbdesAda;
+    $urlApbdes = null;
+    try {
+        $artikelApbdes = \App\Models\Artikel::where('slug', 'apbdes-dan-transparansi-anggaran')
+            ->where('enabled', 1)->first();
+        if ($artikelApbdes) {
+            $urlApbdes = site_url('artikel/' . date('Y/m/d', strtotime($artikelApbdes->tgl_upload)) . '/' . $artikelApbdes->slug);
+        }
+    } catch (\Throwable $e) {
+        $urlApbdes = null;
+    }
     $fmtAngka = static fn ($n) => number_format((int) $n, 0, ',', '.');
     // Kunci menu mengikuti StatistikEnum OpenSID; Wilayah halaman sendiri.
     $pilihanStatistik = [
@@ -213,11 +223,9 @@
         <div class="kartu-belum-tersedia{{ $apbdesAda ? ' kartu-sudah-tersedia' : '' }}">
             <h3><i class="fa fa-money" aria-hidden="true"></i> APBDes &amp; Transparansi Anggaran</h3>
             @if ($apbdesTampil)
-                <p>Anggaran dan realisasi APBDes <strong>sudah tersedia</strong> di website ini. <a href="#transparansi-footer">Lihat grafik transparansi anggaran</a> di bagian bawah halaman.</p>
-            @elseif ($apbdesAda)
-                <p>Data anggaran APBDes sudah masuk ke sistem. Grafik transparansinya <strong>sedang disiapkan</strong> dan akan tampil begitu diaktifkan Pemerintah Desa.</p>
+                <p>Anggaran dan realisasi APBDes <strong>sudah tersedia</strong> di website ini.@if ($urlApbdes) <a href="{{ $urlApbdes }}">Lihat halaman APBDes &amp; Transparansi Anggaran</a>.@endif</p>
             @else
-                <p>Anggaran dan realisasi APBDes <strong>belum tersedia</strong> di website ini. Dokumen anggarannya belum dimasukkan, jadi belum ada angka yang bisa ditampilkan.</p>
+                <p>Anggaran dan realisasi APBDes <strong>belum tersedia</strong> di website ini. Dokumen anggarannya belum dimasukkan, jadi belum ada angka yang bisa ditampilkan.@if ($urlApbdes) <a href="{{ $urlApbdes }}">Lihat halaman APBDes</a>.@endif</p>
             @endif
         </div>
     </div>

@@ -1,10 +1,8 @@
 @php defined('BASEPATH') || exit('No direct script access allowed'); @endphp
 
-@if (!is_null($transparansi))
-    @include('theme::partials.apbdesa-tema', $transparansi)
-@endif
-
-<!-- Statistik & transparansi tampil sebagai bagian beranda (partials/statistik-desa) dengan keterangan data belum lengkap; modul statistik bawaan belum aktif karena data penduduk per orang belum masuk. -->
+<!-- Grafik APBDes dipindah ke halaman sendiri (artikel statis
+     apbdes-dan-transparansi-anggaran) atas keputusan Ahmad 19 Des 2026
+     supaya beranda dan footer tidak menumpuk. -->
 
 <div class="footer_top">
     <div class="container">
