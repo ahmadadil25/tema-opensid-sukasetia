@@ -189,9 +189,8 @@
             @else
                 <div class="kartu-pilihan-statistik">
                     <span class="nama-pilihan-statistik"><i class="fa {{ $pilihan['ikon'] }}" aria-hidden="true"></i> {{ $pilihan['nama'] }}</span>
-                    @if ($pilihan['isi'])
-                        <span class="isi-pilihan-statistik">{!! $pilihan['isi'] !!}</span>
-                    @endif
+                    {{-- Keadaan belum siap: judul + label saja, tanpa info
+                         di dalam kartu (keputusan Ahmad 19 Des 2026). --}}
                     <span class="lencana-belum-tersedia">{{ $statistikSiap ? 'Sedang disiapkan' : 'Belum tersedia' }}</span>
                 </div>
             @endif
