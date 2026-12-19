@@ -16,6 +16,16 @@
      mentok di halaman "Menu Belum Aktif". Ragu (query gagal, helper
      tidak ada) = tampilkan kartu belum tersedia.
 
+     Semua angka dinamis dari database, tidak ada yang diubah manual
+     di tema: dusun/RW/RT dan nama dusun dari tabel wilayah
+     (tweb_wil_clusterdesa, baris penanda '-' dikecualikan); angka
+     penduduk/KK dari data per orang begitu melewati ambang, dan
+     sebelum itu dari rekap resmi yang disimpan sebagai kunci
+     profil_desa (rekap_penduduk_total, rekap_penduduk_laki,
+     rekap_penduduk_perempuan, rekap_kepala_keluarga, rekap_bulan)
+     berlabel sumbernya. Nilai cadangan di bawah hanya dipakai bila
+     kunci rekap itu belum ada di database.
+
      Sisa langkah admin yang tidak bisa dilakukan tema: mengaktifkan
      menu dinamis statistik di panel admin (Admin Web > Menu) setelah
      data penduduk dimasukkan. Begitu menu itu aktif dan datanya ada,
@@ -27,6 +37,12 @@
     $jmlLaki = 0;
     $jmlPerempuan = 0;
     $jmlKeluarga = 0;
+    $namaDusun = [];
+    $jmlRw = 0;
+    $jmlRt = 0;
+    // Rekap resmi sebelum data per orang masuk; dibaca dari profil_desa
+    // bila kuncinya ada, nilai ini hanya cadangan awal berlabel sumber.
+    $rekap = ['total' => 5490, 'laki' => 2871, 'perempuan' => 2619, 'kk' => 2015, 'bulan' => 'November 2026'];
     try {
         if (function_exists('menu_statistik_aktif')) {
             $menuStatistikAktif = menu_statistik_aktif()->all();
@@ -38,6 +54,22 @@
         $jmlKeluarga = \App\Models\Keluarga::count();
         // Ambang aman di atas data contoh bawaan (2 penduduk, 1 KK).
         $statistikSiap = $jmlPenduduk > 10;
+        // Wilayah dinamis dari database; baris penanda '-' bukan RW/RT.
+        $namaDusun = \App\Models\Wilayah::where('rw', '0')->where('rt', '0')
+            ->orderBy('urut')->pluck('dusun')->filter()->values()->all();
+        $jmlRw = \App\Models\Wilayah::where('rt', '0')->whereNotIn('rw', ['0', '-'])->count();
+        $jmlRt = \App\Models\Wilayah::whereNotIn('rt', ['0', '-'])->whereNotIn('rw', ['0', '-'])->count();
+        // Rekap resmi dari profil_desa bila kuncinya sudah diisi.
+        $kunciRekap = [
+            'rekap_penduduk_total' => 'total', 'rekap_penduduk_laki' => 'laki',
+            'rekap_penduduk_perempuan' => 'perempuan', 'rekap_kepala_keluarga' => 'kk',
+            'rekap_bulan' => 'bulan',
+        ];
+        foreach (\App\Models\ProfilDesa::whereIn('key', array_keys($kunciRekap))->get() as $barisRekap) {
+            if ($barisRekap->value !== null && $barisRekap->value !== '') {
+                $rekap[$kunciRekap[$barisRekap->key]] = $barisRekap->value;
+            }
+        }
     } catch (\Throwable $e) {
         $statistikSiap = false;
         $menuStatistikAktif = [];
@@ -46,14 +78,16 @@
     // Kunci menu mengikuti StatistikEnum OpenSID; Wilayah halaman sendiri.
     $pilihanStatistik = [
         ['nama' => 'Wilayah', 'ikon' => 'fa-map-marker', 'menu' => 'data-wilayah', 'url' => 'data-wilayah',
-            'isi' => '6 dusun: Sukasetia, Setiamulya, Singabarong, Sukananjung, Tekahurip, Windusari &middot; 6 RW / 24 RT'],
+            'isi' => $namaDusun
+                ? count($namaDusun) . ' dusun: ' . e(implode(', ', $namaDusun)) . ' &middot; ' . $jmlRw . ' RW / ' . $jmlRt . ' RT'
+                : null],
         ['nama' => 'Pendidikan', 'ikon' => 'fa-graduation-cap', 'menu' => 'statistik/0', 'url' => 'data-statistik/pendidikan-dalam-kk', 'isi' => null],
         ['nama' => 'Pekerjaan', 'ikon' => 'fa-briefcase', 'menu' => 'statistik/1', 'url' => 'data-statistik/pekerjaan', 'isi' => null],
         ['nama' => 'Agama', 'ikon' => 'fa-book', 'menu' => 'statistik/3', 'url' => 'data-statistik/agama', 'isi' => null],
         ['nama' => 'Jenis Kelamin', 'ikon' => 'fa-users', 'menu' => 'statistik/4', 'url' => 'data-statistik/jenis-kelamin',
             'isi' => $statistikSiap
                 ? 'Laki-laki ' . $fmtAngka($jmlLaki) . ' &middot; Perempuan ' . $fmtAngka($jmlPerempuan)
-                : 'Laki-laki 2.871 &middot; Perempuan 2.619 <span class="sumber-pilihan-statistik">(rekap November 2026)</span>'],
+                : 'Laki-laki ' . $fmtAngka($rekap['laki']) . ' &middot; Perempuan ' . $fmtAngka($rekap['perempuan']) . ' <span class="sumber-pilihan-statistik">(rekap ' . e($rekap['bulan']) . ')</span>'],
         ['nama' => 'Rentang Umur', 'ikon' => 'fa-bar-chart', 'menu' => 'statistik/13', 'url' => 'data-statistik/rentang-umur', 'isi' => null],
     ];
     foreach ($pilihanStatistik as &$pilihan) {
@@ -67,29 +101,29 @@
     @if ($statistikSiap)
         <p class="statistik-desa-sub">Ringkasan data Desa Sukasetia berdasarkan data penduduk yang masuk ke sistem.</p>
     @else
-        <p class="statistik-desa-sub">Ringkasan data Desa Sukasetia berdasarkan rekap Pemerintah Desa, November 2026.</p>
+        <p class="statistik-desa-sub">Ringkasan data Desa Sukasetia berdasarkan rekap Pemerintah Desa, {{ $rekap['bulan'] }}.</p>
     @endif
 
     <div class="grid-angka-desa">
         <div class="kartu-angka-desa">
-            <span class="angka-desa">{{ $statistikSiap ? $fmtAngka($jmlPenduduk) : '5.490' }}</span>
+            <span class="angka-desa">{{ $statistikSiap ? $fmtAngka($jmlPenduduk) : $fmtAngka($rekap['total']) }}</span>
             <span class="label-angka-desa">Jiwa penduduk</span>
-            <span class="rinci-angka-desa">Laki-laki {{ $statistikSiap ? $fmtAngka($jmlLaki) : '2.871' }} &middot; Perempuan {{ $statistikSiap ? $fmtAngka($jmlPerempuan) : '2.619' }}</span>
+            <span class="rinci-angka-desa">Laki-laki {{ $statistikSiap ? $fmtAngka($jmlLaki) : $fmtAngka($rekap['laki']) }} &middot; Perempuan {{ $statistikSiap ? $fmtAngka($jmlPerempuan) : $fmtAngka($rekap['perempuan']) }}</span>
         </div>
         <div class="kartu-angka-desa">
-            <span class="angka-desa">{{ $statistikSiap && $jmlKeluarga > 1 ? $fmtAngka($jmlKeluarga) : '2.015' }}</span>
+            <span class="angka-desa">{{ $statistikSiap && $jmlKeluarga > 1 ? $fmtAngka($jmlKeluarga) : $fmtAngka($rekap['kk']) }}</span>
             <span class="label-angka-desa">Kepala keluarga</span>
             <span class="rinci-angka-desa">Terdaftar di rekap desa</span>
         </div>
         <div class="kartu-angka-desa">
-            <span class="angka-desa">6</span>
+            <span class="angka-desa">{{ count($namaDusun) }}</span>
             <span class="label-angka-desa">Dusun</span>
-            <span class="rinci-angka-desa">Sukasetia, Setiamulya, Singabarong, Sukananjung, Tekahurip, Windusari</span>
+            <span class="rinci-angka-desa">{{ implode(', ', $namaDusun) }}</span>
         </div>
         <div class="kartu-angka-desa">
-            <span class="angka-desa">6 RW / 24 RT</span>
+            <span class="angka-desa">{{ $jmlRw }} RW / {{ $jmlRt }} RT</span>
             <span class="label-angka-desa">Wilayah administratif</span>
-            <span class="rinci-angka-desa">Satu RW di setiap dusun</span>
+            <span class="rinci-angka-desa">{{ $namaDusun && $jmlRw === count($namaDusun) ? 'Satu RW di setiap dusun' : 'Pembagian wilayah desa' }}</span>
         </div>
     </div>
 
@@ -137,6 +171,6 @@
     @if ($statistikSiap)
         <p class="catatan-statistik-desa">Angka ringkasan di atas dihitung dari data penduduk yang masuk ke sistem. Bagian APBDes akan dilengkapi Pemerintah Desa setelah dokumen anggaran resmi masuk ke website.</p>
     @else
-        <p class="catatan-statistik-desa">Bagian ini akan dilengkapi Pemerintah Desa setelah data penduduk dan dokumen anggaran resmi masuk ke website. Angka ringkasan di atas adalah rekap November 2026, bukan data per orang.</p>
+        <p class="catatan-statistik-desa">Bagian ini akan dilengkapi Pemerintah Desa setelah data penduduk dan dokumen anggaran resmi masuk ke website. Angka ringkasan di atas adalah rekap {{ $rekap['bulan'] }}, bukan data per orang.</p>
     @endif
 </section>
