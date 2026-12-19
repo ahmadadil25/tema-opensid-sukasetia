@@ -4,7 +4,7 @@
     @include('theme::partials.apbdesa-tema', $transparansi)
 @endif
 
-<!-- Blok Statistik Desa disembunyikan: modul statistik belum aktif (data penduduk per orang belum masuk), tautannya mentok di Menu Belum Aktif. Aktifkan lagi setelah data masuk. -->
+<!-- Statistik & transparansi tampil sebagai bagian beranda (partials/statistik-desa) dengan keterangan data belum lengkap; modul statistik bawaan belum aktif karena data penduduk per orang belum masuk. -->
 
 <div class="footer_top">
     <div class="container">
