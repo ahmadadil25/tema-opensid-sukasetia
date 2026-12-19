@@ -357,12 +357,15 @@ jQuery(document).ready(function ($) {
       }, 600);
     });
   }
-  // Klik menu Statistik saat sudah di beranda: lompatan halus bawaan
-  // dibiarkan jalan, lalu sisa melesetnya diluruskan dengan halus.
+  // Klik menu Statistik / tautan Pendaftaran Layanan Mandiri saat
+  // sudah di beranda: lompatan halus bawaan dibiarkan jalan, lalu
+  // sisa melesetnya diluruskan dengan halus.
   document.addEventListener("click", function (e) {
     var a =
       e.target && e.target.closest
-        ? e.target.closest('a[href$="#statistik-desa"]')
+        ? e.target.closest(
+            'a[href$="#statistik-desa"], a[href$="#pendaftaran-layanan-mandiri"]'
+          )
         : null;
     if (!a) {
       // Navigasi lain membatalkan tanda refresh-dari-atas.
@@ -375,7 +378,7 @@ jQuery(document).ready(function ($) {
       }
       return;
     }
-    var el = document.getElementById("statistik-desa");
+    var el = document.getElementById(a.hash.slice(1));
     if (!el) {
       return; // halaman lain: navigasi biasa, koreksi di beranda tujuan
     }

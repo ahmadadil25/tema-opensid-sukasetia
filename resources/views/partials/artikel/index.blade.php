@@ -33,6 +33,7 @@
                 <div class="hero-tombol">
                     @if ((bool) setting('layanan_mandiri'))
                         <a class="btn-aksen" href="{{ site_url('layanan-mandiri') }}">Layanan Mandiri <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                        <a class="tautan-hero" href="{{ site_url() }}#pendaftaran-layanan-mandiri">Belum punya akun? Pendaftaran Layanan Mandiri</a>
                     @endif
                     <a class="tautan-hero" href="{{ site_url('artikel/2026/12/14/profil-desa-sukasetia') }}">Pelajari Selengkapnya</a>
                 </div>

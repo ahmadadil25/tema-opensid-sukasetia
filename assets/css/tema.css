@@ -1171,3 +1171,29 @@ a.kartu-pilihan-aktif:focus-visible { outline: 2px solid var(--aksen-teks, var(-
     .bar-alat { gap: 6px; }
     .bar-alat .cari-form { width: 105px; }
 }
+
+/* Pendaftaran Layanan Mandiri (beranda): pintu masuk dinamis, tombol
+   hanya aktif bila data penduduk + notifikasi email/Telegram +
+   pengaturan pendaftaran lengkap. Bukan formulir, tanpa kolom isian. */
+.pendaftaran-mandiri { margin: 48px 0 8px; scroll-margin-top: 120px; }
+.pendaftaran-mandiri > h2 { font-size: 26px; font-weight: 700; line-height: 1.2; margin: 0 0 6px; color: var(--judul); letter-spacing: -.02em; }
+.pendaftaran-mandiri-sub { color: var(--redup); line-height: 1.55; margin: 0 0 20px; max-width: 760px; }
+.pendaftaran-mandiri-sub strong { color: var(--judul); }
+.kartu-pendaftaran-mandiri { background: var(--perm); border: 1px solid var(--garis); border-radius: 16px; padding: 20px; max-width: 760px; min-width: 0; }
+.kartu-pendaftaran-mandiri h3 { margin: 0 0 12px; font-size: 17px; font-weight: 700; line-height: 1.35; color: var(--judul); }
+.kartu-pendaftaran-mandiri h3 .fa { color: var(--aksen-teks, var(--color-accent)); margin-right: 6px; }
+.daftar-syarat-mandiri { list-style: none; margin: 0 0 18px; padding: 0; }
+.daftar-syarat-mandiri li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--garis); }
+.daftar-syarat-mandiri li:last-child { border-bottom: 0; }
+.nama-syarat-mandiri { line-height: 1.5; color: var(--teks); min-width: 0; }
+.lencana-syarat-siap { flex: none; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--aksen-teks, var(--color-accent)); background: var(--aksen-latar); border: 1px solid var(--garis-kuat); border-radius: 999px; padding: 2px 10px; }
+.daftar-syarat-mandiri .lencana-belum-tersedia { flex: none; margin-top: 0; }
+.tombol-daftar-mandiri { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 8px; font-size: 14.5px; font-weight: 600; line-height: 1.35; text-align: center; }
+.tombol-daftar-nonaktif { background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); color: var(--judul); cursor: not-allowed; }
+.catatan-daftar-mandiri { color: var(--redup); font-size: 13.5px; line-height: 1.6; margin: 14px 0 0; }
+@media (max-width: 575px) {
+    .pendaftaran-mandiri { margin-top: 36px; }
+    .pendaftaran-mandiri > h2 { font-size: 23px; }
+    .kartu-pendaftaran-mandiri { padding: 16px; }
+    .tombol-daftar-mandiri { display: flex; width: 100%; }
+}
