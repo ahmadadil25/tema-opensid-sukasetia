@@ -125,18 +125,14 @@
     $fmtAngka = static fn ($n) => number_format((int) $n, 0, ',', '.');
     // Kunci menu mengikuti StatistikEnum OpenSID; Wilayah halaman sendiri.
     $pilihanStatistik = [
-        ['nama' => 'Wilayah', 'ikon' => 'fa-map-marker', 'menu' => 'data-wilayah', 'url' => 'data-wilayah',
-            'isi' => $namaDusun
-                ? count($namaDusun) . ' dusun: ' . e(implode(', ', $namaDusun)) . ' &middot; ' . $jmlRw . ' RW / ' . $jmlRt . ' RT'
-                : null],
-        ['nama' => 'Pendidikan', 'ikon' => 'fa-graduation-cap', 'menu' => 'statistik/0', 'url' => 'data-statistik/pendidikan-dalam-kk', 'isi' => null],
-        ['nama' => 'Pekerjaan', 'ikon' => 'fa-briefcase', 'menu' => 'statistik/1', 'url' => 'data-statistik/pekerjaan', 'isi' => null],
-        ['nama' => 'Agama', 'ikon' => 'fa-book', 'menu' => 'statistik/3', 'url' => 'data-statistik/agama', 'isi' => null],
-        ['nama' => 'Jenis Kelamin', 'ikon' => 'fa-users', 'menu' => 'statistik/4', 'url' => 'data-statistik/jenis-kelamin',
-            'isi' => $statistikSiap
-                ? 'Laki-laki ' . $fmtAngka($jmlLaki) . ' &middot; Perempuan ' . $fmtAngka($jmlPerempuan)
-                : 'Laki-laki ' . $fmtAngka($rekap['laki']) . ' &middot; Perempuan ' . $fmtAngka($rekap['perempuan']) . ' <span class="sumber-pilihan-statistik">(rekap ' . e($rekap['bulan']) . ')</span>'],
-        ['nama' => 'Rentang Umur', 'ikon' => 'fa-bar-chart', 'menu' => 'statistik/13', 'url' => 'data-statistik/rentang-umur', 'isi' => null],
+        // Kartu pilihan cukup judul + label/tautan, tanpa info di
+        // dalamnya dalam keadaan apa pun (keputusan Ahmad 19 Des 2026).
+        ['nama' => 'Wilayah', 'ikon' => 'fa-map-marker', 'menu' => 'data-wilayah', 'url' => 'data-wilayah'],
+        ['nama' => 'Pendidikan', 'ikon' => 'fa-graduation-cap', 'menu' => 'statistik/0', 'url' => 'data-statistik/pendidikan-dalam-kk'],
+        ['nama' => 'Pekerjaan', 'ikon' => 'fa-briefcase', 'menu' => 'statistik/1', 'url' => 'data-statistik/pekerjaan'],
+        ['nama' => 'Agama', 'ikon' => 'fa-book', 'menu' => 'statistik/3', 'url' => 'data-statistik/agama'],
+        ['nama' => 'Jenis Kelamin', 'ikon' => 'fa-users', 'menu' => 'statistik/4', 'url' => 'data-statistik/jenis-kelamin'],
+        ['nama' => 'Rentang Umur', 'ikon' => 'fa-bar-chart', 'menu' => 'statistik/13', 'url' => 'data-statistik/rentang-umur'],
     ];
     foreach ($pilihanStatistik as &$pilihan) {
         $pilihan['aktif'] = $statistikSiap && isset($menuStatistikAktif[$pilihan['menu']]);
@@ -181,9 +177,6 @@
             @if ($pilihan['aktif'])
                 <a class="kartu-pilihan-statistik kartu-pilihan-aktif" href="{{ site_url($pilihan['url']) }}">
                     <span class="nama-pilihan-statistik"><i class="fa {{ $pilihan['ikon'] }}" aria-hidden="true"></i> {{ $pilihan['nama'] }}</span>
-                    @if ($pilihan['isi'])
-                        <span class="isi-pilihan-statistik">{!! $pilihan['isi'] !!}</span>
-                    @endif
                     <span class="tautan-pilihan-statistik">Lihat statistik <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
                 </a>
             @else
