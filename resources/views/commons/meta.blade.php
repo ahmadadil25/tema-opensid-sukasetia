@@ -85,7 +85,7 @@
 </script>
 <script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
 @include('theme::commons.style')
-<link rel="stylesheet" href="{{ theme_asset('css/modern.css') }}&amp;r=20261220v">
+<link rel="stylesheet" href="{{ theme_asset('css/modern.css') }}&amp;r=20261220y">
 <link rel="stylesheet" href="{{ theme_asset('css/minimal.css') }}&amp;r=20261220u">
 <link rel="stylesheet" href="{{ theme_asset('css/tema.css') }}&amp;r=20261220u">
 <link rel="stylesheet" href="{{ theme_asset('css/redesign.css') }}&amp;r=20261220d1">
