@@ -1,0 +1,412 @@
+/*
+ * Tampilan custom halaman masuk Desa Sukasetia (masuk dan pendaftaran Layanan Mandiri).
+ *
+ * Ini file CSS ubahan desa resmi OpenSID: salin ke
+ * desa/pengaturan/siteman/siteman_mandiri.css pada server. Inti OpenSID
+ * memuatnya sesudah CSS bawaan, jadi tidak ada patch inti dan
+ * rute/proses login tetap resmi. Sumbernya disimpan di repo tema
+ * (pengaturan/siteman/) agar ikut terverifikasi; webhook tema
+ * tidak memasangnya ke folder desa, penyalinan dilakukan saat
+ * pemasangan/hosting.
+ *
+ * Warna dan font mengikuti tema website desa (aksen hijau,
+ * Inter lokal). Mode gelap mengikuti pengaturan perangkat
+ * (prefers-color-scheme) karena halaman masuk inti tidak
+ * membaca pilihan tema terang/gelap website.
+ */
+
+@font-face {
+    font-family: "Inter";
+    src: url("../../themes/sukasetia-glass/assets/fonts/inter-latin-400-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("../../themes/sukasetia-glass/assets/fonts/inter-latin-500-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("../../themes/sukasetia-glass/assets/fonts/inter-latin-600-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("../../themes/sukasetia-glass/assets/fonts/inter-latin-700-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: light;
+    --masuk-bg: #eef5f2;
+    --masuk-surface: #ffffff;
+    --masuk-border: #d9e2dc;
+    --masuk-text: #18212b;
+    --masuk-muted: #5b6672;
+    --masuk-accent: #1b5e4b;
+    --masuk-accent-hover: #144a3b;
+    --masuk-on-accent: #ffffff;
+    --masuk-danger: #b42318;
+    --masuk-danger-bg: #fef3f2;
+    --masuk-warning-bg: #fff7e6;
+    --masuk-warning-text: #734c00;
+    --masuk-shadow: 0 18px 45px rgba(20, 74, 59, .16);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --masuk-bg: #0e1512;
+        --masuk-surface: #151d19;
+        --masuk-border: #2c3a32;
+        --masuk-text: #e8eeea;
+        --masuk-muted: #9aa8a0;
+        --masuk-accent: #3db88b;
+        --masuk-accent-hover: #5cc9a0;
+        --masuk-on-accent: #0e1512;
+        --masuk-danger: #ff8a80;
+        --masuk-danger-bg: #2a1918;
+        --masuk-warning-bg: #2a2415;
+        --masuk-warning-text: #f2c14e;
+        --masuk-shadow: 0 18px 45px rgba(0, 0, 0, .45);
+    }
+}
+
+body.login {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--masuk-text);
+    background-color: var(--masuk-bg) !important;
+    background-image: linear-gradient(160deg, var(--masuk-bg) 0%, var(--masuk-surface) 130%) !important;
+    background-size: cover;
+}
+
+body.login .top-content { padding: 40px 0 56px; }
+body.login .inner-bg { padding: 0; }
+
+/* Kartu masuk: satu kartu rapi di tengah, bukan kolom template. */
+body.login .form-box {
+    float: none;
+    width: min(440px, calc(100vw - 32px));
+    margin: 0 auto;
+    padding: 34px 34px 26px;
+    background: var(--masuk-surface);
+    border: 1px solid var(--masuk-border);
+    border-radius: 18px;
+    box-shadow: var(--masuk-shadow);
+    box-sizing: border-box;
+}
+
+/* Formulir pendaftaran lebih lebar agar dua kolomnya lega. */
+body.login .form-box:has(> .form-bottom form > h3) {
+    width: min(720px, calc(100vw - 32px));
+}
+
+body.login .form-top {
+    padding: 0 0 6px;
+    background: transparent;
+    text-align: center;
+    border-radius: 0;
+}
+body.login .form-top img {
+    width: 76px !important;
+    height: auto;
+    margin: 0 auto 14px;
+}
+body.login .login-footer-top h1 {
+    margin: 0 0 8px;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -.015em;
+    color: var(--masuk-text);
+}
+body.login .login-footer-top h3 {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--masuk-muted);
+}
+
+body.login .form-bottom {
+    padding: 18px 0 0;
+    background: transparent;
+    border-radius: 0;
+    text-align: left;
+}
+body.login .form-bottom form > h3 {
+    margin: 0 0 20px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: .01em;
+    text-align: center;
+    color: var(--masuk-text);
+}
+body.login .form-group { margin-bottom: 14px; }
+body.login label {
+    font-weight: 500;
+    color: var(--masuk-text);
+}
+body.login .control-label { padding-top: 10px; font-size: 13.5px; }
+
+body.login .form-control {
+    height: 47px !important;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--masuk-text);
+    background: var(--masuk-surface);
+    border: 1px solid var(--masuk-border);
+    border-radius: 10px;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+body.login .form-control::placeholder { color: var(--masuk-muted); opacity: 1; }
+body.login .form-control:focus {
+    border-color: var(--masuk-accent);
+    box-shadow: 0 0 0 3px rgba(27, 94, 75, .22);
+    outline: none;
+}
+body.login input[type="file"].form-control {
+    height: auto !important;
+    padding: 10px 12px;
+    font-size: 13.5px;
+}
+body.login .input-group-addon {
+    color: var(--masuk-muted);
+    background: var(--masuk-bg);
+    border: 1px solid var(--masuk-border);
+    border-radius: 0 10px 10px 0;
+}
+body.login .input-group .form-control { border-radius: 10px 0 0 10px; }
+
+body.login input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    vertical-align: -3px;
+    accent-color: var(--masuk-accent);
+}
+
+/* Tombol utama: aksen desa, kontras di terang dan gelap. */
+body.login .form-bottom form button[type="submit"].btn,
+body.login .form-bottom form button.btn.bg-green[type="submit"] {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--masuk-on-accent) !important;
+    background: var(--masuk-accent) !important;
+    border: 1px solid var(--masuk-accent);
+    border-radius: 10px;
+    box-shadow: none;
+    transition: background .15s ease, border-color .15s ease;
+}
+body.login .form-bottom form button[type="submit"].btn:hover,
+body.login .form-bottom form button[type="submit"].btn:focus,
+body.login .form-bottom form button[type="submit"].btn:active {
+    color: var(--masuk-on-accent) !important;
+    background: var(--masuk-accent-hover) !important;
+    border-color: var(--masuk-accent-hover);
+    outline: none;
+}
+
+/* Tombol/tautan sekunder: garis aksen, tidak menyatu dengan latar. */
+body.login .form-bottom form button[type="button"].btn,
+body.login .form-bottom form a.btn {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 18px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--masuk-accent) !important;
+    background: transparent !important;
+    border: 1px solid var(--masuk-border);
+    border-radius: 10px;
+    box-shadow: none;
+    transition: border-color .15s ease, background .15s ease;
+}
+body.login .form-bottom form button[type="button"].btn:hover,
+body.login .form-bottom form button[type="button"].btn:focus,
+body.login .form-bottom form button[type="button"].btn:active,
+body.login .form-bottom form a.btn:hover,
+body.login .form-bottom form a.btn:focus,
+body.login .form-bottom form a.btn:active {
+    color: var(--masuk-accent) !important;
+    background: var(--masuk-bg) !important;
+    border-color: var(--masuk-accent);
+    outline: none;
+}
+/* Tautan lupa kata sandi sebaris kotak centang: teks saja. */
+body.login .form-bottom form .form-group a.btn[href*="lupa"] {
+    width: auto;
+    min-height: 0;
+    float: right;
+    padding: 2px 0;
+    border: 0;
+    font-size: 13.5px;
+}
+body.login .form-bottom form .form-group a.btn[href*="lupa"]:hover,
+body.login .form-bottom form .form-group a.btn[href*="lupa"]:focus {
+    background: transparent !important;
+    text-decoration: underline;
+}
+
+body.login a:focus-visible,
+body.login button:focus-visible,
+body.login input:focus-visible {
+    outline: 3px solid var(--masuk-accent);
+    outline-offset: 2px;
+}
+
+/* Captcha tetap terbaca: latar putih khusus gambarnya. */
+body.login #captcha {
+    padding: 6px 10px;
+    background: #ffffff;
+    border: 1px solid var(--masuk-border);
+    border-radius: 10px;
+}
+
+/* Pesan error dan peringatan terbaca di kedua mode. */
+body.login .input-error { border-color: var(--masuk-danger) !important; }
+body.login label.error,
+body.login .error {
+    color: var(--masuk-danger) !important;
+    font-size: 13px;
+    font-weight: 500;
+}
+body.login .alert {
+    border-radius: 10px;
+    border: 1px solid var(--masuk-border);
+    font-size: 14px;
+    line-height: 1.55;
+}
+body.login .alert-danger {
+    color: var(--masuk-danger);
+    background: var(--masuk-danger-bg);
+}
+body.login .alert-warning {
+    color: var(--masuk-warning-text);
+    background: var(--masuk-warning-bg);
+}
+body.login .center small { color: var(--masuk-danger) !important; }
+
+body.login hr { border-top: 1px solid var(--masuk-border); }
+body.login .login-footer-bottom {
+    margin-top: 14px;
+    font-size: 12.5px;
+    text-align: center;
+    color: var(--masuk-muted);
+}
+body.login .login-footer-bottom a { color: var(--masuk-muted); }
+
+/* Modal cookie mengikuti kartu. */
+body.login .modal-content {
+    background: var(--masuk-surface);
+    color: var(--masuk-text);
+    border: 1px solid var(--masuk-border);
+    border-radius: 14px;
+}
+body.login .modal-header,
+body.login .modal-footer { border-color: var(--masuk-border); }
+body.login .modal-body.bg-info,
+body.login .modal-body.btn-info {
+    background: var(--masuk-bg) !important;
+    color: var(--masuk-text);
+}
+
+@media (max-width: 767px) {
+    body.login .top-content { padding: 22px 0 36px; }
+    body.login .form-box { padding: 26px 20px 20px; border-radius: 16px; }
+    body.login .login-footer-top h1 { font-size: 20px; }
+    body.login .form-top img { width: 64px !important; }
+    body.login .control-label { padding-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.login .btn { transition: none; }
+}
+
+/* Mengalahkan aturan template inti yang lebih spesifik
+   (panel teal layanan mandiri, bayangan teks judul, input abu). */
+body.login .form-box.col-sm-4,
+body.login .form-box.col-sm-6 {
+    width: min(440px, calc(100vw - 32px)) !important;
+    margin: 0 auto !important;
+    padding: 34px 34px 26px !important;
+    display: block !important;
+    background: var(--masuk-surface) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--masuk-shadow) !important;
+}
+body.login .form-box.col-sm-6:has(> .form-bottom form > h3) {
+    width: min(720px, calc(100vw - 32px)) !important;
+}
+body.login .form-box > .form-top,
+body.login .form-box > .form-bottom {
+    background: transparent !important;
+    border-radius: 0 !important;
+}
+body.login .form-box > .form-top { padding: 0 0 6px !important; }
+body.login .form-box > .form-bottom { padding: 18px 0 0 !important; margin-top: 0 !important; }
+body.login .form-top > .login-footer-top h1,
+body.login .login-footer-top h1 {
+    font-family: inherit !important;
+    color: var(--masuk-text) !important;
+    text-transform: none !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+    letter-spacing: -.015em !important;
+}
+body.login .form-top > .login-footer-top h3,
+body.login .login-footer-top h3 {
+    color: var(--masuk-muted) !important;
+    text-transform: none !important;
+    text-shadow: none !important;
+    letter-spacing: normal !important;
+}
+body.login .login-form input.form-control,
+body.login .form-login input.form-control {
+    width: 100% !important;
+    margin: 0 !important;
+    font-family: inherit !important;
+    color: var(--masuk-text) !important;
+    background-color: var(--masuk-surface) !important;
+    border: 1px solid var(--masuk-border) !important;
+    border-radius: 10px !important;
+    text-align: left !important;
+}
+body.login .login-form input.form-control:focus {
+    border-color: var(--masuk-accent) !important;
+    box-shadow: 0 0 0 3px rgba(27, 94, 75, .22) !important;
+}
+body.login .form-bottom label { color: var(--masuk-text) !important; }
+
+@media (max-width: 767px) {
+    body.login .form-box.col-sm-4,
+    body.login .form-box.col-sm-6 { padding: 26px 20px 20px !important; border-radius: 16px !important; }
+}
+
+/* Desktop: satu kolom kartu, bukan panel kiri-kanan template. */
+@media screen and (min-width: 768px) {
+    body.login .form-box > .form-top,
+    body.login .form-box > .form-bottom {
+        width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+}
+
+html { background: var(--masuk-bg); }
+body.login .form-bottom form button.btn { line-height: 1.25 !important; }
