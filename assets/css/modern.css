@@ -721,8 +721,14 @@ img, video, iframe { max-width: 100%; }
 .toolbar-pengaduan .btn-success {
     background: var(--aksen) !important; border-color: var(--aksen) !important; color: var(--gelap) !important;
 }
-.toolbar-pengaduan .btn-success:hover, .toolbar-pengaduan .btn-success:focus {
-    background: #fff !important; border-color: #fff !important; color: var(--gelap) !important;
+/* Hover/klik/fokus memakai aksen-hover + teks on-accent: latar putih lama
+   menyatu di tema terang karena --gelap di sana adalah putih (on-accent). */
+.toolbar-pengaduan .btn-success:hover, .toolbar-pengaduan .btn-success:focus,
+.toolbar-pengaduan .btn-success:active, .toolbar-pengaduan .btn-success.active {
+    background: var(--aksen-tua) !important; border-color: var(--aksen-tua) !important; color: var(--gelap) !important;
+}
+.toolbar-pengaduan .btn-success:focus-visible {
+    outline: 3px solid var(--aksen) !important; outline-offset: 2px;
 }
 .toolbar-pengaduan .form-control, .toolbar-pengaduan select.form-control {
     background: var(--perm) !important; color: var(--judul) !important; border: 1px solid var(--garis-kuat) !important;
