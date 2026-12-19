@@ -1176,6 +1176,7 @@ a.kartu-pilihan-aktif:focus-visible { outline: 2px solid var(--aksen-teks, var(-
    hanya aktif bila data penduduk + notifikasi email/Telegram +
    pengaturan pendaftaran lengkap. Bukan formulir, tanpa kolom isian. */
 .pendaftaran-mandiri { margin: 48px 0 8px; scroll-margin-top: 120px; }
+.pendaftaran-mandiri-halaman { margin: 8px 0 24px; }
 .pendaftaran-mandiri > h2 { font-size: 26px; font-weight: 700; line-height: 1.2; margin: 0 0 6px; color: var(--judul); letter-spacing: -.02em; }
 .pendaftaran-mandiri-sub { color: var(--redup); line-height: 1.55; margin: 0 0 20px; max-width: 760px; }
 .pendaftaran-mandiri-sub strong { color: var(--judul); }

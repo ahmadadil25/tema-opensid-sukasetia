@@ -10,6 +10,19 @@
 @section('hero')
     @php
         $beranda = empty($judul_kategori) && empty($cari);
+        // Halaman tersendiri Pendaftaran Layanan Mandiri (keputusan Ahmad
+        // 19 Des 2026): alamatnya dicari dari slug artikel statis wadahnya,
+        // jadi tautan ini mengikuti tanggal wadah itu dibuat dan tetap
+        // benar sesudah pindah hosting. Wadah belum ada = tautan disembunyikan,
+        // bukan menaut ke alamat mentok.
+        $url_pendaftaran_mandiri = null;
+        try {
+            $wadah_pendaftaran = \App\Models\Artikel::where('slug', 'pendaftaran-layanan-mandiri')
+                ->where('enabled', 1)->first();
+            $url_pendaftaran_mandiri = $wadah_pendaftaran?->url_slug;
+        } catch (\Throwable $e) {
+            $url_pendaftaran_mandiri = null;
+        }
         $nama_desa_lengkap = ucwords(setting('sebutan_desa')) . ' ' . $desa['nama_desa'];
         // Foto hero: foto pertama yang tersedia dari artikel bertanda slider. Kosong -> ilustrasi bawaan (tema.css).
         $hero_gambar = null;
@@ -33,7 +46,9 @@
                 <div class="hero-tombol">
                     @if ((bool) setting('layanan_mandiri'))
                         <a class="btn-aksen" href="{{ site_url('layanan-mandiri') }}">Layanan Mandiri <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
-                        <a class="tautan-hero" href="{{ site_url() }}#pendaftaran-layanan-mandiri">Belum punya akun? Pendaftaran Layanan Mandiri</a>
+                        @if ($url_pendaftaran_mandiri)
+                            <a class="tautan-hero" href="{{ $url_pendaftaran_mandiri }}">Belum punya akun? Pendaftaran Layanan Mandiri</a>
+                        @endif
                     @endif
                     <a class="tautan-hero" href="{{ site_url('artikel/2026/12/14/profil-desa-sukasetia') }}">Pelajari Selengkapnya</a>
                 </div>
