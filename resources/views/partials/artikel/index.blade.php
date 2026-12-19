@@ -91,9 +91,15 @@
                 </div>
             @endif
         </div>
-        @if ($artikel->count() > 0)
+        @php
+            // Halaman statis (Profil, APBDes, dll.) bukan berita; jangan tampil di Berita Terbaru beranda.
+            $daftar_artikel = $beranda
+                ? collect($artikel)->reject(fn ($p) => ($p['tipe'] ?? '') === 'statis')->take(4)
+                : $artikel;
+        @endphp
+        @if (collect($daftar_artikel)->count() > 0)
             <div class="daftar-artikel {{ $beranda ? 'ringkas-beranda' : '' }}">
-                @foreach ($beranda ? $artikel->take(4) : $artikel as $post)
+                @foreach ($daftar_artikel as $post)
                     @include('theme::partials.artikel.list', ['post' => $post])
                 @endforeach
             </div>
