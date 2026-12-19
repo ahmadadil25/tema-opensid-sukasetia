@@ -92,9 +92,13 @@
             @endif
         </div>
         @php
-            // Halaman statis (Profil, APBDes, dll.) bukan berita; jangan tampil di Berita Terbaru beranda.
+            // Halaman statis (Profil, Sejarah, Syarat Surat, dll.) bukan berita;
+            // jangan tampil di Berita Terbaru beranda. Pengecualian: Sambutan
+            // Kepala Desa memang ditampilkan di Berita & Kegiatan (keputusan
+            // Ahmad 19 Des 2026), jadi slug itu lolos saringan statis.
             $daftar_artikel = $beranda
-                ? collect($artikel)->reject(fn ($p) => ($p['tipe'] ?? '') === 'statis')->take(4)
+                ? collect($artikel)->reject(fn ($p) => ($p['tipe'] ?? '') === 'statis'
+                    && ($p['slug'] ?? '') !== 'sambutan-kepala-desa')->take(4)
                 : $artikel;
         @endphp
         @if (collect($daftar_artikel)->count() > 0)
