@@ -947,37 +947,54 @@ html.alat-animasi, html.alat-animasi body { overflow-anchor: none; }
    keterangan data rincian/APBDes belum tersedia. Kelas sengaja bukan
    .blok-statistik agar tidak kena guard preview lama. */
 .statistik-desa { margin: 48px 0 8px; scroll-margin-top: 120px; }
-.statistik-desa > h2 { font-size: 26px; font-weight: 700; margin: 0 0 6px; color: var(--judul); letter-spacing: -.02em; }
-.statistik-desa-sub { color: var(--redup); margin: 0 0 20px; }
-.grid-angka-desa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.kartu-angka-desa { background: var(--perm); border: 1px solid var(--garis); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 2px; }
-.angka-desa { font-size: 30px; font-weight: 700; color: var(--aksen-teks, var(--color-accent)); line-height: 1.15; }
-.label-angka-desa { font-weight: 600; color: var(--judul); }
-.rinci-angka-desa { font-size: 13px; color: var(--redup); }
-.grid-belum-tersedia { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.statistik-desa > h2 { font-size: 26px; font-weight: 700; line-height: 1.2; margin: 0 0 6px; color: var(--judul); letter-spacing: -.02em; }
+.statistik-desa-sub { color: var(--redup); line-height: 1.55; margin: 0 0 20px; }
+.grid-angka-desa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.kartu-angka-desa { background: var(--perm); border: 1px solid var(--garis); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.angka-desa { font-size: 30px; font-weight: 700; color: var(--aksen-teks, var(--color-accent)); line-height: 1.15; letter-spacing: -.02em; white-space: nowrap; }
+.label-angka-desa { font-weight: 600; line-height: 1.35; color: var(--judul); }
+.rinci-angka-desa { font-size: 13px; line-height: 1.5; color: var(--redup); margin-top: auto; padding-top: 4px; overflow-wrap: break-word; }
+.grid-belum-tersedia { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.grid-belum-tersedia > :only-child { grid-column: 1 / -1; }
 .kartu-belum-tersedia { background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); border-radius: 16px; padding: 18px; }
-.kartu-belum-tersedia h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; color: var(--judul); }
-.kartu-belum-tersedia p { margin: 0; color: var(--teks); }
-.catatan-statistik-desa { color: var(--redup); font-size: 13.5px; margin: 14px 0 0; }
+.kartu-belum-tersedia.kartu-sudah-tersedia { background: var(--perm); border-color: var(--garis); }
+.kartu-belum-tersedia h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.35; color: var(--judul); }
+.kartu-belum-tersedia h3 .fa { color: var(--aksen-teks, var(--color-accent)); margin-right: 6px; }
+.kartu-belum-tersedia p { margin: 0; line-height: 1.6; color: var(--teks); }
+.catatan-statistik-desa { color: var(--redup); font-size: 13.5px; line-height: 1.6; margin: 16px 0 0; }
 /* Enam pilihan Statistik Desa: kartu belum tersedia, beralih jadi tautan begitu data dan menu statistik aktif */
-.judul-pilihan-statistik { font-size: 19px; font-weight: 700; color: var(--judul); margin: 26px 0 12px; }
-.grid-pilihan-statistik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.kartu-pilihan-statistik { background: var(--perm); border: 1px solid var(--garis); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-.nama-pilihan-statistik { font-weight: 700; color: var(--judul); }
-.nama-pilihan-statistik .fa { color: var(--aksen-teks, var(--color-accent)); margin-right: 6px; }
-.isi-pilihan-statistik { font-size: 13.5px; color: var(--teks); }
+.judul-pilihan-statistik { font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--judul); margin: 28px 0 12px; }
+.grid-pilihan-statistik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.kartu-pilihan-statistik { background: var(--perm); border: 1px solid var(--garis); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; min-width: 0; }
+.nama-pilihan-statistik { font-weight: 700; line-height: 1.35; color: var(--judul); }
+.nama-pilihan-statistik .fa { color: var(--aksen-teks, var(--color-accent)); margin-right: 6px; width: 16px; text-align: center; }
+.isi-pilihan-statistik { font-size: 13.5px; line-height: 1.55; color: var(--teks); overflow-wrap: break-word; }
 .sumber-pilihan-statistik { color: var(--redup); }
 a.kartu-pilihan-aktif { text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
-a.kartu-pilihan-aktif:hover, a.kartu-pilihan-aktif:focus { border-color: var(--aksen-teks, var(--color-accent)); text-decoration: none; }
-.tautan-pilihan-statistik { font-size: 13px; font-weight: 600; color: var(--aksen-teks, var(--color-accent)); }
-.lencana-belum-tersedia { font-size: 12px; font-weight: 600; color: var(--judul); background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); border-radius: 999px; padding: 2px 10px; }
+a.kartu-pilihan-aktif:hover, a.kartu-pilihan-aktif:focus { border-color: var(--aksen-teks, var(--color-accent)); text-decoration: none; transform: translateY(-2px); }
+a.kartu-pilihan-aktif:focus-visible { outline: 2px solid var(--aksen-teks, var(--color-accent)); outline-offset: 2px; }
+.tautan-pilihan-statistik { font-size: 13px; font-weight: 600; color: var(--aksen-teks, var(--color-accent)); margin-top: auto; padding-top: 4px; }
+.lencana-belum-tersedia { font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--judul); background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); border-radius: 999px; padding: 2px 10px; margin-top: auto; }
 @media (max-width: 991px) {
     .grid-angka-desa { grid-template-columns: repeat(2, 1fr); }
     .grid-pilihan-statistik { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 575px) {
-    .grid-belum-tersedia { grid-template-columns: 1fr; }
-    .angka-desa { font-size: 26px; }
+    .statistik-desa { margin-top: 36px; }
+    .statistik-desa > h2 { font-size: 23px; }
+    .statistik-desa-sub { margin-bottom: 16px; }
+    .grid-angka-desa, .grid-pilihan-statistik { gap: 12px; }
+    .kartu-angka-desa { padding: 14px; }
+    .angka-desa { font-size: 23px; }
+    .label-angka-desa { font-size: 14.5px; }
+    .rinci-angka-desa { font-size: 12.5px; }
+    .judul-pilihan-statistik { font-size: 18px; margin-top: 24px; }
+    .kartu-pilihan-statistik { padding: 14px; }
+    .nama-pilihan-statistik { font-size: 14.5px; }
+    .isi-pilihan-statistik { font-size: 13px; }
+    .grid-belum-tersedia { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    .kartu-belum-tersedia { padding: 16px; }
+    .kartu-belum-tersedia h3 { font-size: 16px; }
 }
 
 /* v6.26 - Header desktop muat semua menu termasuk Statistik dan Galeri */
