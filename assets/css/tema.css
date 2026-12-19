@@ -774,13 +774,16 @@ body.tanpa-hero #konten { padding-top: var(--space-section) !important; }
 .judul-berita { margin-bottom: var(--space-5); }
 .judul-berita h2, .lokasi-kantor .single_bottom_rightbar > h2, .agenda-kegiatan .single_bottom_rightbar > h2 { color: var(--color-text) !important; font-size: var(--font-size-xl) !important; font-weight: 700; line-height: 1.2; }
 .single_category .title_text { color: var(--color-text) !important; font-size: var(--font-size-xl) !important; font-weight: 700; letter-spacing: 0; }
-.artikel-item h3, .ringkas-beranda .artikel-item h3, .agenda-body h4, .card-pemerintah b, .kartu-atas h3, .kartu-cuaca h3 { color: var(--color-text) !important; font-size: var(--font-size-lg) !important; font-weight: 700; line-height: 1.3; }
+.artikel-item h3, .ringkas-beranda .artikel-item h3, .agenda-body h4, .kartu-atas h3, .kartu-cuaca h3 { color: var(--color-text) !important; font-size: var(--font-size-lg) !important; font-weight: 700; line-height: 1.3; }
 body, .single_page_content, .single_page_content p, .single_page_content li, .single_page_content td, .single_page_content th { font-size: var(--font-size-base) !important; line-height: var(--line-height-body) !important; }
 body :is(small, .small, [class*="meta"], .meta_date, .post_commentbox, .subjudul-bagian, .date-badge .year, .catatan-kartu, .item-cuaca span, .item-cuaca em, .ringkasan-cuaca span, .agenda-meta-row, .pagination_area, #pagination-info, .hero-tagline, .help-block, .single_bottom_rightbar td, .single_bottom_rightbar th, .footer_bottom, .info-box-text, .progress-description) { color: var(--color-text-muted) !important; font-size: var(--font-size-xs) !important; }
 .artikel-item .foto { width: 180px; height: auto; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius) !important; background: var(--color-bg-subtle); }
 .artikel-item .foto img, .ringkas-beranda .artikel-item .foto img, .card-pemerintah .image-pemerintah, #pemerintah-list .image-pemerintah, #galeri-list .galeri-kartu img { width: 100% !important; height: 100% !important; aspect-ratio: 4 / 3; object-fit: cover !important; object-position: center top !important; border-radius: var(--radius-sm) !important; }
 .ringkas-beranda .artikel-item:first-child .foto { width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; }
 .card-pemerintah .image-pemerintah, #pemerintah-list .image-pemerintah { height: auto !important; aspect-ratio: 4 / 3 !important; }
+/* Hierarki teks kartu perangkat: nama menonjol, jabatan lebih kecil dan redup. */
+.card-pemerintah .nama-perangkat { display: block; color: var(--color-text) !important; font-size: 18px !important; font-weight: 700; line-height: 1.3; }
+.card-pemerintah .jabatan-perangkat { display: block; margin-top: 6px; color: var(--color-text-muted) !important; font-size: var(--font-size-sm) !important; font-weight: 500; line-height: 1.4; }
 .daftar-aparatur img { width: 72px !important; height: 54px !important; aspect-ratio: 4 / 3; object-fit: cover !important; object-position: center top !important; border-radius: var(--radius-sm) !important; }
 .sotk-kartu img { object-fit: cover; object-position: center top; }
 
