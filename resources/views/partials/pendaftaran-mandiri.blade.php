@@ -1,8 +1,10 @@
 @php defined('BASEPATH') || exit('No direct script access allowed'); @endphp
 
-{{-- Pendaftaran Layanan Mandiri, pintu masuk dinamis (keputusan Ahmad
-     19 Des 2026): halamannya dibuat dulu, hanya bisa dipakai bila
-     syaratnya lengkap, sama seperti statistik.
+{{-- Pendaftaran Layanan Mandiri, halaman tersendiri dinamis (keputusan
+     Ahmad 19 Des 2026): halamannya dibuat dulu, hanya bisa dipakai bila
+     syaratnya lengkap, sama seperti statistik. Dirender tema di halaman
+     artikel statis ber-slug pendaftaran-layanan-mandiri; artikel itu hanya
+     wadah alamat, seluruh status di bawah ini dari database/pengaturan.
 
      Ini BUKAN formulir: tidak ada kolom isian apa pun di sini, apalagi
      NIK/KK/email/telepon/PIN. Pendaftaran asli tetap halaman bawaan
@@ -48,7 +50,7 @@
     ];
 @endphp
 @if ((bool) setting('layanan_mandiri'))
-<section class="pendaftaran-mandiri" id="pendaftaran-layanan-mandiri" aria-label="Pendaftaran layanan mandiri">
+<section class="pendaftaran-mandiri{{ !empty($halaman_tersendiri) ? ' pendaftaran-mandiri-halaman' : '' }}" id="pendaftaran-layanan-mandiri" aria-label="Pendaftaran layanan mandiri">
     <h2>Pendaftaran Layanan Mandiri</h2>
     @if ($daftarSiap)
         <p class="pendaftaran-mandiri-sub">Belum punya akun Layanan Mandiri? Pendaftaran online sudah dibuka. Siapkan KTP, kartu keluarga, serta email dan Telegram yang aktif untuk verifikasi, lalu isi formulir pendaftaran resmi Pemerintah Desa.</p>
