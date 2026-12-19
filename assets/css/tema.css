@@ -1202,9 +1202,9 @@ a.kartu-pilihan-aktif:focus-visible { outline: 2px solid var(--aksen-teks, var(-
 /* Tombol Login Admin di footer bawah (permintaan Ahmad 19 Des 2026):
    jelas terlihat untuk perangkat desa, tidak mengganggu menu warga. */
 .footer_bottom_right { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px 10px; }
-.tombol-login-admin { box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--aksen); background: var(--aksen); color: var(--color-on-accent) !important; font-size: 13.5px; font-weight: 600; line-height: 1.2; text-decoration: none !important; transition: background .15s, border-color .15s; }
-.tombol-login-admin:hover, .tombol-login-admin:focus, .tombol-login-admin:active { background: var(--aksen-tua); border-color: var(--aksen-tua); color: var(--color-on-accent) !important; }
-.tombol-login-admin:focus-visible { outline: 3px solid var(--aksen); outline-offset: 2px; }
+.footer_bottom a.tombol-login-admin { box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--aksen); background: var(--aksen); color: var(--color-on-accent) !important; font-size: 13.5px; font-weight: 600; line-height: 1.2; text-decoration: none !important; transition: background .15s, border-color .15s; }
+.footer_bottom a.tombol-login-admin:hover, .footer_bottom a.tombol-login-admin:focus, .footer_bottom a.tombol-login-admin:active { background: var(--aksen-tua); border-color: var(--aksen-tua); color: var(--color-on-accent) !important; }
+.footer_bottom a.tombol-login-admin:focus-visible { outline: 3px solid var(--aksen); outline-offset: 2px; }
 @media (max-width: 767px) {
     .footer_bottom_right { justify-content: center; text-align: center; }
 }
