@@ -38,7 +38,7 @@
                         $uuid = (string) $b->template_uuid;
                         if (str_starts_with($uuid, $prefix . '.') || $uuid === $prefix) {
                             // Pembiayaan dihitung neto: penerimaan dikurangi pengeluaran.
-                            $tanda = ($prefix === '6' && str_starts_with($uuid, '6.2.')) ? -1 : 1;
+                            $tanda = ((string) $prefix === '6' && str_starts_with($uuid, '6.2.')) ? -1 : 1;
                             $anggaran += $tanda * (float) $b->anggaran;
                             $realisasi += $tanda * (float) $b->realisasi;
                         }
