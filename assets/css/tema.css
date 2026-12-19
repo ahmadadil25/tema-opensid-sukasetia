@@ -1075,7 +1075,9 @@ a.kartu-pilihan-aktif:focus-visible { outline: 2px solid var(--aksen-teks, var(-
     .halaman-statistik #table-statistik tbody td:nth-child(6),
     .halaman-statistik #table-statistik tbody td:nth-child(7),
     .halaman-statistik #table-statistik tbody td:nth-child(8) { display: none; }
-    .halaman-statistik #table-statistik td:nth-child(2) { word-break: break-word; }
+    .halaman-statistik #table-statistik { table-layout: fixed; width: 100%; }
+    .halaman-statistik #table-statistik td:nth-child(2) { word-break: break-word; width: 58%; }
+    .halaman-statistik #table-statistik td.angka { white-space: nowrap; }
     .halaman-statistik table.table { font-size: 13.5px; }
     .halaman-statistik table.table th, .halaman-statistik table.table td { padding: 8px 10px; }
     .halaman-wilayah table.table { font-size: 13px; }

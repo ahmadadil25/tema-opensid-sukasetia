@@ -299,6 +299,17 @@
                             itemHoverStyle: { color: warnaTeksGrafik }
                         },
                         credits: { enabled: false },
+                        responsive: {
+                            rules: [{
+                                condition: { maxWidth: 520 },
+                                chartOptions: {
+                                    chart: { height: 340 },
+                                    plotOptions: { pie: { size: '54%', center: ['50%', '46%'],
+                                        dataLabels: { distance: 6, style: { fontSize: '10px' } } } },
+                                    legend: { maxHeight: 72 }
+                                }
+                            }]
+                        },
                         series: [{
                             type: type,
                             name: 'Jumlah Populasi',
@@ -362,6 +373,17 @@
                             itemHoverStyle: { color: warnaTeksGrafik }
                         },
                         credits: { enabled: false },
+                        responsive: {
+                            rules: [{
+                                condition: { maxWidth: 520 },
+                                chartOptions: {
+                                    chart: { height: 340 },
+                                    plotOptions: { pie: { size: '54%', center: ['50%', '46%'],
+                                        dataLabels: { distance: 6, style: { fontSize: '10px' } } } },
+                                    legend: { maxHeight: 72 }
+                                }
+                            }]
+                        },
                         series: [{
                             type: type,
                             name: 'Jumlah Populasi',
