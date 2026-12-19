@@ -966,3 +966,41 @@ html.alat-animasi, html.alat-animasi body { overflow-anchor: none; }
     .grid-belum-tersedia { grid-template-columns: 1fr; }
     .angka-desa { font-size: 26px; }
 }
+
+/* v6.26 - Header desktop muat semua menu termasuk Statistik dan Galeri */
+@media (min-width: 992px) {
+    .bar-dalam { flex-wrap: nowrap !important; }
+    .brand-nama { font-size: 13px !important; }
+    .brand-sub { font-size: 9.5px !important; }
+    .brand-link { margin-right: 8px; }
+    .brand-link img { width: 38px; height: 38px; }
+    .bar-menu .navbar-nav { flex-wrap: nowrap !important; }
+    .bar-menu .navbar-nav > li > a { padding-left: 7px !important; padding-right: 7px !important; font-size: 13px; white-space: nowrap; }
+    .bar-alat .pencarian, .bar-alat form { width: 104px !important; }
+    .bar-alat { gap: 8px; flex: none; }
+    .bar-alat .btn-aksen { padding-left: 10px; padding-right: 10px; font-size: 12.5px; }
+}
+@media (min-width: 992px) {
+    .bar-atas .container, .bar-dalam { max-width: 1340px !important; width: 100%; }
+    .brand-link { flex: none !important; }
+    .bar-menu { flex: 1 1 auto; min-width: 0; }
+}
+@media (min-width: 992px) {
+    .bar-menu .navbar-nav { display: flex !important; align-items: center; }
+    .bar-menu .navbar-nav > li { float: none !important; flex: none; }
+    .brand-sub { overflow: visible !important; text-overflow: clip !important; }
+}
+@media (min-width: 992px) {
+    .bar-alat .pencarian, .bar-alat form { width: 86px !important; }
+    .brand-nama { font-size: 12.5px !important; }
+    .bar-menu .navbar-nav > li > a { padding-left: 6px !important; padding-right: 6px !important; }
+}
+@media (min-width: 992px) { .bar-atas .container, .bar-dalam { max-width: 1460px !important; } }
+@media (min-width: 992px) and (max-width: 1499px) {
+    .brand-nama { font-size: 11.5px !important; }
+    .brand-sub { font-size: 8.5px !important; }
+    .brand-link img { width: 32px; height: 32px; }
+    .bar-menu .navbar-nav > li > a { font-size: 12px; padding-left: 5px !important; padding-right: 5px !important; }
+    .bar-alat .pencarian, .bar-alat form { width: 74px !important; }
+    .bar-alat .btn-aksen { font-size: 11.5px; padding-left: 8px; padding-right: 8px; }
+}

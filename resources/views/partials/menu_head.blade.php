@@ -55,3 +55,7 @@
         </div>
     </div>
 </nav>
+
+<script>
+(function(){var li=document.querySelector('#navbar > li');var ul=document.querySelector('#navbar .navbar-nav');if(li&&ul)ul.appendChild(li);})();
+</script>
