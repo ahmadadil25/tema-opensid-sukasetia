@@ -259,10 +259,28 @@ jQuery(document).ready(function ($) {
       !window.location.hash
     ) {
       window.sessionStorage.removeItem(KUNCI_REFRESH);
-      window.scrollTo(0, 0);
-      window.addEventListener("load", function () {
-        window.scrollTo(0, 0);
-      });
+      // Restorasi scroll bawaan browser diterapkan bertahap selagi
+      // halaman termuat dan menimpa scrollTo sekali jalan, jadi
+      // matikan restorasi untuk reload ini dan tahan di atas sampai
+      // muat selesai; scroll manual pengguna membatalkannya.
+      try {
+        window.history.scrollRestoration = "manual";
+      } catch (err) {}
+      batal = false;
+      var mulaiAtas = Date.now();
+      var tahanAtas = window.setInterval(function () {
+        if (batal || Date.now() - mulaiAtas > 4000) {
+          window.clearInterval(tahanAtas);
+          try {
+            window.history.scrollRestoration = "auto";
+          } catch (err) {}
+          return;
+        }
+        if (window.scrollY > 1) {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+      }, 300);
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
   } catch (e) {}
   ["wheel", "touchmove", "keydown"].forEach(function (ev) {
