@@ -18,6 +18,7 @@
                         </aside>
                     </div>
                     @include('theme::partials.statistik-desa')
+                    @include('theme::partials.pendaftaran-mandiri')
                     <section class="lokasi-kantor" aria-label="Lokasi kantor desa">
                         @includeIf('theme::widgets.peta_lokasi_kantor', ['judul_widget' => 'Lokasi Kantor Desa'])
                     </section>
