@@ -1,12 +1,14 @@
 @php defined('BASEPATH') || exit('No direct script access allowed'); @endphp
 
-{{-- Halaman APBDes & Transparansi Anggaran tersendiri (keputusan Ahmad
-     19 Des 2026: dipindah dari footer beranda supaya tidak menumpuk).
-     Dirender dari artikel statis slug "apbdes-dan-transparansi-anggaran";
-     semua angka dinamis dari tabel keuangan OpenSID. Bila data keuangan
-     kosong tampil keterangan belum tersedia, tanpa angka karangan.
-     Serah terima: buat artikel statis dengan slug itu di panel admin,
-     isi anggaran/realisasi lewat menu keuangan, halaman ini terisi sendiri. --}}
+{{-- APBDes & Transparansi Anggaran di beranda, di dalam bagian
+     Statistik & Transparansi Desa (keputusan Ahmad 19 Des 2026:
+     dikembalikan ke beranda, tidak jadi halaman artikel statis supaya
+     tidak ada artikel database yang harus dibuat ulang saat promosi
+     tema/hosting). Semua angka dinamis dari tabel keuangan OpenSID;
+     isi anggaran/realisasi lewat menu keuangan di panel admin, blok
+     ini terisi sendiri. Bila data keuangan kosong tampil keterangan
+     belum tersedia, tanpa angka karangan. Nama berkas dipertahankan
+     dari PR #64 agar tidak ada berkas yatim di repo. --}}
 @php
     $apbTahun = null;
     $apbKelompok = [];
@@ -64,12 +66,14 @@
     $fmtRupiah = static fn ($n) => 'Rp ' . number_format((float) $n, 0, ',', '.');
 @endphp
 
-<div class="halaman-apbdes" id="transparansi-footer">
+<div class="apbdes-beranda{{ $apbTahun && $apbKelompok ? ' kartu-sudah-tersedia' : ' kartu-belum-tersedia' }}" id="apbdes-desa">
+    <h3><i class="fa fa-money" aria-hidden="true"></i> APBDes &amp; Transparansi Anggaran{{ $apbTahun && $apbKelompok ? ' ' . $apbTahun : '' }}</h3>
     @if ($apbTahun && $apbKelompok)
-        <p class="apbdes-sub">Anggaran dan realisasi APBDes tahun {{ $apbTahun }} berdasarkan data keuangan yang masuk ke sistem Pemerintah Desa.</p>
+        <p class="apbdes-sub">Anggaran dan realisasi APBDes tahun {{ $apbTahun }} <strong>sudah tersedia</strong> berdasarkan data keuangan yang masuk ke sistem Pemerintah Desa.</p>
+        <div class="grid-apbdes-kelompok">
         @foreach ($apbKelompok as $judulKelompok => $items)
             <section class="apbdes-kelompok">
-                <h2>APBDes {{ $apbTahun }} {{ $judulKelompok }}</h2>
+                <h4>{{ $judulKelompok }}</h4>
                 <p class="apbdes-realisasi-anggaran">Realisasi | Anggaran</p>
                 @foreach ($items as $item)
                     <div class="progress-group">
@@ -82,10 +86,10 @@
                 @endforeach
             </section>
         @endforeach
+        </div>
         <p class="apbdes-catatan">Persentase adalah realisasi dibandingkan anggaran. Rincian per kegiatan dapat ditanyakan ke Pemerintah Desa.</p>
     @else
         <div class="apbdes-kosong">
-            <h2>APBDes &amp; Transparansi Anggaran</h2>
             <p>Anggaran dan realisasi APBDes <strong>belum tersedia</strong> di website ini. Dokumen anggarannya belum dimasukkan, jadi belum ada angka yang bisa ditampilkan. Bagian ini akan terisi sendiri begitu Pemerintah Desa memasukkan data keuangan ke sistem.</p>
         </div>
     @endif

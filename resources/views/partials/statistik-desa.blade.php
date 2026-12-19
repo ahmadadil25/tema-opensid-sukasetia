@@ -122,16 +122,6 @@
         $apbdesAda = false;
     }
     $apbdesTampil = $apbdesAda;
-    $urlApbdes = null;
-    try {
-        $artikelApbdes = \App\Models\Artikel::where('slug', 'apbdes-dan-transparansi-anggaran')
-            ->where('enabled', 1)->first();
-        if ($artikelApbdes) {
-            $urlApbdes = site_url('artikel/' . date('Y/m/d', strtotime($artikelApbdes->tgl_upload)) . '/' . $artikelApbdes->slug);
-        }
-    } catch (\Throwable $e) {
-        $urlApbdes = null;
-    }
     $fmtAngka = static fn ($n) => number_format((int) $n, 0, ',', '.');
     // Kunci menu mengikuti StatistikEnum OpenSID; Wilayah halaman sendiri.
     $pilihanStatistik = [
@@ -201,16 +191,15 @@
                     <span class="nama-pilihan-statistik"><i class="fa {{ $pilihan['ikon'] }}" aria-hidden="true"></i> {{ $pilihan['nama'] }}</span>
                     @if ($pilihan['isi'])
                         <span class="isi-pilihan-statistik">{!! $pilihan['isi'] !!}</span>
-                    @else
-                        <span class="lencana-belum-tersedia">{{ $statistikSiap ? 'Sedang disiapkan' : 'Belum tersedia' }}</span>
                     @endif
+                    <span class="lencana-belum-tersedia">{{ $statistikSiap ? 'Sedang disiapkan' : 'Belum tersedia' }}</span>
                 </div>
             @endif
         @endforeach
     </div>
 
+    @unless ($semuaStatistikAktif)
     <div class="grid-belum-tersedia">
-        @unless ($semuaStatistikAktif)
             <div class="kartu-belum-tersedia">
                 <h3><i class="fa fa-bar-chart" aria-hidden="true"></i> Statistik Penduduk</h3>
                 @if ($statistikSiap)
@@ -219,16 +208,10 @@
                     <p>Rincian penduduk menurut umur, pendidikan, dan pekerjaan <strong>belum tersedia</strong> di website ini. Data penduduk per orang belum masuk ke sistem, jadi grafik rinciannya belum bisa ditampilkan.</p>
                 @endif
             </div>
-        @endunless
-        <div class="kartu-belum-tersedia{{ $apbdesAda ? ' kartu-sudah-tersedia' : '' }}">
-            <h3><i class="fa fa-money" aria-hidden="true"></i> APBDes &amp; Transparansi Anggaran</h3>
-            @if ($apbdesTampil)
-                <p>Anggaran dan realisasi APBDes <strong>sudah tersedia</strong> di website ini.@if ($urlApbdes) <a href="{{ $urlApbdes }}">Lihat halaman APBDes &amp; Transparansi Anggaran</a>.@endif</p>
-            @else
-                <p>Anggaran dan realisasi APBDes <strong>belum tersedia</strong> di website ini. Dokumen anggarannya belum dimasukkan, jadi belum ada angka yang bisa ditampilkan.@if ($urlApbdes) <a href="{{ $urlApbdes }}">Lihat halaman APBDes</a>.@endif</p>
-            @endif
-        </div>
     </div>
+    @endunless
+
+    @include('theme::partials.apbdes-halaman')
 
     @if ($statistikSiap && $apbdesAda)
         <p class="catatan-statistik-desa">Angka ringkasan di atas dihitung dari data penduduk yang masuk ke sistem, dan data anggaran APBDes sudah masuk ke website.</p>
