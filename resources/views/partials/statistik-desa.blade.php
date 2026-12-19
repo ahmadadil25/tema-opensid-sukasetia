@@ -34,6 +34,40 @@
         </div>
     </div>
 
+    {{-- Enam pilihan Statistik Desa yang dulu tampil di atas footer.
+         Sengaja BUKAN tautan: halaman statistik bawaan OpenSID masih
+         mentok "Menu Belum Aktif" karena modulnya belum aktif dan data
+         per penduduk belum masuk. Yang datanya sudah ada dari rekap
+         November 2026 (Wilayah, Jenis Kelamin) ditampilkan apa adanya,
+         sisanya berlabel belum tersedia. --}}
+    <h3 class="judul-pilihan-statistik">Statistik Desa</h3>
+    <div class="grid-pilihan-statistik">
+        <div class="kartu-pilihan-statistik">
+            <span class="nama-pilihan-statistik"><i class="fa fa-map-marker" aria-hidden="true"></i> Wilayah</span>
+            <span class="isi-pilihan-statistik">6 dusun: Sukasetia, Setiamulya, Singabarong, Sukananjung, Tekahurip, Windusari &middot; 6 RW / 24 RT</span>
+        </div>
+        <div class="kartu-pilihan-statistik">
+            <span class="nama-pilihan-statistik"><i class="fa fa-graduation-cap" aria-hidden="true"></i> Pendidikan</span>
+            <span class="lencana-belum-tersedia">Belum tersedia</span>
+        </div>
+        <div class="kartu-pilihan-statistik">
+            <span class="nama-pilihan-statistik"><i class="fa fa-briefcase" aria-hidden="true"></i> Pekerjaan</span>
+            <span class="lencana-belum-tersedia">Belum tersedia</span>
+        </div>
+        <div class="kartu-pilihan-statistik">
+            <span class="nama-pilihan-statistik"><i class="fa fa-book" aria-hidden="true"></i> Agama</span>
+            <span class="lencana-belum-tersedia">Belum tersedia</span>
+        </div>
+        <div class="kartu-pilihan-statistik">
+            <span class="nama-pilihan-statistik"><i class="fa fa-users" aria-hidden="true"></i> Jenis Kelamin</span>
+            <span class="isi-pilihan-statistik">Laki-laki 2.871 &middot; Perempuan 2.619 <span class="sumber-pilihan-statistik">(rekap November 2026)</span></span>
+        </div>
+        <div class="kartu-pilihan-statistik">
+            <span class="nama-pilihan-statistik"><i class="fa fa-bar-chart" aria-hidden="true"></i> Rentang Umur</span>
+            <span class="lencana-belum-tersedia">Belum tersedia</span>
+        </div>
+    </div>
+
     <div class="grid-belum-tersedia">
         <div class="kartu-belum-tersedia">
             <h3><i class="fa fa-bar-chart" aria-hidden="true"></i> Statistik Penduduk</h3>

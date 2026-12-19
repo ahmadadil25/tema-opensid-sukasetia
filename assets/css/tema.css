@@ -959,8 +959,18 @@ html.alat-animasi, html.alat-animasi body { overflow-anchor: none; }
 .kartu-belum-tersedia h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; color: var(--judul); }
 .kartu-belum-tersedia p { margin: 0; color: var(--teks); }
 .catatan-statistik-desa { color: var(--redup); font-size: 13.5px; margin: 14px 0 0; }
+/* Enam pilihan Statistik Desa (bukan tautan, halaman bawaannya belum aktif) */
+.judul-pilihan-statistik { font-size: 19px; font-weight: 700; color: var(--judul); margin: 26px 0 12px; }
+.grid-pilihan-statistik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.kartu-pilihan-statistik { background: var(--perm); border: 1px solid var(--garis); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.nama-pilihan-statistik { font-weight: 700; color: var(--judul); }
+.nama-pilihan-statistik .fa { color: var(--aksen-teks, var(--color-accent)); margin-right: 6px; }
+.isi-pilihan-statistik { font-size: 13.5px; color: var(--teks); }
+.sumber-pilihan-statistik { color: var(--redup); }
+.lencana-belum-tersedia { font-size: 12px; font-weight: 600; color: var(--judul); background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); border-radius: 999px; padding: 2px 10px; }
 @media (max-width: 991px) {
     .grid-angka-desa { grid-template-columns: repeat(2, 1fr); }
+    .grid-pilihan-statistik { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 575px) {
     .grid-belum-tersedia { grid-template-columns: 1fr; }
