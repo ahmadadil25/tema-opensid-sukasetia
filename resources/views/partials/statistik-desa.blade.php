@@ -43,10 +43,19 @@
     // Rekap resmi sebelum data per orang masuk; dibaca dari profil_desa
     // bila kuncinya ada, nilai ini hanya cadangan awal berlabel sumber.
     $rekap = ['total' => 5490, 'laki' => 2871, 'perempuan' => 2619, 'kk' => 2015, 'bulan' => 'November 2026'];
+    $satuRwPerDusun = false;
+    $apbdesAda = false;
+    // Tiap sumber dicek terpisah: satu query gagal tidak mematikan
+    // bagian lain, dan keadaan ragu selalu jatuh ke kartu belum
+    // tersedia, bukan tautan mentok.
     try {
         if (function_exists('menu_statistik_aktif')) {
             $menuStatistikAktif = menu_statistik_aktif()->all();
         }
+    } catch (\Throwable $e) {
+        $menuStatistikAktif = [];
+    }
+    try {
         $pendudukHidup = \App\Models\PendudukSaja::where('status_dasar', 1);
         $jmlPenduduk = (clone $pendudukHidup)->count();
         $jmlLaki = (clone $pendudukHidup)->where('sex', 1)->count();
@@ -54,26 +63,65 @@
         $jmlKeluarga = \App\Models\Keluarga::count();
         // Ambang aman di atas data contoh bawaan (2 penduduk, 1 KK).
         $statistikSiap = $jmlPenduduk > 10;
+    } catch (\Throwable $e) {
+        $statistikSiap = false;
+    }
+    try {
         // Wilayah dinamis dari database; baris penanda '-' bukan RW/RT.
         $namaDusun = \App\Models\Wilayah::where('rw', '0')->where('rt', '0')
-            ->orderBy('urut')->pluck('dusun')->filter()->values()->all();
-        $jmlRw = \App\Models\Wilayah::where('rt', '0')->whereNotIn('rw', ['0', '-'])->count();
+            ->orderBy('urut')->pluck('dusun')
+            ->map(static fn ($d) => trim((string) $d))
+            ->filter(static fn ($d) => $d !== '' && $d !== '-' && $d !== '0')
+            ->unique()->values()->all();
+        $rwPerDusun = \App\Models\Wilayah::where('rt', '0')->whereNotIn('rw', ['0', '-'])
+            ->pluck('dusun')->countBy()->all();
+        $jmlRw = array_sum($rwPerDusun);
         $jmlRt = \App\Models\Wilayah::whereNotIn('rt', ['0', '-'])->whereNotIn('rw', ['0', '-'])->count();
+        // Keterangan hanya bila benar-benar tiap dusun punya tepat 1 RW,
+        // bukan sekadar total RW kebetulan sama dengan jumlah dusun.
+        $satuRwPerDusun = $namaDusun !== [] && count($rwPerDusun) === count($namaDusun)
+            && ! in_array(false, array_map(static fn ($d) => ($rwPerDusun[$d] ?? 0) === 1, $namaDusun), true);
+    } catch (\Throwable $e) {
+        $namaDusun = [];
+        $jmlRw = 0;
+        $jmlRt = 0;
+        $satuRwPerDusun = false;
+    }
+    try {
         // Rekap resmi dari profil_desa bila kuncinya sudah diisi.
+        // Angka boleh tersimpan berformat ribuan ("12.345"); nilai
+        // rusak/kosong diabaikan, nilai cadangan berlabel tetap dipakai.
         $kunciRekap = [
             'rekap_penduduk_total' => 'total', 'rekap_penduduk_laki' => 'laki',
             'rekap_penduduk_perempuan' => 'perempuan', 'rekap_kepala_keluarga' => 'kk',
             'rekap_bulan' => 'bulan',
         ];
         foreach (\App\Models\ProfilDesa::whereIn('key', array_keys($kunciRekap))->get() as $barisRekap) {
-            if ($barisRekap->value !== null && $barisRekap->value !== '') {
-                $rekap[$kunciRekap[$barisRekap->key]] = $barisRekap->value;
+            $kunci = $kunciRekap[$barisRekap->key];
+            if ($kunci === 'bulan') {
+                $bulan = trim(strip_tags((string) $barisRekap->value));
+                if ($bulan !== '') {
+                    $rekap['bulan'] = mb_substr($bulan, 0, 40);
+                }
+            } else {
+                $angka = (int) preg_replace('/\D+/', '', (string) $barisRekap->value);
+                if ($angka > 0) {
+                    $rekap[$kunci] = $angka;
+                }
             }
         }
     } catch (\Throwable $e) {
-        $statistikSiap = false;
-        $menuStatistikAktif = [];
+        // Rekap cadangan berlabel sumber tetap tampil.
     }
+    try {
+        // APBDes dinamis: ada baris keuangan beranggaran/realisasi.
+        $apbdesAda = \App\Models\Keuangan::where(static function ($q) {
+            $q->where('anggaran', '>', 0)->orWhere('realisasi', '>', 0);
+        })->exists();
+    } catch (\Throwable $e) {
+        $apbdesAda = false;
+    }
+    $apbdesTampil = $apbdesAda && ! empty($transparansi);
     $fmtAngka = static fn ($n) => number_format((int) $n, 0, ',', '.');
     // Kunci menu mengikuti StatistikEnum OpenSID; Wilayah halaman sendiri.
     $pilihanStatistik = [
@@ -111,9 +159,9 @@
             <span class="rinci-angka-desa">Laki-laki {{ $statistikSiap ? $fmtAngka($jmlLaki) : $fmtAngka($rekap['laki']) }} &middot; Perempuan {{ $statistikSiap ? $fmtAngka($jmlPerempuan) : $fmtAngka($rekap['perempuan']) }}</span>
         </div>
         <div class="kartu-angka-desa">
-            <span class="angka-desa">{{ $statistikSiap && $jmlKeluarga > 1 ? $fmtAngka($jmlKeluarga) : $fmtAngka($rekap['kk']) }}</span>
+            <span class="angka-desa">{{ $statistikSiap ? $fmtAngka($jmlKeluarga) : $fmtAngka($rekap['kk']) }}</span>
             <span class="label-angka-desa">Kepala keluarga</span>
-            <span class="rinci-angka-desa">Terdaftar di rekap desa</span>
+            <span class="rinci-angka-desa">{{ $statistikSiap ? 'Terdaftar di sistem desa' : 'Terdaftar di rekap desa' }}</span>
         </div>
         <div class="kartu-angka-desa">
             <span class="angka-desa">{{ count($namaDusun) }}</span>
@@ -123,7 +171,7 @@
         <div class="kartu-angka-desa">
             <span class="angka-desa">{{ $jmlRw }} RW / {{ $jmlRt }} RT</span>
             <span class="label-angka-desa">Wilayah administratif</span>
-            <span class="rinci-angka-desa">{{ $namaDusun && $jmlRw === count($namaDusun) ? 'Satu RW di setiap dusun' : 'Pembagian wilayah desa' }}</span>
+            <span class="rinci-angka-desa">{{ $satuRwPerDusun ? 'Satu RW di setiap dusun' : 'Pembagian wilayah desa' }}</span>
         </div>
     </div>
 
@@ -144,7 +192,7 @@
                     @if ($pilihan['isi'])
                         <span class="isi-pilihan-statistik">{!! $pilihan['isi'] !!}</span>
                     @else
-                        <span class="lencana-belum-tersedia">Belum tersedia</span>
+                        <span class="lencana-belum-tersedia">{{ $statistikSiap ? 'Sedang disiapkan' : 'Belum tersedia' }}</span>
                     @endif
                 </div>
             @endif
@@ -162,14 +210,24 @@
                 @endif
             </div>
         @endunless
-        <div class="kartu-belum-tersedia">
+        <div class="kartu-belum-tersedia{{ $apbdesAda ? ' kartu-sudah-tersedia' : '' }}">
             <h3><i class="fa fa-money" aria-hidden="true"></i> APBDes &amp; Transparansi Anggaran</h3>
-            <p>Anggaran dan realisasi APBDes <strong>belum tersedia</strong> di website ini. Dokumen anggarannya belum dimasukkan, jadi belum ada angka yang bisa ditampilkan.</p>
+            @if ($apbdesTampil)
+                <p>Anggaran dan realisasi APBDes <strong>sudah tersedia</strong> di website ini. <a href="#transparansi-footer">Lihat grafik transparansi anggaran</a> di bagian bawah halaman.</p>
+            @elseif ($apbdesAda)
+                <p>Data anggaran APBDes sudah masuk ke sistem. Grafik transparansinya <strong>sedang disiapkan</strong> dan akan tampil begitu diaktifkan Pemerintah Desa.</p>
+            @else
+                <p>Anggaran dan realisasi APBDes <strong>belum tersedia</strong> di website ini. Dokumen anggarannya belum dimasukkan, jadi belum ada angka yang bisa ditampilkan.</p>
+            @endif
         </div>
     </div>
 
-    @if ($statistikSiap)
+    @if ($statistikSiap && $apbdesAda)
+        <p class="catatan-statistik-desa">Angka ringkasan di atas dihitung dari data penduduk yang masuk ke sistem, dan data anggaran APBDes sudah masuk ke website.</p>
+    @elseif ($statistikSiap)
         <p class="catatan-statistik-desa">Angka ringkasan di atas dihitung dari data penduduk yang masuk ke sistem. Bagian APBDes akan dilengkapi Pemerintah Desa setelah dokumen anggaran resmi masuk ke website.</p>
+    @elseif ($apbdesAda)
+        <p class="catatan-statistik-desa">Angka ringkasan penduduk di atas adalah rekap {{ $rekap['bulan'] }}, bukan data per orang, dan akan diganti data sistem setelah data penduduk dimasukkan Pemerintah Desa.</p>
     @else
         <p class="catatan-statistik-desa">Bagian ini akan dilengkapi Pemerintah Desa setelah data penduduk dan dokumen anggaran resmi masuk ke website. Angka ringkasan di atas adalah rekap {{ $rekap['bulan'] }}, bukan data per orang.</p>
     @endif
