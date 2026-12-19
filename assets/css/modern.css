@@ -27,9 +27,15 @@
 }
 
 /* ---------- Dasar ---------- */
-html { scroll-behavior: smooth; background: var(--bg); }
+html { background: var(--bg); }
+/* Smooth hanya untuk lompatan anchor di halaman yang sama (tautan yang
+   diklik menerima fokus). Muat awal dari halaman lain (mis. menu
+   Statistik -> beranda#statistik-desa) harus melompat instan: animasi
+   smooth sejauh ribuan px selagi halaman masih termuat/bergeser membuat
+   posisi akhir meleset jauh dari sasaran (laporan Ahmad 19 Des). */
+html:focus-within { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+    html:focus-within { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 body {
