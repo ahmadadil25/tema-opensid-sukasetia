@@ -1208,3 +1208,10 @@ a.kartu-pilihan-aktif:focus-visible { outline: 2px solid var(--aksen-teks, var(-
 @media (max-width: 767px) {
     .footer_bottom_right { justify-content: center; text-align: center; }
 }
+
+/* Audit desktop 19 Des 2026: subjudul brand terpotong ("Prov. Jawa Bar...")
+   di lebar 992-1499 karena nowrap + max-width 220px. Bungkus dua baris
+   supaya terbaca penuh tanpa menggeser menu. */
+@media (min-width: 992px) and (max-width: 1499px) {
+    .bar-atas .brand-sub { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; max-width: 190px; line-height: 1.3; }
+}
