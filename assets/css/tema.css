@@ -995,3 +995,4 @@ html.alat-animasi, html.alat-animasi body { overflow-anchor: none; }
     .brand-nama { font-size: 12.5px !important; }
     .bar-menu .navbar-nav > li > a { padding-left: 6px !important; padding-right: 6px !important; }
 }
+@media (min-width: 992px) { .bar-atas .container, .bar-dalam { max-width: 1460px !important; } }
