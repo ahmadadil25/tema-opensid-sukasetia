@@ -221,10 +221,50 @@ jQuery(document).ready(function ($) {
 // header. Jadi posisi akhir diperiksa dan diluruskan ke
 // scroll-margin-top elemen sasaran; batal begitu pengguna scroll
 // manual (wheel/sentuh/tombol), dan klik menu Statistik berikutnya
-// mengaktifkan lagi.
+// mengaktifkan lagi. Sesudah mendarat, anchor dibersihkan dari alamat
+// (replaceState, tanpa entri riwayat baru) supaya refresh berikutnya
+// membuka beranda dari atas, bukan melompat lagi ke statistik
+// (laporan Ahmad 19 Des); tombol kembali tetap ke halaman asal.
 (function () {
   var batal = false;
   var timerKlik = null;
+  var KUNCI_REFRESH = "sukasetia-anchor-statistik";
+  function bersihkanAnchor() {
+    if (!window.location.hash) {
+      return;
+    }
+    try {
+      window.sessionStorage.setItem(KUNCI_REFRESH, String(Date.now()));
+    } catch (e) {}
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.search
+    );
+  }
+  // Refresh sesudah tiba lewat anchor statistik: buka dari atas.
+  // Hanya untuk reload itu sendiri dan hanya bila kedatangan terakhir
+  // memang lewat anchor; refresh beranda biasa tidak diubah.
+  try {
+    var nav =
+      window.performance &&
+      window.performance.getEntriesByType &&
+      window.performance.getEntriesByType("navigation")[0];
+    var tanda = window.sessionStorage.getItem(KUNCI_REFRESH);
+    if (
+      nav &&
+      nav.type === "reload" &&
+      tanda &&
+      Date.now() - Number(tanda) < 30 * 60 * 1000 &&
+      !window.location.hash
+    ) {
+      window.sessionStorage.removeItem(KUNCI_REFRESH);
+      window.scrollTo(0, 0);
+      window.addEventListener("load", function () {
+        window.scrollTo(0, 0);
+      });
+    }
+  } catch (e) {}
   ["wheel", "touchmove", "keydown"].forEach(function (ev) {
     window.addEventListener(
       ev,
@@ -259,32 +299,31 @@ jQuery(document).ready(function ($) {
   // Muat awal dengan hash: dari halaman lain atau tautan langsung.
   // Periksa berkala sampai posisi tepat dan stabil, karena pergeseran
   // layout bisa datang beberapa detik sesudah elemen muncul.
-  if (elemenHash()) {
+  var elAwal = elemenHash();
+  if (elAwal) {
     var mulai = Date.now();
     var stabil = 0;
     var scrollTerakhir = -1;
     var pemeriksa = window.setInterval(function () {
       if (batal || Date.now() - mulai > 10000) {
         window.clearInterval(pemeriksa);
+        bersihkanAnchor();
         return;
       }
-      var el = elemenHash();
-      if (!el) {
-        window.clearInterval(pemeriksa);
-        return;
-      }
-      if (posisiTepat(el)) {
+      if (posisiTepat(elAwal)) {
         if (++stabil >= 3) {
           window.clearInterval(pemeriksa);
+          bersihkanAnchor();
         }
         return;
       }
-      koreksi(el, false);
+      koreksi(elAwal, false);
       // Sasaran tidak terjangkau persis (mis. dekat dasar halaman):
       // berhenti bila koreksi tidak lagi menggerakkan scroll.
       if (Math.abs(window.scrollY - scrollTerakhir) <= 1) {
         if (++stabil >= 3) {
           window.clearInterval(pemeriksa);
+          bersihkanAnchor();
         }
       } else {
         stabil = 0;
@@ -293,7 +332,10 @@ jQuery(document).ready(function ($) {
     }, 400);
     window.addEventListener("load", function () {
       window.setTimeout(function () {
-        koreksi(elemenHash(), false);
+        if (!batal) {
+          koreksi(elAwal, false);
+          bersihkanAnchor();
+        }
       }, 600);
     });
   }
@@ -305,6 +347,14 @@ jQuery(document).ready(function ($) {
         ? e.target.closest('a[href$="#statistik-desa"]')
         : null;
     if (!a) {
+      // Navigasi lain membatalkan tanda refresh-dari-atas.
+      var lain =
+        e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (lain && lain.getAttribute("href") !== "#") {
+        try {
+          window.sessionStorage.removeItem(KUNCI_REFRESH);
+        } catch (err) {}
+      }
       return;
     }
     var el = document.getElementById("statistik-desa");
@@ -313,6 +363,9 @@ jQuery(document).ready(function ($) {
     }
     batal = false;
     window.clearTimeout(timerKlik);
+    // Bersihkan anchor sesudah aksi bawaan klik memasangnya, supaya
+    // refresh kapan pun sesudah ini membuka beranda dari atas.
+    window.setTimeout(bersihkanAnchor, 0);
     timerKlik = window.setTimeout(function () {
       koreksi(el, true);
     }, 1100);
