@@ -127,7 +127,41 @@
     }
 
     //Menampilkan BaseLayers Peta
-    var baseLayers = getBaseLayers(lokasi_kantor, "{{ setting('mapbox_key') }}", "{{ setting('jenis_peta') }}");
+    // Tanpa token Mapbox, getBaseLayers() inti memvalidasi token kosong
+    // lewat AJAX sinkron ke api.mapbox.com sebelum tile dimuat; di jaringan
+    // yang memblokir/melambatkan API itu peta desktop bisa kosong lama dan
+    // muncul toast "Token Mapbox Tidak Valid" tiap halaman dibuka. Bila
+    // token kosong langsung pakai OpenStreetMap, hasil akhirnya sama.
+    @if (trim((string) setting('mapbox_key')) !== '')
+        var baseLayers = getBaseLayers(lokasi_kantor, "{{ setting('mapbox_key') }}", "{{ setting('jenis_peta') }}");
+    @else
+        var atribusiOsm = '<a href="https://openstreetmap.org/copyright">© OpenStreetMap</a> | <a href="https://github.com/OpenSID/OpenSID">OpenSID</a>';
+        var lapisanOsm = L.tileLayer.provider('OpenStreetMap.Mapnik', { attribution: atribusiOsm });
+        var lapisanHot = L.tileLayer.provider('OpenStreetMap.HOT', { attribution: atribusiOsm });
+        lapisanOsm.addTo(lokasi_kantor);
+        var baseLayers = {
+            'OpenStreetMap': lapisanOsm,
+            'OpenStreetMap H.O.T.': lapisanHot
+        };
+        // Bila tile terhalang jaringan/pemblokir, jangan biarkan kotak abu-abu
+        // kosong tanpa penjelasan; tombol Penunjuk Arah tetap jalan.
+        var tileGagal = 0;
+        lapisanOsm.on('tileerror', function() {
+            tileGagal++;
+            if (tileGagal >= 4 && !document.getElementById('peta-cadangan')) {
+                var catatan = document.createElement('div');
+                catatan.id = 'peta-cadangan';
+                catatan.setAttribute('role', 'status');
+                catatan.style.cssText = 'position:absolute;inset:auto 12px 12px 12px;z-index:1000;background:rgba(255,255,255,.94);color:#243b32;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;box-shadow:0 4px 18px rgba(0,0,0,.18)';
+                catatan.innerHTML = 'Peta belum dapat dimuat dari jaringan Anda. Gunakan tombol <strong>Penunjuk Arah</strong> untuk membuka lokasi kantor desa.';
+                document.getElementById('map_canvas').appendChild(catatan);
+            }
+        });
+        lapisanOsm.on('tileload', function() {
+            var catatan = document.getElementById('peta-cadangan');
+            if (catatan) catatan.remove();
+        });
+    @endif
 
     L.control.layers(baseLayers, null, {
         position: 'topright',
@@ -145,4 +179,19 @@
         lokasi_kantor.invalidateSize();
         lokasi_kantor.setView(posisi, zoom);
     }, 300);
+
+    // Peta berada jauh di bawah beranda; saat pertama terlihat dan saat
+    // jendela diubah ukurannya, hitung ulang agar tile mengisi kotak penuh.
+    if ('IntersectionObserver' in window) {
+        var pengamatPeta = new IntersectionObserver(function(entri) {
+            if (entri[0].isIntersecting) {
+                lokasi_kantor.invalidateSize();
+                pengamatPeta.disconnect();
+            }
+        }, { rootMargin: '200px' });
+        pengamatPeta.observe(document.getElementById('map_canvas'));
+    }
+    window.addEventListener('resize', function() {
+        lokasi_kantor.invalidateSize();
+    });
 </script>
