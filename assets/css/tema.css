@@ -1125,3 +1125,14 @@ a.kartu-pilihan-aktif:focus-visible { outline: 2px solid var(--aksen-teks, var(-
 .halaman-apbdes .apbdes-kosong p { color: var(--teks); line-height: 1.65; }
 .halaman-apbdes .progress-bar span,
 #transparansi-footer .progress-bar span { color: var(--color-on-accent) !important; }
+
+/* Header desktop 992-1399px: menu Statistik+Galeri, pencarian, dan tombol tema harus muat tanpa tertutup. */
+@media (min-width: 992px) and (max-width: 1399px) {
+    .bar-dalam { gap: 10px; }
+    .bar-atas .brand-link { gap: 8px; margin-right: 4px; }
+    .bar-atas .brand-nama { max-width: 218px; font-size: 14.5px !important; }
+    .bar-atas .brand-sub { max-width: 218px; }
+    body .bar-atas .navbar-default .navbar-nav > li > a { margin: 0 1px !important; padding: 20px 8px !important; font-size: 14px; }
+    .bar-alat { gap: 6px; }
+    .bar-alat .cari-form { width: 105px; }
+}
