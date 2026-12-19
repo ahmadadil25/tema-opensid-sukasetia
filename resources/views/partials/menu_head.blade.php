@@ -49,9 +49,13 @@
         <div id="navbar" class="navbar-collapse collapse">
             <ul class="nav navbar-nav custom_nav">
                 <li class="dropdown"><a href="{{ site_url() }}">Beranda</a></li>
-                {!! preg_replace('/<\/ul>\s*$/', '', createDropdownMenu(menu_tema())) !!}
+                {!! createDropdownMenu(menu_tema()) !!}
                 <li><a href="{{ site_url() }}#statistik-desa">Statistik</a></li>
             </ul>
         </div>
     </div>
 </nav>
+
+<script>
+(function(){var li=document.querySelector('#navbar > li');var ul=document.querySelector('#navbar .navbar-nav');if(li&&ul)ul.appendChild(li);})();
+</script>
