@@ -62,40 +62,57 @@ jQuery(document).ready(function ($) {
     slide: "div",
     cssEase: "linear",
   });
-  // Tombol kembali ke atas: tampil setelah scroll >300px. Begitu
-  // ditekan tombol langsung menghilang (laporan Ahmad 19 Des) dan
-  // tidak muncul lagi selama halaman bergulir naik; handler scroll
-  // ditahan oleh bendera naikKeAtas sampai tiba di atas, atau sampai
-  // pengguna menginterupsi dengan scroll turun manual.
+  // Tombol kembali ke atas: tampil setelah scroll melewati 320px dan
+  // baru sembunyi lagi di bawah 240px. Ambang tampil/sembunyi sengaja
+  // berjarak (hysteresis): satu ambang yang sama membuat tombol
+  // berkedip-kedip saat scroll pelan melayang di sekitar ambang
+  // (laporan Ahmad 19 Des). Keadaan tombol dicatat eksplisit dan fade
+  // tidak dilompatkan ke ujung (.stop(true, false)), jadi opacity
+  // selalu bergerak satu arah. Begitu ditekan tombol langsung
+  // menghilang dan tidak muncul lagi selama halaman bergulir naik;
+  // handler scroll ditahan oleh bendera naikKeAtas sampai tiba di
+  // atas, atau sampai pengguna menginterupsi dengan scroll turun
+  // manual.
   var naikKeAtas = false;
+  var tombolTampil = false;
   var posisiTerakhir = $(window).scrollTop();
+  function aturTombolAtas(tampil, durasi) {
+    if (tombolTampil === tampil) {
+      return;
+    }
+    tombolTampil = tampil;
+    var $tombol = $(".scrollToTop").stop(true, false);
+    if (tampil) {
+      $tombol.fadeIn(durasi);
+    } else {
+      $tombol.fadeOut(durasi);
+    }
+  }
   $(window).scroll(function () {
     var posisi = $(this).scrollTop();
     if (naikKeAtas) {
-      if (posisi <= 300) {
+      if (posisi <= 240) {
         naikKeAtas = false;
       } else if (posisi > posisiTerakhir + 2) {
         // Interupsi manual ke bawah: perilaku tombol kembali normal.
         naikKeAtas = false;
-        $(".scrollToTop").stop(true, true).fadeIn(150);
+        aturTombolAtas(true, 150);
       }
       posisiTerakhir = posisi;
       return;
     }
     posisiTerakhir = posisi;
-    if (posisi > 300) {
-      if (!$(".scrollToTop").is(":visible")) {
-        $(".scrollToTop").stop(true, true).fadeIn(200);
-      }
-    } else if ($(".scrollToTop").is(":visible")) {
-      $(".scrollToTop").stop(true, true).fadeOut(200);
+    if (posisi > 320) {
+      aturTombolAtas(true, 200);
+    } else if (posisi < 240) {
+      aturTombolAtas(false, 200);
     }
   });
   $(".scrollToTop").on("click", function (e) {
     e.preventDefault();
     naikKeAtas = true;
     posisiTerakhir = $(window).scrollTop();
-    $(this).stop(true, true).fadeOut(100);
+    aturTombolAtas(false, 100);
     // Gulir native: animasi jQuery html,body tidak jalan di sebagian
     // browser HP (laporan Ahmad tombol diketuk tidak kembali ke atas).
     if ("scrollBehavior" in document.documentElement.style) {
