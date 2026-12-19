@@ -985,3 +985,8 @@ html.alat-animasi, html.alat-animasi body { overflow-anchor: none; }
     .brand-link { flex: none !important; }
     .bar-menu { flex: 1 1 auto; min-width: 0; }
 }
+@media (min-width: 992px) {
+    .bar-menu .navbar-nav { display: flex !important; align-items: center; }
+    .bar-menu .navbar-nav > li { float: none !important; flex: none; }
+    .brand-sub { overflow: visible !important; text-overflow: clip !important; }
+}
