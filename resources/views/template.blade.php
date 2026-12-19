@@ -118,6 +118,13 @@
             // ke posisi akhir dengan faktor easing yang sama, jadi gerakan
             // monoton tanpa bolak-balik.
             function pindahHalus(pindah, panel, kepala) {
+                // Selama animasi tinggi header, matikan scroll anchoring
+                // browser: tanpa ini browser menggeser scrollY berlawanan
+                // arah jari tiap frame untuk menahan konten, lalu sentuhan
+                // mengambil alih lagi, sehingga halaman terasa bergetar
+                // (terutama panel tertutup, saat yang terlihat hanya konten
+                // di bawah header). Kelas dilepas begitu animasi selesai.
+                document.documentElement.classList.add('alat-animasi');
                 var panelTerbuka = panel.classList.contains('in') || panel.classList.contains('collapsing');
                 var menu = panel.querySelector('.navbar-nav');
                 var rAlat0 = alat.getBoundingClientRect();
@@ -179,6 +186,7 @@
                             g[0].style.willChange = '';
                         });
                         alat.classList.remove('alat-masuk');
+                        document.documentElement.classList.remove('alat-animasi');
                         animasiSampai = 0;
                         perbaruiTop(panel, kepala);
                         atur();
