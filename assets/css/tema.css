@@ -1076,7 +1076,7 @@ a.kartu-pilihan-aktif:focus-visible { outline: 2px solid var(--aksen-teks, var(-
     .halaman-statistik #table-statistik tbody td:nth-child(7),
     .halaman-statistik #table-statistik tbody td:nth-child(8) { display: none; }
     .halaman-statistik #table-statistik { table-layout: fixed; width: 100%; }
-    .halaman-statistik #table-statistik td:nth-child(2) { word-break: break-word; width: 58%; }
+    .halaman-statistik #table-statistik td:nth-child(2) { word-break: break-word; overflow-wrap: anywhere; white-space: normal; width: 58%; }
     .halaman-statistik #table-statistik td.angka { white-space: nowrap; }
     .halaman-statistik table.table { font-size: 13.5px; }
     .halaman-statistik table.table th, .halaman-statistik table.table td { padding: 8px 10px; }
@@ -1099,3 +1099,27 @@ a.kartu-pilihan-aktif:focus-visible { outline: 2px solid var(--aksen-teks, var(-
     position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
     font-size: 11.5px; font-weight: 700; color: var(--color-on-accent, #fff); white-space: nowrap;
 }
+
+/* Halaman APBDes tersendiri */
+.halaman-apbdes .apbdes-sub { color: var(--redup); line-height: 1.6; margin: 0 0 8px; }
+.halaman-apbdes .apbdes-kelompok { margin: 26px 0 8px; }
+.halaman-apbdes .apbdes-kelompok h2, .halaman-apbdes .apbdes-kosong h2 {
+    font-size: clamp(21px, 2.6vw, 28px); font-weight: 700; line-height: 1.3; color: var(--judul);
+    margin: 0 0 6px; padding-bottom: 10px; border-bottom: 1px solid var(--garis);
+}
+.halaman-apbdes .apbdes-realisasi-anggaran { color: var(--redup); font-weight: 600; margin: 10px 0 16px; }
+.halaman-apbdes .progress-group { margin-bottom: 16px; color: var(--teks); line-height: 1.5; }
+.halaman-apbdes .progress {
+    height: 20px; border-radius: 999px; margin-top: 6px; overflow: hidden;
+    background: var(--color-accent-soft, rgba(61,184,139,.18)); box-shadow: none;
+}
+.halaman-apbdes .progress-bar {
+    background: var(--color-accent) !important; border-radius: 999px; position: relative;
+    min-width: 52px; box-shadow: none; height: 100%;
+}
+.halaman-apbdes .progress-bar span {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    font-size: 11.5px; font-weight: 700; color: var(--color-on-accent, #fff); white-space: nowrap;
+}
+.halaman-apbdes .apbdes-catatan { color: var(--redup); font-size: 13.5px; line-height: 1.6; margin-top: 20px; }
+.halaman-apbdes .apbdes-kosong p { color: var(--teks); line-height: 1.65; }
