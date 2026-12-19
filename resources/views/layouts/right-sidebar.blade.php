@@ -17,6 +17,7 @@
                             @include('theme::partials.hari-ini')
                         </aside>
                     </div>
+                    @include('theme::partials.statistik-desa')
                     <section class="lokasi-kantor" aria-label="Lokasi kantor desa">
                         @includeIf('theme::widgets.peta_lokasi_kantor', ['judul_widget' => 'Lokasi Kantor Desa'])
                     </section>

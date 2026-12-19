@@ -942,3 +942,27 @@ html.alat-animasi, html.alat-animasi body { overflow-anchor: none; }
 @media (prefers-reduced-motion: reduce) {
     .bar-alat.alat-masuk { animation: none; }
 }
+
+/* Statistik & Transparansi Desa (beranda): rekap agregat resmi +
+   keterangan data rincian/APBDes belum tersedia. Kelas sengaja bukan
+   .blok-statistik agar tidak kena guard preview lama. */
+.statistik-desa { margin: 48px 0 8px; scroll-margin-top: 120px; }
+.statistik-desa > h2 { font-size: 26px; font-weight: 700; margin: 0 0 6px; color: var(--judul); letter-spacing: -.02em; }
+.statistik-desa-sub { color: var(--redup); margin: 0 0 20px; }
+.grid-angka-desa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.kartu-angka-desa { background: var(--perm); border: 1px solid var(--garis); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 2px; }
+.angka-desa { font-size: 30px; font-weight: 700; color: var(--aksen-teks, var(--color-accent)); line-height: 1.15; }
+.label-angka-desa { font-weight: 600; color: var(--judul); }
+.rinci-angka-desa { font-size: 13px; color: var(--redup); }
+.grid-belum-tersedia { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.kartu-belum-tersedia { background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); border-radius: 16px; padding: 18px; }
+.kartu-belum-tersedia h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; color: var(--judul); }
+.kartu-belum-tersedia p { margin: 0; color: var(--teks); }
+.catatan-statistik-desa { color: var(--redup); font-size: 13.5px; margin: 14px 0 0; }
+@media (max-width: 991px) {
+    .grid-angka-desa { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575px) {
+    .grid-belum-tersedia { grid-template-columns: 1fr; }
+    .angka-desa { font-size: 26px; }
+}
