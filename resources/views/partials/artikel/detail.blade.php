@@ -33,8 +33,8 @@
                 </div>
             @endunless
             <div id="printableArea">
-                <h1 class="catg_titile" style="font-size: 28px;">{{ $single_artikel['judul'] }}</h1>
-                <div class="post_commentbox">
+                <h1 class="catg_titile judul-artikel">{{ $single_artikel['judul'] }}</h1>
+                <div class="post_commentbox metadata-artikel">
                     <span class="meta_date">{{ $single_artikel['tgl_upload_local'] }}&nbsp;
                         <i class="fa fa-user"></i>{{ $single_artikel['owner'] }}&nbsp;
                         <i class="fa fa-eye"></i>{{ hit($single_artikel['hit']) }} Dibaca&nbsp;
@@ -52,7 +52,14 @@
                         data-share="true"
                     ></div>
                 </div>
-                <div class="single_page_content" style="margin-bottom:10px;">
+                @if ($single_artikel['gambar'] != '')
+                    <div class="sampul sampul-utama">
+                        <a data-fancybox="gallery" href="{{ AmbilFotoArtikel($single_artikel['gambar'], 'sedang') }}">
+                            <img class="img-fluid" src="{{ AmbilFotoArtikel($single_artikel['gambar'], 'sedang') }}" alt="{{ $single_artikel['judul'] }}" />
+                        </a>
+                    </div>
+                @endif
+                <div class="single_page_content isi-artikel">
                     @if ($single_artikel['tipe'] == 'agenda')
                         <div class="row">
                             <div class="col-md-4 col-xs-12">
@@ -90,35 +97,29 @@
                             </div>
                         </div>
                     @endif
-                    <div class="sampul">
-                        @if ($single_artikel['gambar'] != '')
-                            <a data-fancybox="gallery" href="{{ AmbilFotoArtikel($single_artikel['gambar'], 'sedang') }}">
-                                <img width="270px" style="float:left; margin:0 8px 4px 0;" class="img-fluid img-thumbnail" src="{{ AmbilFotoArtikel($single_artikel['gambar'], 'sedang') }}" />
-                            </a>
-                        @endif
-                    </div>
+
                     <div class="title_text">{!! $single_artikel['isi'] !!}</div>
                     @if ($single_artikel['dokumen'] != '' && is_file(LOKASI_DOKUMEN . $single_artikel['dokumen']))
                         <p>Unduh Lampiran:<br><a href='{{ ci_route('first.unduh_dokumen_artikel', $single_artikel['id']) }}' title="">{{ $single_artikel['link_dokumen'] }}</a></p>
                     @endif
                     @if ($single_artikel['gambar1'] != '' && is_file(LOKASI_FOTO_ARTIKEL . 'sedang_' . $single_artikel['gambar1']))
-                        <div class="sampul">
+                        <div class="sampul sampul-gambar">
                             <a data-fancybox="gallery" href="{{ AmbilFotoArtikel($single_artikel['gambar1'], 'sedang') }}">
-                                <img width="270px" style="float:left; margin:0 8px 4px 0;" class="img-fluid img-thumbnail" src="{{ AmbilFotoArtikel($single_artikel['gambar1'], 'sedang') }}" />
+                                <img class="img-fluid" src="{{ AmbilFotoArtikel($single_artikel['gambar1'], 'sedang') }}" alt="" />
                             </a>
                         </div>
                     @endif
                     @if ($single_artikel['gambar2'] != '' && is_file(LOKASI_FOTO_ARTIKEL . 'sedang_' . $single_artikel['gambar2']))
-                        <div class="sampul">
+                        <div class="sampul sampul-gambar">
                             <a data-fancybox="gallery" href="{{ AmbilFotoArtikel($single_artikel['gambar2'], 'sedang') }}">
-                                <img width="270px" style="float:left; margin:0 8px 4px 0;" class="img-fluid img-thumbnail" src="{{ AmbilFotoArtikel($single_artikel['gambar2'], 'sedang') }}" />
+                                <img class="img-fluid" src="{{ AmbilFotoArtikel($single_artikel['gambar2'], 'sedang') }}" alt="" />
                             </a>
                         </div>
                     @endif
                     @if ($single_artikel['gambar3'] != '' && is_file(LOKASI_FOTO_ARTIKEL . 'sedang_' . $single_artikel['gambar3']))
-                        <div class="sampul">
+                        <div class="sampul sampul-gambar">
                             <a data-fancybox="gallery" href="{{ AmbilFotoArtikel($single_artikel['gambar3'], 'sedang') }}">
-                                <img width="270px" style="float:left; margin:0 8px 4px 0;" class="img-fluid img-thumbnail" src="{{ AmbilFotoArtikel($single_artikel['gambar3'], 'sedang') }}" />
+                                <img class="img-fluid" src="{{ AmbilFotoArtikel($single_artikel['gambar3'], 'sedang') }}" alt="" />
                             </a>
                         </div>
                     @endif

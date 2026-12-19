@@ -1131,3 +1131,190 @@
     color: var(--color-text-muted) !important;
     font-size: 13px;
 }
+
+/* ==========================================================================
+   Langkah B — artikel dan halaman statis
+   Kolom isi maks 720px, gambar utama 16:9 di atas isi, sidebar 300px.
+   ========================================================================== */
+
+/* Sidebar 300px di desktop, isi tetap memakai lebar sisa. */
+.content_bottom > .row.tata-utama {
+    grid-template-columns: minmax(0, 1fr) 300px;
+}
+
+.content_bottom .row.tata-utama > .col-lg-3,
+.content_bottom .row.tata-utama.kiri > .col-lg-3 {
+    width: 300px;
+    max-width: 300px;
+}
+
+.content_bottom .row.tata-utama > .col-lg-9,
+.content_bottom .row.tata-utama.kiri > .col-lg-9 {
+    min-width: 0;
+    max-width: none;
+}
+
+@media (min-width: 992px) {
+    .content_bottom .row.tata-utama > .col-lg-3,
+    .content_bottom .row.tata-utama.kiri > .col-lg-3 {
+        border-left: 1px solid var(--color-border) !important;
+    }
+}
+
+/* Kolom isi maks 720px dan terpusat. */
+#printableArea,
+.content_bottom .row.tata-utama > .col-lg-9 .single_page_content,
+#contentwrapper .single_page_content {
+    width: 100%;
+    max-width: 720px;
+}
+
+#printableArea {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Jarak antara label, judul, dan metadata. */
+.single_page_area .single_category {
+    margin-bottom: 16px;
+}
+
+#printableArea > .judul-artikel {
+    margin: 0 0 12px !important;
+}
+
+#printableArea > .catg_titile,
+#printableArea > .judul-artikel,
+#contentwrapper > .catg_titile,
+#contentwrapper > .judul-artikel {
+    font-size: clamp(36px, 4vw, 40px) !important;
+}
+
+#printableArea > .metadata-artikel {
+    margin: 0 0 24px !important;
+    padding: 0 0 16px !important;
+    border-bottom: 1px solid var(--color-border) !important;
+}
+
+/* Gambar utama penuh 16:9, di atas isi dan tidak mengambang. */
+.sampul-utama {
+    display: block;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto 24px;
+}
+
+.sampul-utama a {
+    display: block;
+    width: 100%;
+}
+
+.sampul-utama img {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Gambar tambahan dalam isi: center, maks 100% dari kolom 720px. */
+.single_page_content .sampul-gambar img,
+#contentwrapper .single_page_content .sampul-gambar img {
+    display: block;
+    width: 100% !important;
+    max-width: 640px !important;
+    height: auto !important;
+    margin: 24px auto !important;
+    float: none !important;
+    border-radius: 12px;
+}
+
+.single_page_content .title_text img,
+#contentwrapper .single_page_content .title_text img {
+    display: block;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 24px auto !important;
+    border-radius: 12px;
+}
+
+/* Hierarki H2/H3 di dalam isi dengan jarak atas lega. */
+.single_page_content h2,
+#contentwrapper .single_page_content h2 {
+    margin: 32px 0 16px !important;
+}
+
+.single_page_content h3,
+#contentwrapper .single_page_content h3 {
+    margin: 24px 0 12px !important;
+}
+
+.single_page_content p,
+#contentwrapper .single_page_content p {
+    margin: 0 0 16px;
+}
+
+.single_page_content > p:last-child,
+#contentwrapper .single_page_content > p:last-child {
+    margin-bottom: 0;
+}
+
+/* Link dalam isi memakai warna aksen. */
+.single_page_content a,
+#contentwrapper .single_page_content a {
+    color: var(--color-accent) !important;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.single_page_content a:hover,
+.single_page_content a:focus-visible,
+#contentwrapper .single_page_content a:hover,
+#contentwrapper .single_page_content a:focus-visible {
+    color: var(--color-accent-hover) !important;
+    text-decoration-thickness: 2px;
+}
+
+/* Gambar dalam isi tidak mengambang dan maks 100%. */
+.single_page_content img,
+#contentwrapper .single_page_content img {
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+/* Sidebar pindah ke bawah isi di tablet dan HP. */
+@media (max-width: 991px) {
+    .content_bottom > .row.tata-utama,
+    .content_bottom > .row.tata-utama.kiri {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .content_bottom .row.tata-utama > .col-lg-9,
+    .content_bottom .row.tata-utama.kiri > .col-lg-9 {
+        order: 1;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .content_bottom .row.tata-utama > .col-lg-3,
+    .content_bottom .row.tata-utama.kiri > .col-lg-3 {
+        display: block !important;
+        order: 2;
+        width: 100% !important;
+        max-width: 100% !important;
+        border-left: 0 !important;
+        padding: 32px 0 0 !important;
+    }
+}
+
+/* Komentar: tabel tetap dengan grid dan padding yang rapi. */
+.contact_bottom .table > thead > tr > th,
+.contact_bottom .table > tbody > tr > td {
+    padding: 12px 16px !important;
+    border: 1px solid var(--color-border) !important;
+}
+
+.contact_bottom .table tbody tr:nth-child(odd) {
+    background: var(--color-bg-subtle) !important;
+}
