@@ -210,3 +210,111 @@ jQuery(document).ready(function ($) {
     });
   }
 });
+
+// Koreksi posisi anchor (menu Statistik -> beranda#statistik-desa).
+// Lompatan fragment bawaan browser terjadi saat elemen sasaran baru
+// ter-parse, padahal konten di atasnya (gambar, slider, peta, header HP
+// yang menyusut) masih termuat dan mendorong sasaran turun sesudahnya:
+// terukur 19 Des mendarat 1.122px di atas bagian statistik di HP dan
+// 98px di desktop bila diklik dari halaman lain. Di beranda sendiri,
+// header HP yang menyusut 48px saat scroll membuat judul tertutup
+// header. Jadi posisi akhir diperiksa dan diluruskan ke
+// scroll-margin-top elemen sasaran; batal begitu pengguna scroll
+// manual (wheel/sentuh/tombol), dan klik menu Statistik berikutnya
+// mengaktifkan lagi.
+(function () {
+  var batal = false;
+  var timerKlik = null;
+  ["wheel", "touchmove", "keydown"].forEach(function (ev) {
+    window.addEventListener(
+      ev,
+      function () {
+        batal = true;
+      },
+      { passive: true }
+    );
+  });
+  function elemenHash() {
+    if (!window.location.hash || window.location.hash.length < 2) {
+      return null;
+    }
+    try {
+      return document.getElementById(
+        decodeURIComponent(window.location.hash.slice(1))
+      );
+    } catch (e) {
+      return null;
+    }
+  }
+  function posisiTepat(el) {
+    var target = parseFloat(window.getComputedStyle(el).scrollMarginTop) || 0;
+    return Math.abs(el.getBoundingClientRect().top - target) <= 4;
+  }
+  function koreksi(el, halus) {
+    if (batal || !el || posisiTepat(el)) {
+      return;
+    }
+    el.scrollIntoView({ behavior: halus ? "smooth" : "instant", block: "start" });
+  }
+  // Muat awal dengan hash: dari halaman lain atau tautan langsung.
+  // Periksa berkala sampai posisi tepat dan stabil, karena pergeseran
+  // layout bisa datang beberapa detik sesudah elemen muncul.
+  if (elemenHash()) {
+    var mulai = Date.now();
+    var stabil = 0;
+    var scrollTerakhir = -1;
+    var pemeriksa = window.setInterval(function () {
+      if (batal || Date.now() - mulai > 10000) {
+        window.clearInterval(pemeriksa);
+        return;
+      }
+      var el = elemenHash();
+      if (!el) {
+        window.clearInterval(pemeriksa);
+        return;
+      }
+      if (posisiTepat(el)) {
+        if (++stabil >= 3) {
+          window.clearInterval(pemeriksa);
+        }
+        return;
+      }
+      koreksi(el, false);
+      // Sasaran tidak terjangkau persis (mis. dekat dasar halaman):
+      // berhenti bila koreksi tidak lagi menggerakkan scroll.
+      if (Math.abs(window.scrollY - scrollTerakhir) <= 1) {
+        if (++stabil >= 3) {
+          window.clearInterval(pemeriksa);
+        }
+      } else {
+        stabil = 0;
+      }
+      scrollTerakhir = window.scrollY;
+    }, 400);
+    window.addEventListener("load", function () {
+      window.setTimeout(function () {
+        koreksi(elemenHash(), false);
+      }, 600);
+    });
+  }
+  // Klik menu Statistik saat sudah di beranda: lompatan halus bawaan
+  // dibiarkan jalan, lalu sisa melesetnya diluruskan dengan halus.
+  document.addEventListener("click", function (e) {
+    var a =
+      e.target && e.target.closest
+        ? e.target.closest('a[href$="#statistik-desa"]')
+        : null;
+    if (!a) {
+      return;
+    }
+    var el = document.getElementById("statistik-desa");
+    if (!el) {
+      return; // halaman lain: navigasi biasa, koreksi di beranda tujuan
+    }
+    batal = false;
+    window.clearTimeout(timerKlik);
+    timerKlik = window.setTimeout(function () {
+      koreksi(el, true);
+    }, 1100);
+  });
+})();
