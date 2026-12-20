@@ -87,6 +87,8 @@
 @include('theme::commons.style')
 <link rel="stylesheet" href="{{ theme_asset('css/modern.css') }}&amp;r=20261220y">
 <link rel="stylesheet" href="{{ theme_asset('css/minimal.css') }}&amp;r=20261220u">
+<link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-400-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+<link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-600-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ theme_asset('css/tema.css') }}&amp;r=20261221h">
 <link rel="stylesheet" href="{{ theme_asset('css/redesign.css') }}&amp;r=20261220d1">
 <link rel="stylesheet" href="{{ theme_asset('css/redesign-menu.css') }}&amp;r=20261220e1">
