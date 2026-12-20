@@ -151,3 +151,23 @@ body .akses-cepat a { background: linear-gradient(180deg, rgba(255, 255, 255, .3
     body:not(.tanpa-hero) .bar-atas .cari-form:focus-within { background: rgba(255, 255, 255, .96) !important; }
 }
 
+/* ---------- Ronde 4: kontras & hierarki (scrim header, vignette hero, 1 CTA utama, aksen lebih tenang) ---------- */
+body .hero-foto {
+    background:
+        linear-gradient(to bottom, rgba(14, 19, 16, .72), rgba(14, 19, 16, 0)) top / 100% 190px no-repeat,
+        linear-gradient(to top, rgba(14, 19, 16, .55), rgba(14, 19, 16, 0) 38%) 0 0 / 100% 100% no-repeat,
+        linear-gradient(90deg, rgba(14, 19, 16, .9) 0%, rgba(14, 19, 16, .82) 30%, rgba(14, 19, 16, .28) 62%, rgba(14, 19, 16, 0) 100%) 0 0 / 100% 100% no-repeat,
+        var(--hero-foto, linear-gradient(135deg, #0b3d2c, #1b6e52)) center right / cover no-repeat !important;
+}
+body .hero-foto h1 span { color: #79d4ad !important; }
+body .hero-tombol .tautan-kaca { padding: 0 4px !important; height: 52px; background: transparent !important; border: 0 !important; border-radius: 0; backdrop-filter: none; -webkit-backdrop-filter: none; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(255, 255, 255, .45); }
+body .hero-tombol .tautan-kaca:hover { background: transparent !important; text-decoration-color: #fff; }
+body .hero-tombol .tautan-kaca ~ .tautan-hero { display: none; }
+body .akses-cepat { margin-top: -56px !important; }
+body .akses-cepat a { border: 0 !important; box-shadow: 0 18px 40px -20px rgba(8, 40, 30, .4) !important; }
+body .beranda-utama { padding-top: 88px; }
+@media (min-width: 992px) {
+    body .hero-foto { min-height: clamp(560px, 82svh, 860px); }
+    body:not(.tanpa-hero) .bar-atas .navbar-nav > li.menu-statistik { display: none; }
+}
+

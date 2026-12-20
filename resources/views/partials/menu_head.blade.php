@@ -50,7 +50,7 @@
             <ul class="nav navbar-nav custom_nav">
                 <li class="dropdown"><a href="{{ site_url() }}">Beranda</a></li>
                 {!! createDropdownMenu(menu_tema()) !!}
-                <li><a href="{{ site_url() }}#statistik-desa">Statistik</a></li>
+                <li class="menu-statistik"><a href="{{ site_url() }}#statistik-desa">Statistik</a></li>
             </ul>
         </div>
     </div>
