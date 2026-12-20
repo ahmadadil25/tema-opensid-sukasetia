@@ -1,0 +1,224 @@
+/* Inter global typography for OpenSID Sukasetia. */
+
+@font-face {
+    font-family: "Inter";
+    src: url("/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-400-normal.woff2")
+        format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-500-normal.woff2")
+        format("woff2");
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-600-normal.woff2")
+        format("woff2");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-700-normal.woff2")
+        format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
+/* One family for all text. Font Awesome icons and code are excluded. */
+body,
+body
+    *:not(.fa):not(.fas):not(.far):not(.fab):not([class*="fa-"]):not(code):not(
+        kbd
+    ):not(samp):not(pre) {
+    font-family:
+        "Inter",
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif !important;
+}
+
+/* Specific overrides for the loaded cascade; this file is loaded last. */
+#footer,
+#footer .single_footer_top > h2,
+#footer h2,
+#footer p,
+.single_bottom_rightbar,
+.single_bottom_rightbar > h2,
+.widget-aparatur,
+.widget-aparatur .box-header .box-title,
+.table-info,
+.form-control,
+input,
+select,
+textarea,
+.kartu-berita .catg_titile,
+.artikel-item h3,
+.bar-atas .navbar-nav > li > a,
+.navbar-nav > li > a,
+.dropdown-menu > li > a,
+.hero-desa h1,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.btn,
+.btn-aksen,
+.tombol,
+.tombol-tema,
+button {
+    font-family:
+        "Inter",
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif !important;
+}
+
+/* Weights: headings 600, menu 500, buttons 600, body/metadata 400. No heading above 600. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 600 !important;
+}
+
+body,
+p,
+li,
+dd,
+dt,
+blockquote,
+figure,
+figcaption,
+table,
+td,
+th,
+a,
+button,
+input,
+select,
+textarea,
+.text-muted,
+.small,
+.meta,
+.meta_date,
+.meta_comment,
+.meta_more,
+.post_commentbox,
+.label-utama,
+.label,
+.badge {
+    font-weight: 400 !important;
+}
+
+.bar-atas .navbar-nav > li > a,
+.navbar-nav > li > a,
+.dropdown-menu > li > a,
+.nav-pills > li > a,
+.nav-tabs > li > a,
+.pagination > li > a {
+    font-weight: 500 !important;
+}
+
+.btn,
+.btn-aksen,
+.tombol,
+.tombol-tema,
+button {
+    font-weight: 600 !important;
+}
+
+/* Line-height: H1 1.15, H2/H3 1.25, body/content 1.65. */
+h1 {
+    line-height: 1.15 !important;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+    line-height: 1.25 !important;
+}
+
+body,
+p,
+li,
+dd,
+dt,
+blockquote,
+figure,
+figcaption,
+table,
+td,
+th,
+a,
+button,
+input,
+select,
+textarea {
+    line-height: 1.65 !important;
+}
+
+/* Letter-spacing: H1 -0.02em, H2 -0.015em, H3/content 0, labels 0.04em. */
+h1 {
+    letter-spacing: -0.02em !important;
+}
+
+h2 {
+    letter-spacing: -0.015em !important;
+}
+
+h3,
+h4,
+h5,
+h6,
+p,
+li,
+dd,
+dt,
+blockquote,
+figure,
+figcaption,
+table,
+td,
+th,
+a,
+button,
+input,
+select,
+textarea {
+    letter-spacing: 0 !important;
+}
+
+.label-utama,
+.label,
+.badge,
+.text-muted,
+.small,
+.meta,
+.meta_date,
+.meta_comment,
+.meta_more,
+.post_commentbox {
+    letter-spacing: 0.04em !important;
+}
