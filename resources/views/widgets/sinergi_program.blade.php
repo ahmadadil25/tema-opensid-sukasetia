@@ -54,7 +54,7 @@
                     <td>
                         <center>
                             <a href="{{ $sinergi_program[$key]['tautan'] }}" target="_blank">
-                                <img style="padding: 3px;" src="{{ $sinergi_program[$key]['gambar_url'] }}" alt="Gambar {{ $sinergi_program[$key]['judul'] }}">
+                                <img style="padding: 3px;" src="{{ $sinergi_program[$key]['gambar_url'] }}" alt="Gambar {{ $sinergi_program[$key]['judul'] }}" loading="lazy" decoding="async">
                             </a>
                         </center>
                     </td>

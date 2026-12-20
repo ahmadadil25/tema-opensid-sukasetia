@@ -5,7 +5,7 @@
 <article class="artikel-item">
     <a class="foto" href="{{ $post->url_slug }}" title="Baca selengkapnya" tabindex="-1" aria-hidden="true">
         @if ($ada_foto)
-            <img data-src="{{ AmbilFotoArtikel($post['gambar'], 'sedang') }}" src="{{ asset('images/img-loader.gif') }}" class="yall_lazy" alt="" />
+            <img data-src="{{ AmbilFotoArtikel($post['gambar'], 'sedang') }}" src="{{ asset('images/img-loader.gif') }}" class="yall_lazy" alt="" loading="lazy" decoding="async" />
         @else
             <span class="foto-kosong"><i class="fa fa-newspaper-o"></i></span>
         @endif

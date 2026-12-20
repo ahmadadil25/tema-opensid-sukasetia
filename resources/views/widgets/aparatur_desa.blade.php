@@ -8,7 +8,7 @@
     <ul class="daftar-aparatur">
         @foreach (collect($aparatur_desa['daftar_perangkat'])->take(5) as $data)
             <li>
-                <img data-src="{{ $data['foto'] }}" src="{{ asset('images/img-loader.gif') }}" class="yall_lazy" alt="{{ $data['nama'] }}">
+                <img data-src="{{ $data['foto'] }}" src="{{ asset('images/img-loader.gif') }}" class="yall_lazy" alt="{{ $data['nama'] }}" loading="lazy" decoding="async">
                 <span><b>{{ $data['nama'] }}</b><small>{{ $data['jabatan'] }}</small></span>
             </li>
         @endforeach

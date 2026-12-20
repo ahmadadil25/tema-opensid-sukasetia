@@ -24,9 +24,9 @@
                             <td valign="top" align="justify">
                                 <a href="{{ site_url('artikel/' . buat_slug($arsip)) }}">
                                     @if (is_file(LOKASI_FOTO_ARTIKEL . 'sedang_' . $arsip['gambar']))
-                                        <img width="25%" style="float:left; margin:0 8px 4px 0;" class="yall_lazy img-fluid img-thumbnail" src="{{ asset('images/img-loader.gif') }}" data-src="{{ base_url(LOKASI_FOTO_ARTIKEL . 'sedang_' . $arsip['gambar']) }}" />
+                                        <img width="25%" style="float:left; margin:0 8px 4px 0;" class="yall_lazy img-fluid img-thumbnail" loading="lazy" decoding="async" src="{{ asset('images/img-loader.gif') }}" data-src="{{ base_url(LOKASI_FOTO_ARTIKEL . 'sedang_' . $arsip['gambar']) }}" />
                                     @else
-                                        <img width="25%" style="float:left; margin:0 8px 4px 0;" class="yall_lazy img-fluid img-thumbnail" src="{{ asset('images/img-loader.gif') }}" data-src="{{ asset(FOTO_TIDAK_TERSEDIA) }}" />
+                                        <img width="25%" style="float:left; margin:0 8px 4px 0;" class="yall_lazy img-fluid img-thumbnail" loading="lazy" decoding="async" src="{{ asset('images/img-loader.gif') }}" data-src="{{ asset(FOTO_TIDAK_TERSEDIA) }}" />
                                     @endif
                                     <small>
                                         <font color="green">{{ $arsip['judul'] }}</font>

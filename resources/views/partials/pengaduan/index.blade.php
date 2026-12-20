@@ -571,7 +571,7 @@
                     const card = document.createElement('li');
                     const labelComment = `<span class="label label-` + (item.attributes.child_count ? 'success' : 'danger') + ` pull-right"><i class="fa fa-comments"></i> ${item.attributes.child_count} Tanggapan</span>`
                     const isi = `<span>${item.attributes.isi.substring(0,50)}` + (item.attributes.isi.length > 50 ? `<label class="text-info">selengkapnya...</label>` : '') + `</span>`
-                    const image = item.attributes.foto ? `<img class="img-thumbnail" src="${item.attributes.foto}" alt="Foto Pengaduan">` : ``
+                    const image = item.attributes.foto ? `<img class="img-thumbnail" src="${item.attributes.foto}" alt="Foto Pengaduan" loading="lazy" decoding="async">` : ``
                     let labelStatus;
                     switch (item.attributes.status) {
                         case 1:
@@ -609,7 +609,7 @@
 				`;
                     card.onclick = function() {
                         let _comments = []
-                        const image = item.attributes.foto ? `<img class="img-thumbnail" src="${item.attributes.foto}" alt="Foto Pengaduan">` : ``
+                        const image = item.attributes.foto ? `<img class="img-thumbnail" src="${item.attributes.foto}" alt="Foto Pengaduan" loading="lazy" decoding="async">` : ``
                         if (item.attributes.child_count) {
                             item.attributes.child.forEach(comment => {
                                 _comments.push(`<div class="row support-content-comment">
