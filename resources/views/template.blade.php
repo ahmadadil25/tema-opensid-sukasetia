@@ -222,6 +222,39 @@
         })();
     </script>
     <script>
+        // Rapikan tabel di isi artikel: bila semua sel data tersimpan dalam satu
+        // baris panjang (hasil tempel dari editor), pecah per jumlah kolom header,
+        // lalu bungkus agar bisa digeser di dalam kolom, bukan menimpa sidebar.
+        (function () {
+            document.querySelectorAll('.isi-artikel table').forEach(function (tabel) {
+                try {
+                    var baris = Array.prototype.slice.call(tabel.rows);
+                    if (baris.length < 2) return;
+                    var kolom = baris[0].cells.length;
+                    if (kolom < 2) return;
+                    for (var i = 1; i < baris.length; i++) {
+                        var tr = baris[i];
+                        var sel = Array.prototype.slice.call(tr.cells);
+                        var ada = sel.some(function (c) { return c.colSpan > 1; });
+                        if (ada || sel.length <= kolom || sel.length % kolom !== 0) continue;
+                        for (var j = kolom; j < sel.length; j += kolom) {
+                            var baru = document.createElement('tr');
+                            sel.slice(j, j + kolom).forEach(function (c) { baru.appendChild(c); });
+                            tr.parentNode.insertBefore(baru, tr.nextSibling ? tr.nextSibling : null);
+                            tr = baru;
+                        }
+                    }
+                } catch (e) {}
+                if (!tabel.parentNode.classList.contains('tabel-gulir')) {
+                    var bungkus = document.createElement('div');
+                    bungkus.className = 'tabel-gulir';
+                    tabel.parentNode.insertBefore(bungkus, tabel);
+                    bungkus.appendChild(tabel);
+                }
+            });
+        })();
+    </script>
+    <script>
         (function () {
             if (location.protocol !== 'https:') return;
             document.querySelectorAll('a[href^="http://' + location.host + '"]').forEach(function (a) {

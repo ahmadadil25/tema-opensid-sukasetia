@@ -111,3 +111,12 @@ html[data-tema="gelap"] .sotk-halaman { --sotk-gelap: #0f2a20; --sotk-hijau: #5C
     .sotk-puncak::after { display: none; }
 }
 @media (max-width: 560px) { .sotk-isi.sotk-dua { grid-template-columns: 1fr; } .sotk-kades b { font-size: 21px; } }
+
+/* ---------- Tabel di isi artikel: tidak menimpa sidebar, header tidak pecah per huruf ---------- */
+body .isi-artikel .tabel-gulir { max-width: 100%; margin: 0 0 1.4em; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+body .isi-artikel .tabel-gulir > table { width: 100% !important; min-width: 480px; margin: 0 !important; display: table !important; border-collapse: collapse; font-size: 14.5px; }
+body .isi-artikel table th, body .isi-artikel table td { padding: 10px 12px; border: 1px solid var(--color-border); text-align: left; vertical-align: middle; word-break: normal; overflow-wrap: normal; }
+body .isi-artikel table tr:first-child th, body .isi-artikel table tr:first-child td { white-space: nowrap; font-weight: 700; background: var(--color-accent-soft); }
+body .isi-artikel table tr:not(:first-child) td:first-child { width: 1%; white-space: nowrap; text-align: center; }
+body .isi-artikel table tr:not(:first-child):nth-child(even) td { background: color-mix(in srgb, var(--color-accent-soft) 35%, transparent); }
+@media (max-width: 767px) { body .isi-artikel .tabel-gulir > table { display: table !important; } }
