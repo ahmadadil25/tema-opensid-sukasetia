@@ -362,9 +362,11 @@
     <div class="row">
         <div class="col-md-12">
 
+            <h3 class="judul-tabel-pengaduan" style="margin: 0 0 14px; font-size: 18px; font-weight: 700;">Formulir Pengaduan</h3>
+
             <table class="toolbar-pengaduan">
                 <tr>
-                    <td style="padding-right: 5px"><button type="button" class="btn btn-success btn-block" data-toggle="modal" data-target="#newpengaduan">Formulir Pengaduan</button></td>
+                    <td style="padding-right: 5px"><button type="button" class="btn btn-success btn-block" data-toggle="modal" data-target="#newpengaduan"><i class="fa fa-pencil"></i> Buat Pengaduan</button></td>
                     <td style="width: 20%; padding-right: 5px">
                         <select class="form-control select2" id="caristatus" name="caristatus">
                             <option value="">Semua Status</option>
@@ -561,7 +563,7 @@
                 const pengaduanList = document.getElementById('pengaduan-list');
                 pengaduanList.innerHTML = '';
                 if (!dataPengaduan.data.length) {
-                    pengaduanList.innerHTML = `<div class="keadaan-kosong" role="status"><i class="fa fa-inbox" aria-hidden="true"></i><p>Belum ada pengaduan warga yang ditampilkan.</p><p class="kecil">Sampaikan aspirasi atau keluhan melalui tombol Buat Pengaduan.</p></div>`
+                    pengaduanList.innerHTML = `<div class="keadaan-kosong" role="status"><i class="fa fa-inbox" aria-hidden="true"></i><p>Belum ada pengaduan warga yang ditampilkan.</p><p class="kecil">Sampaikan aspirasi atau keluhan melalui tombol Buat Pengaduan.</p><button type="button" class="btn btn-success" data-toggle="modal" data-target="#newpengaduan"><i class="fa fa-pencil"></i> Buat Pengaduan</button></div>`
                     $('#pagination-container').hide();
                     return
                 }

@@ -99,5 +99,51 @@
         "readonly": false,
         "link": true,
         "group": "Pengaduan"
+    },
+    {
+        "judul": "Helpdesk WhatsApp Aktif",
+        "key": "helpdesk_aktif",
+        "value": "1",
+        "type": "select",
+        "keterangan": "Tampilkan tombol bantuan (popup helpdesk) yang menuju WhatsApp",
+        "options": {
+            "1": "Ya",
+            "0": "Tidak"
+        },
+        "attributes": {
+            "class": "select2"
+        },
+        "readonly": false,
+        "group": "Helpdesk"
+    },
+    {
+        "judul": "Nomor WhatsApp Helpdesk",
+        "key": "helpdesk_nomor",
+        "value": "",
+        "type": "input-text",
+        "keterangan": "Isi format 08xxxx atau 628xxxx. Jika dikosongkan, memakai nomor telepon desa dari data identitas desa.",
+        "options": null,
+        "readonly": false,
+        "group": "Helpdesk"
+    },
+    {
+        "judul": "Pesan Awal Helpdesk",
+        "key": "helpdesk_pesan",
+        "value": "Halo Admin Desa Sukasetia, saya ingin bertanya mengenai layanan desa.",
+        "type": "input-text",
+        "keterangan": "Teks yang otomatis terisi saat warga membuka WhatsApp",
+        "options": null,
+        "readonly": false,
+        "group": "Helpdesk"
+    },
+    {
+        "judul": "Jam Layanan Helpdesk",
+        "key": "helpdesk_jam",
+        "value": "Senin - Jumat, 08.00 - 15.00 WIB",
+        "type": "input-text",
+        "keterangan": "Ditampilkan di popup helpdesk",
+        "options": null,
+        "readonly": false,
+        "group": "Helpdesk"
     }
 ]

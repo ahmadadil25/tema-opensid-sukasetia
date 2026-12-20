@@ -1,0 +1,42 @@
+/* Desa Sukasetia - helpdesk WhatsApp (popup). Hapus link di commons/meta.blade.php untuk menonaktifkan tampilannya. */
+.helpdesk { position: fixed; right: 20px; bottom: 20px; z-index: 1500; font-family: inherit; }
+.helpdesk-fab {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border: 0; border-radius: 999px;
+    background: #0F9D76; color: #fff; font-weight: 600; font-size: 14px; cursor: pointer;
+    box-shadow: 0 10px 26px -8px rgba(8, 40, 30, .55); transition: transform .15s, background .15s;
+}
+.helpdesk-fab:hover { background: #0B8363; transform: translateY(-2px); }
+.helpdesk-fab i { font-size: 20px; }
+.helpdesk-popup {
+    position: absolute; right: 0; bottom: 60px; width: 300px; max-width: calc(100vw - 40px);
+    background: #fff; color: #1b2a25; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 20px 44px -12px rgba(8, 40, 30, .45);
+    opacity: 0; visibility: hidden; transform: translateY(10px) scale(.98); transform-origin: bottom right;
+    transition: opacity .18s, transform .18s, visibility .18s;
+}
+.helpdesk.terbuka .helpdesk-popup { opacity: 1; visibility: visible; transform: none; }
+.helpdesk-kepala {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 16px 18px;
+    background: linear-gradient(135deg, #04291f 0%, #0b4d38 55%, #0f7a58 100%); color: #fff;
+}
+.helpdesk-kepala strong { display: block; font-size: 16px; }
+.helpdesk-kepala span { font-size: 12px; opacity: .8; }
+.helpdesk-tutup { background: transparent; border: 0; color: #fff; font-size: 16px; cursor: pointer; opacity: .8; }
+.helpdesk-tutup:hover { opacity: 1; }
+.helpdesk-isi { padding: 16px 18px 18px; }
+.helpdesk-isi p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; }
+.helpdesk-jam { color: #5b6b65; font-size: 12.5px !important; }
+.helpdesk-wa {
+    display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 14px; border-radius: 12px;
+    background: #25D366; color: #fff !important; font-weight: 700; text-decoration: none !important;
+}
+.helpdesk-wa:hover { background: #1fb85a; }
+.helpdesk-wa i { font-size: 18px; }
+.helpdesk-alt { display: block; margin-top: 10px; text-align: center; font-size: 12.5px; color: #0B7A5A !important; }
+html[data-tema="gelap"] .helpdesk-popup { background: var(--color-surface, #16201c); color: #e6efeb; }
+html[data-tema="gelap"] .helpdesk-jam { color: #9db1a9; }
+@media (max-width: 575px) {
+    .helpdesk { right: 14px; bottom: 14px; }
+    .helpdesk-fab span { display: none; }
+    .helpdesk-fab { padding: 14px; }
+}

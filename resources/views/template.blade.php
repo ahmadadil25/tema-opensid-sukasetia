@@ -55,6 +55,7 @@
         @include('theme::partials.footer_top')
         @include('theme::partials.footer_bottom')
     </footer>
+    @include('theme::partials.helpdesk')
     @include('theme::commons.meta_footer')
     <script type="text/javascript">
         function formatRupiah(angka, prefix = 'Rp ') {
