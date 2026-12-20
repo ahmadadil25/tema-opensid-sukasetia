@@ -71,3 +71,43 @@ body .bar-atas .navbar-nav > li.menu-statistik { display: none; }
     body.tanpa-hero .bar-atas .navbar-toggle { border-color: rgba(255, 255, 255, .4) !important; background: transparent !important; }
     body.tanpa-hero .bar-atas .navbar-toggle .icon-bar { background: #fff !important; }
 }
+
+/* ---------- Struktur organisasi (mengikuti contoh bagan) ---------- */
+.sotk-halaman { --sotk-gelap: #1b3a2f; --sotk-garis: #86a899; --sotk-hijau: #1f6b4f; --sotk-jarak: 24px; }
+html[data-tema="gelap"] .sotk-halaman { --sotk-gelap: #0f2a20; --sotk-hijau: #5CC9A0; }
+.sotk-eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sotk-hijau); }
+.sotk-eyebrow span { margin: 0 6px; }
+.sotk-judul { margin: 0 0 8px !important; font-size: clamp(26px, 3.6vw, 42px) !important; font-weight: 800; letter-spacing: -.03em; }
+.sotk-subjudul { margin: 0 0 22px; padding-bottom: 14px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted); }
+.sotk-puncak { display: flex; justify-content: center; position: relative; padding-bottom: 20px; }
+.sotk-puncak::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 2px; height: 20px; margin-left: -1px; background: var(--sotk-garis); }
+.sotk-kades { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 312px; max-width: 100%; padding: 16px 20px 18px; border-radius: 14px; background: var(--sotk-gelap); color: #fff; text-align: center; }
+.sotk-kades b { font-size: 24px; font-weight: 700; line-height: 1.2; color: #fff; }
+.sotk-label { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #a9d8c4; }
+.sotk-foto-besar { width: 70px; height: 70px; border-radius: 8px; object-fit: cover; object-position: top; background: rgba(255, 255, 255, .12); display: grid; place-items: center; font-size: 30px; }
+.sotk-kolom-grid { display: grid; grid-template-columns: 1.05fr 1fr 1.3fr; gap: var(--sotk-jarak); align-items: start; padding-top: 20px; }
+.sotk-kolom { position: relative; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); }
+.sotk-kolom::after { content: ""; position: absolute; top: -20px; left: 50%; width: 2px; height: 20px; margin-left: -1px; background: var(--sotk-garis); }
+.sotk-kolom::before { content: ""; position: absolute; top: -20px; left: calc(var(--sotk-jarak) / -2); right: calc(var(--sotk-jarak) / -2); height: 2px; background: var(--sotk-garis); }
+.sotk-kolom:first-child::before { left: 50%; }
+.sotk-kolom:last-child::before { right: 50%; }
+.sotk-kolom header { padding: 14px 16px; border-radius: 13px 13px 0 0; background: var(--color-accent-soft); }
+.sotk-kolom header h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 17px; font-weight: 700; color: var(--color-text); }
+.sotk-kolom header p { margin: 4px 0 0; font-size: 12.5px; color: var(--color-text-muted); }
+.sotk-no { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--sotk-gelap); color: #fff; font-size: 11px; font-weight: 700; }
+.sotk-isi { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+.sotk-isi.sotk-dua { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sotk-kartu { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); }
+.sotk-kartu.sotk-utama { background: var(--color-accent-soft); }
+.sotk-kartu.sotk-anak { position: relative; margin-left: 28px; }
+.sotk-kartu.sotk-anak::before { content: ""; position: absolute; left: -22px; top: -14px; width: 12px; height: 34px; border-left: 2px solid var(--sotk-garis); border-bottom: 2px solid var(--sotk-garis); }
+.sotk-foto { flex: none; width: 50px; height: 50px; border-radius: 10px; object-fit: cover; object-position: top; background: var(--color-accent-soft); display: grid; place-items: center; color: var(--sotk-hijau); font-size: 22px; }
+.sotk-teks { min-width: 0; }
+.sotk-teks small { display: block; font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--sotk-hijau); }
+.sotk-teks b { display: block; margin-top: 2px; font-size: 15.5px; font-weight: 600; line-height: 1.3; color: var(--color-text); }
+@media (max-width: 991px) {
+    .sotk-kolom-grid { grid-template-columns: 1fr; padding-top: 20px; }
+    .sotk-kolom::before, .sotk-kolom::after { display: none; }
+    .sotk-puncak::after { display: none; }
+}
+@media (max-width: 560px) { .sotk-isi.sotk-dua { grid-template-columns: 1fr; } .sotk-kades b { font-size: 21px; } }
