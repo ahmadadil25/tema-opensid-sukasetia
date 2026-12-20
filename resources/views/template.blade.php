@@ -222,28 +222,38 @@
         })();
     </script>
     <script>
-        // Rapikan tabel di isi artikel: bila semua sel data tersimpan dalam satu
-        // baris panjang (hasil tempel dari editor), pecah per jumlah kolom header,
-        // lalu bungkus agar bisa digeser di dalam kolom, bukan menimpa sidebar.
+        // Rapikan tabel di isi artikel: bila header dan semua sel data tersimpan
+        // dalam satu baris panjang (hasil tempel dari editor), jumlah kolom dibaca
+        // dari sel sebelum angka pertama (mis. No., Dusun, ... lalu "1"), lalu baris
+        // dipecah per jumlah kolom itu. Tabel dibungkus agar bisa digeser.
         (function () {
+            function jumlahKolom(sel) {
+                for (var i = 0; i < sel.length; i++) {
+                    if (/^\d+$/.test(sel[i].textContent.replace(/\s+/g, ''))) return i >= 2 ? i : 0;
+                }
+                return 0;
+            }
             document.querySelectorAll('.isi-artikel table').forEach(function (tabel) {
                 try {
-                    var baris = Array.prototype.slice.call(tabel.rows);
-                    if (baris.length < 2) return;
-                    var kolom = baris[0].cells.length;
-                    if (kolom < 2) return;
-                    for (var i = 1; i < baris.length; i++) {
-                        var tr = baris[i];
+                    var kolom = 0;
+                    Array.prototype.slice.call(tabel.rows).forEach(function (tr) {
                         var sel = Array.prototype.slice.call(tr.cells);
-                        var ada = sel.some(function (c) { return c.colSpan > 1; });
-                        if (ada || sel.length <= kolom || sel.length % kolom !== 0) continue;
+                        if (sel.some(function (c) { return c.colSpan > 1; })) return;
+                        if (!kolom) {
+                            var th = 0;
+                            while (th < sel.length && sel[th].tagName === 'TH') th++;
+                            kolom = th >= 2 && th < sel.length ? th : jumlahKolom(sel);
+                        }
+                        if (!kolom || sel.length <= kolom || sel.length % kolom !== 0) return;
+                        var induk = tr.parentNode;
+                        var acuan = tr;
                         for (var j = kolom; j < sel.length; j += kolom) {
                             var baru = document.createElement('tr');
                             sel.slice(j, j + kolom).forEach(function (c) { baru.appendChild(c); });
-                            tr.parentNode.insertBefore(baru, tr.nextSibling ? tr.nextSibling : null);
-                            tr = baru;
+                            induk.insertBefore(baru, acuan.nextSibling);
+                            acuan = baru;
                         }
-                    }
+                    });
                 } catch (e) {}
                 if (!tabel.parentNode.classList.contains('tabel-gulir')) {
                     var bungkus = document.createElement('div');
