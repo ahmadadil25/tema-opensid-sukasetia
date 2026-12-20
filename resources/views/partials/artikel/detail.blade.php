@@ -23,6 +23,7 @@
                     'tautan-instansi-terkait',
                     'nomor-darurat',
                     'kebijakan-privasi',
+                    'pendaftaran-layanan-mandiri',
                 ];
                 $halaman_statis = ($single_artikel['tipe'] ?? '') === 'statis'
                     || in_array($single_artikel['slug'] ?? '', $slug_statis, true);
@@ -32,6 +33,15 @@
                     <h2> <span class="bold_line"><span></span></span> <span class="solid_line"></span> <span class="title_text">Artikel</span> </h2>
                 </div>
             @endunless
+            @if (($single_artikel['slug'] ?? '') === 'pendaftaran-layanan-mandiri')
+                {{-- Halaman tersendiri Pendaftaran Layanan Mandiri (keputusan
+                     Ahmad 19 Des 2026): artikel statis ini hanya wadah alamat,
+                     isinya dirender dinamis oleh tema dari database dan
+                     pengaturan, jadi isi artikelnya tidak ditampilkan dan
+                     tidak perlu diubah manual. --}}
+                @include('theme::partials.pendaftaran-mandiri', ['halaman_tersendiri' => true])
+            </div>
+            @else
             <div id="printableArea">
                 <h1 class="catg_titile judul-artikel">{{ $single_artikel['judul'] }}</h1>
                 <div class="post_commentbox metadata-artikel">
@@ -191,6 +201,7 @@
         </div>
 
         @include('theme::partials.artikel.comment')
+            @endif
     @else
         @include('theme::commons.not_found')
     @endif

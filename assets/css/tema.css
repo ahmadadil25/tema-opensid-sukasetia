@@ -774,14 +774,18 @@ body.tanpa-hero #konten { padding-top: var(--space-section) !important; }
 .judul-berita { margin-bottom: var(--space-5); }
 .judul-berita h2, .lokasi-kantor .single_bottom_rightbar > h2, .agenda-kegiatan .single_bottom_rightbar > h2 { color: var(--color-text) !important; font-size: var(--font-size-xl) !important; font-weight: 700; line-height: 1.2; }
 .single_category .title_text { color: var(--color-text) !important; font-size: var(--font-size-xl) !important; font-weight: 700; letter-spacing: 0; }
-.artikel-item h3, .ringkas-beranda .artikel-item h3, .agenda-body h4, .card-pemerintah b, .kartu-atas h3, .kartu-cuaca h3 { color: var(--color-text) !important; font-size: var(--font-size-lg) !important; font-weight: 700; line-height: 1.3; }
+.artikel-item h3, .ringkas-beranda .artikel-item h3, .agenda-body h4, .kartu-atas h3, .kartu-cuaca h3 { color: var(--color-text) !important; font-size: var(--font-size-lg) !important; font-weight: 700; line-height: 1.3; }
 body, .single_page_content, .single_page_content p, .single_page_content li, .single_page_content td, .single_page_content th { font-size: var(--font-size-base) !important; line-height: var(--line-height-body) !important; }
 body :is(small, .small, [class*="meta"], .meta_date, .post_commentbox, .subjudul-bagian, .date-badge .year, .catatan-kartu, .item-cuaca span, .item-cuaca em, .ringkasan-cuaca span, .agenda-meta-row, .pagination_area, #pagination-info, .hero-tagline, .help-block, .single_bottom_rightbar td, .single_bottom_rightbar th, .footer_bottom, .info-box-text, .progress-description) { color: var(--color-text-muted) !important; font-size: var(--font-size-xs) !important; }
 .artikel-item .foto { width: 180px; height: auto; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius) !important; background: var(--color-bg-subtle); }
 .artikel-item .foto img, .ringkas-beranda .artikel-item .foto img, .card-pemerintah .image-pemerintah, #pemerintah-list .image-pemerintah, #galeri-list .galeri-kartu img { width: 100% !important; height: 100% !important; aspect-ratio: 4 / 3; object-fit: cover !important; object-position: center top !important; border-radius: var(--radius-sm) !important; }
 .ringkas-beranda .artikel-item:first-child .foto { width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; }
-.card-pemerintah .image-pemerintah, #pemerintah-list .image-pemerintah { height: auto !important; aspect-ratio: 4 / 3 !important; }
-.daftar-aparatur img { width: 72px !important; height: 54px !important; aspect-ratio: 4 / 3; object-fit: cover !important; object-position: center top !important; border-radius: var(--radius-sm) !important; }
+/* Foto resmi perangkat potret 3:4; tampil utuh, jangan dipotong landscape. */
+.card-pemerintah .image-pemerintah, #pemerintah-list .image-pemerintah { height: auto !important; aspect-ratio: 3 / 4 !important; object-fit: cover !important; object-position: center top !important; }
+/* Hierarki teks kartu perangkat: nama menonjol, jabatan lebih kecil dan redup. */
+.card-pemerintah .nama-perangkat { display: block; color: var(--color-text) !important; font-size: 18px !important; font-weight: 700; line-height: 1.3; }
+.card-pemerintah .jabatan-perangkat { display: block; margin-top: 6px; color: var(--color-text-muted) !important; font-size: var(--font-size-sm) !important; font-weight: 500; line-height: 1.4; }
+.daftar-aparatur img { width: 54px !important; height: 72px !important; aspect-ratio: 3 / 4; object-fit: cover !important; object-position: center top !important; border-radius: var(--radius-sm) !important; }
 .sotk-kartu img { object-fit: cover; object-position: center top; }
 
 /* Neutralize gradients and fixed theme hues from modern/minimal/custom CSS. */
@@ -941,4 +945,278 @@ html[data-tema="terang"] .kartu-berita .foto {
 html.alat-animasi, html.alat-animasi body { overflow-anchor: none; }
 @media (prefers-reduced-motion: reduce) {
     .bar-alat.alat-masuk { animation: none; }
+}
+
+/* Statistik & Transparansi Desa (beranda): rekap agregat resmi +
+   keterangan data rincian/APBDes belum tersedia. Kelas sengaja bukan
+   .blok-statistik agar tidak kena guard preview lama. */
+.statistik-desa { margin: 48px 0 8px; scroll-margin-top: 120px; }
+.statistik-desa > h2 { font-size: 26px; font-weight: 700; line-height: 1.2; margin: 0 0 6px; color: var(--judul); letter-spacing: -.02em; }
+.statistik-desa-sub { color: var(--redup); line-height: 1.55; margin: 0 0 20px; }
+.grid-angka-desa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.kartu-angka-desa { background: var(--perm); border: 1px solid var(--garis); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.angka-desa { font-size: 30px; font-weight: 700; color: var(--aksen-teks, var(--color-accent)); line-height: 1.15; letter-spacing: -.02em; white-space: nowrap; }
+.label-angka-desa { font-weight: 600; line-height: 1.35; color: var(--judul); }
+.rinci-angka-desa { font-size: 13px; line-height: 1.5; color: var(--redup); margin-top: auto; padding-top: 4px; overflow-wrap: break-word; }
+.grid-belum-tersedia { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.grid-belum-tersedia > :only-child { grid-column: 1 / -1; }
+.kartu-belum-tersedia { background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); border-radius: 16px; padding: 18px; }
+.kartu-belum-tersedia.kartu-sudah-tersedia { background: var(--perm); border-color: var(--garis); }
+.kartu-belum-tersedia h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.35; color: var(--judul); }
+.kartu-belum-tersedia h3 .fa { color: var(--aksen-teks, var(--color-accent)); margin-right: 6px; }
+.kartu-belum-tersedia p { margin: 0; line-height: 1.6; color: var(--teks); }
+/* Teks berjalan pelan info Statistik Penduduk & APBDes (keputusan
+   Ahmad 19 Des 2026): berhenti saat disentuh/difokuskan/dihover,
+   diam terbaca penuh bila pengurangan animasi aktif. Salinan kedua
+   hanya untuk loop mulus dan disembunyikan dari pembaca layar. */
+.teks-berjalan { overflow: hidden; white-space: nowrap; max-width: 100%; }
+.kartu-belum-tersedia { min-width: 0; }
+.teks-berjalan-rel { display: inline-flex; animation: teks-berjalan 30s linear infinite; will-change: transform; }
+.teks-berjalan-isi { padding-right: 3rem; }
+.teks-berjalan:hover .teks-berjalan-rel,
+.teks-berjalan:focus .teks-berjalan-rel,
+.teks-berjalan:focus-within .teks-berjalan-rel,
+.teks-berjalan:active .teks-berjalan-rel { animation-play-state: paused; }
+.teks-berjalan:focus-visible { outline: 2px solid var(--aksen-teks, var(--color-accent)); outline-offset: 2px; border-radius: 4px; }
+@keyframes teks-berjalan { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+    .teks-berjalan { white-space: normal; overflow: visible; }
+    .teks-berjalan-rel { display: block; animation: none; }
+    .teks-berjalan-isi { padding-right: 0; }
+    .teks-berjalan-isi[aria-hidden="true"] { display: none; }
+}
+.catatan-statistik-desa { color: var(--redup); font-size: 13.5px; line-height: 1.6; margin: 16px 0 0; }
+/* Enam pilihan Statistik Desa: kartu belum tersedia, beralih jadi tautan begitu data dan menu statistik aktif */
+.judul-pilihan-statistik { font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--judul); margin: 28px 0 12px; }
+.grid-pilihan-statistik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.kartu-pilihan-statistik { background: var(--perm); border: 1px solid var(--garis); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; min-width: 0; }
+.nama-pilihan-statistik { font-weight: 700; line-height: 1.35; color: var(--judul); }
+.nama-pilihan-statistik .fa { color: var(--aksen-teks, var(--color-accent)); margin-right: 6px; width: 16px; text-align: center; }
+.isi-pilihan-statistik { font-size: 13.5px; line-height: 1.55; color: var(--teks); overflow-wrap: break-word; }
+.sumber-pilihan-statistik { color: var(--redup); }
+a.kartu-pilihan-aktif { text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+a.kartu-pilihan-aktif:hover, a.kartu-pilihan-aktif:focus { border-color: var(--aksen-teks, var(--color-accent)); text-decoration: none; transform: translateY(-2px); }
+a.kartu-pilihan-aktif:focus-visible { outline: 2px solid var(--aksen-teks, var(--color-accent)); outline-offset: 2px; }
+.tautan-pilihan-statistik { font-size: 13px; font-weight: 600; color: var(--aksen-teks, var(--color-accent)); margin-top: auto; padding-top: 4px; }
+.lencana-belum-tersedia { font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--judul); background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); border-radius: 999px; padding: 2px 10px; margin-top: auto; }
+@media (max-width: 991px) {
+    .grid-angka-desa { grid-template-columns: repeat(2, 1fr); }
+    .grid-pilihan-statistik { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575px) {
+    .statistik-desa { margin-top: 36px; }
+    .statistik-desa > h2 { font-size: 23px; }
+    .statistik-desa-sub { margin-bottom: 16px; }
+    .grid-angka-desa, .grid-pilihan-statistik { gap: 12px; }
+    .kartu-angka-desa { padding: 14px; }
+    .angka-desa { font-size: 23px; }
+    .label-angka-desa { font-size: 14.5px; }
+    .rinci-angka-desa { font-size: 12.5px; }
+    .judul-pilihan-statistik { font-size: 18px; margin-top: 24px; }
+    .kartu-pilihan-statistik { padding: 14px; }
+    .nama-pilihan-statistik { font-size: 14.5px; }
+    .isi-pilihan-statistik { font-size: 13px; }
+    .grid-belum-tersedia { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    .kartu-belum-tersedia { padding: 16px; }
+    .kartu-belum-tersedia h3 { font-size: 16px; }
+}
+
+/* v6.26 - Header desktop muat semua menu termasuk Statistik dan Galeri */
+@media (min-width: 992px) {
+    .bar-dalam { flex-wrap: nowrap !important; }
+    .brand-nama { font-size: 13px !important; }
+    .brand-sub { font-size: 9.5px !important; }
+    .brand-link { margin-right: 8px; }
+    .brand-link img { width: 38px; height: 38px; }
+    .bar-menu .navbar-nav { flex-wrap: nowrap !important; }
+    .bar-menu .navbar-nav > li > a { padding-left: 7px !important; padding-right: 7px !important; font-size: 13px; white-space: nowrap; }
+    .bar-alat .pencarian, .bar-alat form { width: 104px !important; }
+    .bar-alat { gap: 8px; flex: none; }
+    .bar-alat .btn-aksen { padding-left: 10px; padding-right: 10px; font-size: 12.5px; }
+}
+@media (min-width: 992px) {
+    .bar-atas .container, .bar-dalam { max-width: 1340px !important; width: 100%; }
+    .brand-link { flex: none !important; }
+    .bar-menu { flex: 1 1 auto; min-width: 0; }
+}
+@media (min-width: 992px) {
+    .bar-menu .navbar-nav { display: flex !important; align-items: center; }
+    .bar-menu .navbar-nav > li { float: none !important; flex: none; }
+    .brand-sub { overflow: visible !important; text-overflow: clip !important; }
+}
+@media (min-width: 992px) {
+    .bar-alat .pencarian, .bar-alat form { width: 86px !important; }
+    .brand-nama { font-size: 12.5px !important; }
+    .bar-menu .navbar-nav > li > a { padding-left: 6px !important; padding-right: 6px !important; }
+}
+@media (min-width: 992px) { .bar-atas .container, .bar-dalam { max-width: 1460px !important; } }
+@media (min-width: 992px) and (max-width: 1499px) {
+    .brand-nama { font-size: 11.5px !important; }
+    .brand-sub { font-size: 8.5px !important; }
+    .brand-link img { width: 32px; height: 32px; }
+    .bar-menu .navbar-nav > li > a { font-size: 12px; padding-left: 5px !important; padding-right: 5px !important; }
+    .bar-alat .pencarian, .bar-alat form { width: 74px !important; }
+    .bar-alat .btn-aksen { font-size: 11.5px; padding-left: 8px; padding-right: 8px; }
+}
+
+/* Halaman statistik & wilayah: judul terbaca, grafik dan tabel rapi HP/desktop */
+.halaman-statistik .single_page_area, .single_page_area.halaman-statistik { float: none; padding-bottom: 8px; }
+.halaman-statistik .post_titile, .single_page_area.halaman-statistik > h2.post_titile {
+    color: var(--judul) !important; font-size: clamp(24px, 3.4vw, 34px); font-weight: 700;
+    line-height: 1.25; letter-spacing: -.01em; margin: 8px 0 14px; padding: 0 0 14px;
+    border-left: 0; border-bottom: 1px solid var(--garis);
+}
+.halaman-statistik.box-header .post_titile { font-size: clamp(20px, 2.6vw, 26px); border-bottom: 0; padding-bottom: 0; margin-bottom: 4px; }
+.halaman-statistik .box-stats { margin: 4px 0 10px; }
+.halaman-statistik .box-stats .btn { margin: 0 0 6px 6px; border-radius: 8px; }
+.halaman-statistik #container { max-width: 100%; }
+.halaman-statistik .table-responsive { min-height: 0; border: 1px solid var(--garis); border-radius: 12px; overflow-x: auto; }
+.halaman-statistik table.table { margin-bottom: 0; font-size: 14px; }
+.halaman-statistik table.table th, .halaman-statistik table.table td {
+    border-color: var(--garis) !important; padding: 9px 12px; vertical-align: middle; color: var(--teks);
+}
+.halaman-statistik table.table thead th { background: var(--perm-2); color: var(--judul); font-weight: 700; }
+.halaman-statistik .diperbarui-statistik { color: var(--redup); font-size: 13px; margin: 12px 2px 10px; }
+.halaman-statistik .uibutton {
+    background: var(--perm); color: var(--judul); border: 1px solid var(--garis-kuat);
+    border-radius: 8px; padding: 7px 14px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.halaman-statistik .uibutton:hover { border-color: var(--color-accent); color: var(--color-accent); }
+@media (max-width: 767px) {
+    .halaman-statistik .post_titile, .single_page_area.halaman-statistik > h2.post_titile { font-size: 24px; }
+    .halaman-statistik .box-stats { text-align: left !important; }
+    .halaman-statistik .box-stats .btn { margin: 0 6px 6px 0; }
+    /* HP: tampilkan Kelompok + Jumlah saja, rincian L/P tetap di desktop */
+    .halaman-statistik #table-statistik thead tr:first-child th:nth-child(1),
+    .halaman-statistik #table-statistik thead tr:first-child th:nth-child(4),
+    .halaman-statistik #table-statistik thead tr:first-child th:nth-child(5),
+    .halaman-statistik #table-statistik thead tr:nth-child(2) th:nth-child(3),
+    .halaman-statistik #table-statistik thead tr:nth-child(2) th:nth-child(4),
+    .halaman-statistik #table-statistik thead tr:nth-child(2) th:nth-child(5),
+    .halaman-statistik #table-statistik thead tr:nth-child(2) th:nth-child(6),
+    .halaman-statistik #table-statistik tbody td:nth-child(1),
+    .halaman-statistik #table-statistik tbody td:nth-child(5),
+    .halaman-statistik #table-statistik tbody td:nth-child(6),
+    .halaman-statistik #table-statistik tbody td:nth-child(7),
+    .halaman-statistik #table-statistik tbody td:nth-child(8) { display: none; }
+    .halaman-statistik #table-statistik { table-layout: fixed; width: 100%; }
+    .halaman-statistik #table-statistik td:nth-child(2) { word-break: break-word; overflow-wrap: anywhere; white-space: normal; width: 58%; }
+    .halaman-statistik #table-statistik td.angka { white-space: nowrap; }
+    .halaman-statistik table.table { font-size: 13.5px; }
+    .halaman-statistik table.table th, .halaman-statistik table.table td { padding: 8px 10px; }
+    .halaman-wilayah table.table { font-size: 13px; }
+}
+
+/* Transparansi APBDes footer: judul tidak bertumpuk, persen terbaca */
+#transparansi-footer h2 { font-size: clamp(21px, 2.6vw, 28px); font-weight: 700; line-height: 1.3; color: var(--judul); margin: 18px 0 10px; }
+#transparansi-footer h4 { font-size: 15px; font-weight: 600; color: var(--redup); margin: 10px 0; }
+#transparansi-footer .progress-group { margin-bottom: 16px; color: var(--teks); line-height: 1.5; }
+#transparansi-footer .progress {
+    height: 20px; border-radius: 999px; margin-top: 6px; overflow: hidden;
+    background: var(--color-accent-soft, rgba(61,184,139,.18)) !important; box-shadow: none;
+}
+#transparansi-footer .progress-bar {
+    background: var(--color-accent) !important; border-radius: 999px; position: relative;
+    min-width: 52px; box-shadow: none;
+}
+#transparansi-footer .progress-bar span {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    font-size: 11.5px; font-weight: 700; color: var(--color-on-accent, #fff); white-space: nowrap;
+}
+
+/* APBDes di beranda, dalam bagian Statistik & Transparansi Desa */
+.apbdes-beranda { margin-top: 16px; }
+.apbdes-beranda.kartu-sudah-tersedia { background: var(--perm); border: 1px solid var(--garis); border-radius: 16px; padding: 18px; }
+.apbdes-beranda > h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.35; color: var(--judul); }
+.apbdes-beranda > h3 .fa { color: var(--aksen-teks, var(--color-accent)); margin-right: 6px; }
+.apbdes-beranda .apbdes-sub { color: var(--redup); line-height: 1.6; margin: 0 0 4px; }
+.grid-apbdes-kelompok { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.apbdes-beranda .apbdes-kelompok { margin: 14px 0 0; min-width: 0; }
+.apbdes-beranda .apbdes-kelompok h4 {
+    font-size: 15.5px; font-weight: 700; line-height: 1.35; color: var(--judul);
+    margin: 0 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--garis);
+}
+@media (max-width: 991px) { .grid-apbdes-kelompok { grid-template-columns: 1fr; gap: 4px; } }
+@media (max-width: 575px) {
+    .apbdes-beranda { margin-top: 12px; }
+    .apbdes-beranda.kartu-sudah-tersedia { padding: 16px; }
+    .apbdes-beranda > h3 { font-size: 16px; }
+}
+.apbdes-beranda .apbdes-realisasi-anggaran { color: var(--redup); font-weight: 600; margin: 10px 0 16px; }
+.apbdes-beranda .progress-group { margin-bottom: 16px; color: var(--teks); line-height: 1.5; }
+.apbdes-beranda .progress {
+    height: 20px; border-radius: 999px; margin-top: 6px; overflow: hidden;
+    background: var(--color-accent-soft, rgba(61,184,139,.18)); box-shadow: none;
+}
+.apbdes-beranda .progress-bar {
+    background: var(--color-accent) !important; border-radius: 999px; position: relative;
+    min-width: 52px; box-shadow: none; height: 100%;
+}
+.apbdes-beranda .progress-bar span {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    font-size: 11.5px; font-weight: 700; color: var(--color-on-accent, #fff); white-space: nowrap;
+}
+.apbdes-beranda .apbdes-catatan { color: var(--redup); font-size: 13.5px; line-height: 1.6; margin-top: 20px; }
+.apbdes-beranda .apbdes-kosong p { color: var(--teks); line-height: 1.65; }
+.apbdes-beranda .progress-bar span,
+#transparansi-footer .progress-bar span { color: var(--color-on-accent) !important; }
+
+/* Header desktop 992-1399px: menu Statistik+Galeri, pencarian, dan tombol tema harus muat tanpa tertutup. */
+@media (min-width: 992px) and (max-width: 1399px) {
+    .bar-dalam { gap: 10px; }
+    .bar-atas .brand-link { gap: 8px; margin-right: 4px; }
+    .bar-atas .brand-nama { max-width: 218px; font-size: 14.5px !important; }
+    .bar-atas .brand-sub { max-width: 218px; }
+    body .bar-atas .navbar-default .navbar-nav > li > a { margin: 0 1px !important; padding: 20px 8px !important; font-size: 14px; }
+    .bar-alat { gap: 6px; }
+    .bar-alat .cari-form { width: 105px; }
+}
+
+/* Pendaftaran Layanan Mandiri (beranda): pintu masuk dinamis, tombol
+   hanya aktif bila data penduduk + notifikasi email/Telegram +
+   pengaturan pendaftaran lengkap. Bukan formulir, tanpa kolom isian. */
+.pendaftaran-mandiri { margin: 48px 0 8px; scroll-margin-top: 120px; }
+.pendaftaran-mandiri-halaman { margin: 8px 0 24px; }
+.pendaftaran-mandiri > h2 { font-size: 26px; font-weight: 700; line-height: 1.2; margin: 0 0 6px; color: var(--judul); letter-spacing: -.02em; }
+.pendaftaran-mandiri-sub { color: var(--redup); line-height: 1.55; margin: 0 0 20px; max-width: 760px; }
+.pendaftaran-mandiri-sub strong { color: var(--judul); }
+.kartu-pendaftaran-mandiri { background: var(--perm); border: 1px solid var(--garis); border-radius: 16px; padding: 20px; max-width: 760px; min-width: 0; }
+.kartu-pendaftaran-mandiri h3 { margin: 0 0 12px; font-size: 17px; font-weight: 700; line-height: 1.35; color: var(--judul); }
+.kartu-pendaftaran-mandiri h3 .fa { color: var(--aksen-teks, var(--color-accent)); margin-right: 6px; }
+.daftar-syarat-mandiri { list-style: none; margin: 0 0 18px; padding: 0; }
+.daftar-syarat-mandiri li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--garis); }
+.daftar-syarat-mandiri li:last-child { border-bottom: 0; }
+.nama-syarat-mandiri { line-height: 1.5; color: var(--teks); min-width: 0; }
+.lencana-syarat-siap { flex: none; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--aksen-teks, var(--color-accent)); background: var(--aksen-latar); border: 1px solid var(--garis-kuat); border-radius: 999px; padding: 2px 10px; }
+.daftar-syarat-mandiri .lencana-belum-tersedia { flex: none; margin-top: 0; }
+.tombol-daftar-mandiri { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 8px; font-size: 14.5px; font-weight: 600; line-height: 1.35; text-align: center; }
+.tombol-daftar-nonaktif { background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); color: var(--judul); cursor: not-allowed; }
+.catatan-daftar-mandiri { color: var(--redup); font-size: 13.5px; line-height: 1.6; margin: 14px 0 0; }
+@media (max-width: 575px) {
+    .pendaftaran-mandiri { margin-top: 36px; }
+    .pendaftaran-mandiri > h2 { font-size: 23px; }
+    .kartu-pendaftaran-mandiri { padding: 16px; }
+    .tombol-daftar-mandiri { display: flex; width: 100%; }
+}
+
+/* Tombol Login Admin di footer bawah (permintaan Ahmad 19 Des 2026):
+   jelas terlihat untuk perangkat desa, tidak mengganggu menu warga. */
+.footer_bottom_right { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px 10px; }
+/* Selektor ber-ID wajib: redesign.css dimuat sesudah tema.css dan aturan
+   #footer .footer_bottom a { color: var(--color-accent) !important } di sana
+   menimpa warna tombol ini sehingga ikon gembok dan teksnya sewarna latar
+   tombol (laporan Ahmad 19 Des 2026 malam, ikon tidak terlihat). */
+#footer .footer_bottom a.tombol-login-admin { box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--aksen); background: var(--aksen); color: var(--color-on-accent) !important; font-size: 13.5px; font-weight: 600; line-height: 1.2; text-decoration: none !important; transition: background .15s, border-color .15s; }
+#footer .footer_bottom a.tombol-login-admin .fa { color: var(--color-on-accent) !important; font-family: FontAwesome; line-height: 1; }
+#footer .footer_bottom a.tombol-login-admin:hover, #footer .footer_bottom a.tombol-login-admin:focus, #footer .footer_bottom a.tombol-login-admin:active { background: var(--aksen-tua); border-color: var(--aksen-tua); color: var(--color-on-accent) !important; }
+#footer .footer_bottom a.tombol-login-admin:focus-visible { outline: 3px solid var(--aksen); outline-offset: 2px; }
+@media (max-width: 767px) {
+    .footer_bottom_right { justify-content: center; text-align: center; }
+}
+
+/* Audit desktop 19 Des 2026: subjudul brand terpotong ("Prov. Jawa Bar...")
+   di lebar 992-1499 karena nowrap + max-width 220px. Bungkus dua baris
+   supaya terbaca penuh tanpa menggeser menu. */
+@media (min-width: 992px) and (max-width: 1499px) {
+    .bar-atas .brand-sub { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; max-width: 190px; line-height: 1.3; }
 }

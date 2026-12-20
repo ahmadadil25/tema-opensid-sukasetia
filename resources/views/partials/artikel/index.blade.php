@@ -10,6 +10,19 @@
 @section('hero')
     @php
         $beranda = empty($judul_kategori) && empty($cari);
+        // Halaman tersendiri Pendaftaran Layanan Mandiri (keputusan Ahmad
+        // 19 Des 2026): alamatnya dicari dari slug artikel statis wadahnya,
+        // jadi tautan ini mengikuti tanggal wadah itu dibuat dan tetap
+        // benar sesudah pindah hosting. Wadah belum ada = tautan disembunyikan,
+        // bukan menaut ke alamat mentok.
+        $url_pendaftaran_mandiri = null;
+        try {
+            $wadah_pendaftaran = \App\Models\Artikel::where('slug', 'pendaftaran-layanan-mandiri')
+                ->where('enabled', 1)->first();
+            $url_pendaftaran_mandiri = $wadah_pendaftaran?->url_slug;
+        } catch (\Throwable $e) {
+            $url_pendaftaran_mandiri = null;
+        }
         $nama_desa_lengkap = ucwords(setting('sebutan_desa')) . ' ' . $desa['nama_desa'];
         // Foto hero: foto pertama yang tersedia dari artikel bertanda slider. Kosong -> ilustrasi bawaan (tema.css).
         $hero_gambar = null;
@@ -33,6 +46,9 @@
                 <div class="hero-tombol">
                     @if ((bool) setting('layanan_mandiri'))
                         <a class="btn-aksen" href="{{ site_url('layanan-mandiri') }}">Layanan Mandiri <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                        @if ($url_pendaftaran_mandiri)
+                            <a class="tautan-hero" href="{{ $url_pendaftaran_mandiri }}">Belum punya akun? Pendaftaran Layanan Mandiri</a>
+                        @endif
                     @endif
                     <a class="tautan-hero" href="{{ site_url('artikel/2026/12/14/profil-desa-sukasetia') }}">Pelajari Selengkapnya</a>
                 </div>
@@ -91,9 +107,19 @@
                 </div>
             @endif
         </div>
-        @if ($artikel->count() > 0)
+        @php
+            // Halaman statis (Profil, Sejarah, Syarat Surat, dll.) bukan berita;
+            // jangan tampil di Berita Terbaru beranda. Pengecualian: Sambutan
+            // Kepala Desa memang ditampilkan di Berita & Kegiatan (keputusan
+            // Ahmad 19 Des 2026), jadi slug itu lolos saringan statis.
+            $daftar_artikel = $beranda
+                ? collect($artikel)->reject(fn ($p) => ($p['tipe'] ?? '') === 'statis'
+                    && ($p['slug'] ?? '') !== 'sambutan-kepala-desa')->take(4)
+                : $artikel;
+        @endphp
+        @if (collect($daftar_artikel)->count() > 0)
             <div class="daftar-artikel {{ $beranda ? 'ringkas-beranda' : '' }}">
-                @foreach ($beranda ? $artikel->take(4) : $artikel as $post)
+                @foreach ($daftar_artikel as $post)
                     @include('theme::partials.artikel.list', ['post' => $post])
                 @endforeach
             </div>

@@ -1,10 +1,8 @@
 @php defined('BASEPATH') || exit('No direct script access allowed'); @endphp
 
-@if (!is_null($transparansi))
-    @include('theme::partials.apbdesa-tema', $transparansi)
-@endif
-
-<!-- Blok Statistik Desa disembunyikan: modul statistik belum aktif (data penduduk per orang belum masuk), tautannya mentok di Menu Belum Aktif. Aktifkan lagi setelah data masuk. -->
+<!-- Grafik APBDes tampil di beranda dalam bagian Statistik &
+     Transparansi Desa (keputusan Ahmad 19 Des 2026), bukan di footer
+     dan bukan halaman artikel statis. -->
 
 <div class="footer_top">
     <div class="container">

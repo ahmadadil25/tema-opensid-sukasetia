@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Dropdown menu header — panel dan item submenu
+   Desktop only (min-width: 992px); mobile tidak disentuh.
+   Semua warna memakai token tema.css; tanpa literal/gradien.
+   ========================================================================== */
+
+@media (min-width: 992px) {
+    .bar-atas .dropdown-menu {
+        position: absolute !important;
+        top: 100% !important;
+        left: auto !important;
+        right: auto !important;
+        margin-top: 8px !important;
+        margin-right: 0 !important;
+        margin-bottom: 0 !important;
+        margin-left: 0 !important;
+        min-width: 220px !important;
+        max-width: none !important;
+        padding: 6px !important;
+        background: var(--color-surface) !important;
+        border: 1px solid var(--color-border) !important;
+        border-radius: 10px !important;
+        box-shadow: var(--shadow-soft) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    /* Bridge hover 8px transparan: bukan panah, hanya menutup celah hover. */
+    .bar-atas .dropdown-menu::before {
+        content: "" !important;
+        display: block !important;
+        position: absolute !important;
+        top: -8px !important;
+        right: 0 !important;
+        left: 0 !important;
+        width: auto !important;
+        height: 8px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        pointer-events: none !important;
+    }
+
+    .bar-atas .dropdown-menu::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    .bar-atas .dropdown-menu > li > a {
+        position: relative !important;
+        display: flex !important;
+        align-items: center !important;
+        min-height: 40px !important;
+        padding: 0 14px !important;
+        color: var(--color-text) !important;
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 8px !important;
+        cursor: pointer !important;
+        transition: background-color 120ms linear !important;
+        text-decoration: none !important;
+    }
+
+    .bar-atas .dropdown-menu > li > a:hover,
+    .bar-atas .dropdown-menu > li > a:focus,
+    .bar-atas .dropdown-menu > li > a:focus-visible {
+        background: var(--color-accent-soft) !important;
+        color: var(--color-accent) !important;
+        border: 0 !important;
+        padding: 0 14px !important;
+        text-decoration: none !important;
+    }
+
+    .bar-atas .dropdown-menu > li > a:focus-visible {
+        outline: 2px solid var(--color-accent) !important;
+        outline-offset: 2px !important;
+    }
+
+    .bar-atas .dropdown-menu > li > a::before,
+    .bar-atas .dropdown-menu > li > a::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    .bar-atas .navbar-nav > li > a:focus-visible {
+        outline: 2px solid var(--color-accent) !important;
+        outline-offset: 2px !important;
+    }
+
+    .bar-atas .navbar-nav > li > a:hover,
+    .bar-atas .navbar-nav > li > a:focus,
+    .bar-atas .navbar-nav > li > a:focus-visible {
+        border-color: transparent !important;
+    }
+
+    .bar-atas .navbar-nav > li > a {
+        cursor: pointer !important;
+    }
+}
