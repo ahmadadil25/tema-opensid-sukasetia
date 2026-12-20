@@ -72,3 +72,7 @@ Tema Natra adalah bagian dari OpenSID (OpenDesa), berlisensi GPL v3.
 ## Tema Minimalis Gelap (minimal.css)
 
 `assets/css/minimal.css` dimuat setelah `modern.css`: hero tanpa kotak (judul besar kiri, penjelasan dan tombol kanan), menu berupa teks, artikel berupa daftar bergaris tipis, statistik dan artikel tanpa foto memakai ikon Font Awesome, border dikurangi. Untuk kembali ke gaya sebelumnya, hapus baris `minimal.css` di `commons/meta.blade.php`.
+
+## Layout v2 (layout-v2.css)
+
+`assets/css/layout-v2.css` dimuat paling akhir (setelah `redesign-font.css`) dan menyatukan layout seluruh halaman: header satu baris, kolom artikel + sidebar 320px (satu kolom di HP), kartu widget seragam, kartu agenda satu kolom di sidebar dan dua kolom di beranda, tabel, tombol, form, pagination, bagikan, dan footer tiga kolom. Semua warna memakai token `--color-*` sehingga mode gelap ikut. Untuk kembali ke layout lama, hapus baris `layout-v2.css` di `resources/views/commons/meta.blade.php`.
