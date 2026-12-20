@@ -91,7 +91,7 @@
 <link rel="stylesheet" href="{{ theme_asset('css/redesign.css') }}&amp;r=20261220d1">
 <link rel="stylesheet" href="{{ theme_asset('css/redesign-menu.css') }}&amp;r=20261220e1">
 <link rel="stylesheet" href="{{ theme_asset('css/redesign-font.css') }}&amp;r=20261221i">
-<link rel="stylesheet" href="{{ theme_asset('css/layout-v2.css') }}&amp;r=20261221a">
+<link rel="stylesheet" href="{{ theme_asset('css/layout-v2.css') }}&amp;r=20261221b">
 @if (theme_config('jam', true))
     <script type="text/javascript">
         window.setTimeout("renderDate()", 1);

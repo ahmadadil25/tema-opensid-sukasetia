@@ -246,6 +246,48 @@ body #footer .tombol-login-admin:hover { border-color: var(--color-accent); colo
 /* ---------- Tombol kembali ke atas ---------- */
 body .scrollToTop { border-radius: 50%; background: var(--color-accent); color: var(--color-on-accent); box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
 
+
+/* ---------- Halaman modul (pemerintahan, galeri, lapak, pengaduan, statistik) ---------- */
+/* Judul halaman seragam dengan judul artikel: huruf biasa, tanpa garis hias */
+body .single_category { margin: 0 0 24px; }
+body .single_category > h2 { margin: 0; padding: 0; border: 0; background: none; text-transform: none !important; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.18; font-weight: 700; letter-spacing: -.025em; color: var(--color-text); }
+body .single_category .bold_line, body .single_category .solid_line { display: none; }
+body .single_category .title_text { display: inline; padding: 0; background: none; text-transform: none !important; font-size: inherit; font-weight: inherit; letter-spacing: inherit; color: inherit; }
+body .single_category a { color: var(--color-accent); }
+body .single_category a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Panel .box bawaan: satu gaya kartu */
+body .box, body .box.box-primary { margin-bottom: 24px; border: 1px solid var(--l-garis); border-radius: var(--l-radius); background: var(--color-surface); box-shadow: none; }
+body .box > .box-body { padding: 20px; }
+body .alert { border-radius: var(--l-radius-kecil); }
+
+/* Statistik: rapatkan jarak dan buang tinggi minimum yang menyisakan ruang kosong */
+body .halaman-statistik .table-responsive { min-height: 0 !important; border: 0; }
+body .halaman-statistik .post_titile { margin: 0 0 16px; font-size: clamp(26px, 3vw, 34px); line-height: 1.2; letter-spacing: -.02em; }
+body .halaman-statistik.box-header { padding: 28px 0 8px; border: 0; }
+body .halaman-statistik.box-header .post_titile { font-size: 22px; }
+body .halaman-statistik .box-stats { margin: 0 0 20px; }
+body .halaman-statistik .btn-group-xs { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Lapak: kartu produk */
+body #produk-list .card { overflow: hidden; border: 1px solid var(--l-garis) !important; border-radius: var(--l-radius) !important; background: var(--color-surface); box-shadow: none; height: 100%; }
+body #produk-list .card-body { padding: 16px 18px 18px; }
+body #produk-list .card-body h4 { margin: 0 0 6px; font-size: 17px; line-height: 1.3; }
+body #produk-list .card-body h6 { margin: 0 0 12px; font-size: 14.5px; }
+body #produk-list .card-text { margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--color-text-muted); }
+body #produk-list .btn-group { display: inline-flex; gap: 8px; }
+body #produk-list .btn-group > .btn { float: none; border-radius: var(--l-radius-kecil) !important; margin: 0 !important; }
+body #produk-list .d-flex { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+body #form-cari { margin-bottom: 8px; }
+body #form-cari .form-control { display: inline-block; width: auto; min-width: 200px; margin: 0 4px 6px; vertical-align: middle; }
+
+/* Pemerintahan & galeri */
+body .card-pemerintah { border-radius: var(--l-radius) !important; }
+body .nama-perangkat { display: block; margin: 6px 0 2px; font-size: 15px; line-height: 1.3; }
+body .jabatan-perangkat { display: block; margin-bottom: 8px; font-size: 13px; color: var(--color-text-muted); }
+body .galeri-kartu { transition: border-color .15s; }
+body .galeri-kartu:hover { border-color: var(--color-accent); }
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1100px) {
     :root { --l-sidebar: 280px; --l-jarak: 32px; }
