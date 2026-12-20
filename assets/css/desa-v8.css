@@ -133,3 +133,13 @@ body .isi-artikel table tr:not(:first-child):nth-child(even) td { background: co
     body .bar-atas .bar-alat .cari-form > i::before { display: block; line-height: 1; }
     body .bar-atas .bar-alat .cari-form:focus-within > i { justify-content: flex-start; padding-left: 13px !important; }
 }
+
+/* ---------- Paksa model tabel normal di isi artikel (baris tidak boleh sejajar menyamping) ---------- */
+body .isi-artikel table { display: table !important; table-layout: auto !important; float: none !important; }
+body .isi-artikel table thead { display: table-header-group !important; }
+body .isi-artikel table tbody { display: table-row-group !important; }
+body .isi-artikel table tfoot { display: table-footer-group !important; }
+body .isi-artikel table tr { display: table-row !important; float: none !important; width: auto !important; }
+body .isi-artikel table th, body .isi-artikel table td { display: table-cell !important; float: none !important; }
+body .isi-artikel table td[colspan] { width: auto; text-align: left; white-space: normal; }
+body .isi-artikel table tr:last-child:has(td[colspan]) td { background: var(--color-accent-soft); }
