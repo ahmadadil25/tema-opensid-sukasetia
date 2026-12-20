@@ -2,6 +2,19 @@
 @php defined('THEME_VERSION') or define('THEME_VERSION', 'v2409.0.0') @endphp
 @php defined('FOTO_TIDAK_TERSEDIA') or define('FOTO_TIDAK_TERSEDIA', theme_config('foto_tidak_tersedia') ? base_url(theme_config('foto_tidak_tersedia')) : asset('images/404-image-not-found.jpg')) @endphp
 @php $desa_title =  ucwords(setting('sebutan_desa')) . ' '. $desa['nama_desa'] . ' '. ucwords(setting('sebutan_kecamatan')) . ' '. $desa['nama_kecamatan'] . ' '. ucwords(setting('sebutan_kabupaten')) . ' '. $desa['nama_kabupaten']; @endphp
+@php
+    /* Performa: asset peta/DataTables hanya dimuat di halaman yang memakainya.
+       Penanda: segmen pertama URL + widget peta aktif di sidebar. Segmen tak
+       dikenal tetap memuat keduanya (aman untuk halaman baru/inti). */
+    $segmen = trim((string) parse_url(current_url(), PHP_URL_PATH), '/');
+    $segmen = $segmen === '' ? '' : explode('/', $segmen)[0];
+    $widget_peta = collect($widgetAktif ?? [])->contains(fn ($w) => in_array($w['isi'] ?? '', ['peta_lokasi_kantor', 'peta_wilayah_desa'], true));
+    $tanpa_peta = ['pemerintah', 'galeri', 'pengaduan', 'sotk', 'sdgs', 'idm', 'kesehatan'];
+    $butuh_peta = $widget_peta || !in_array($segmen, $tanpa_peta, true);
+    $butuh_mapbox = $butuh_peta && trim((string) setting('mapbox_key')) !== '';
+    $tanpa_datatables = ['', 'artikel', 'pemerintah', 'galeri', 'pengaduan', 'sotk', 'peta', 'lapak', 'pembangunan', 'sdgs', 'idm', 'kesehatan', 'wilayah', 'dpt'];
+    $butuh_datatables = !in_array($segmen, $tanpa_datatables, true);
+@endphp
 
 <script>
     /* Mode terang sebagai default; preferensi valid di localStorage tetap diprioritaskan. */
@@ -42,11 +55,19 @@
 <link rel="stylesheet" href="{{ theme_asset('css/theme.min.css') }}">
 <link rel="stylesheet" href="{{ theme_asset('css/style.min.css') }}">
 <link rel='stylesheet' href="{{ asset('css/font-awesome.min.css') }}" />
+@if ($butuh_peta)
 <link rel="stylesheet" href="{{ asset('css/leaflet.css') }}" />
+@endif
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
+@if ($butuh_mapbox)
 <link rel="stylesheet" href="{{ asset('css/mapbox-gl.css') }}" />
+@endif
+@if ($butuh_peta)
 <link rel="stylesheet" href="{{ asset('css/peta.css') }}">
+@endif
+@if ($butuh_datatables)
 <link rel="stylesheet" href="{{ asset('bootstrap/css/dataTables.bootstrap.min.css') }}">
+@endif
 <link rel="stylesheet" href="{{ theme_asset('css/custom.css') }}">
 @stack('styles')
 @if (isset($single_artikel))
@@ -67,15 +88,25 @@
 <script language='javascript' src="{{ asset('front/js/jquery.cycle2.min.js') }}"></script>
 <script language='javascript' src="{{ asset('front/js/jquery.cycle2.carousel.js') }}"></script>
 <script src="{{ theme_asset('js/bootstrap.min.js') }}"></script>
+@if ($butuh_peta)
 <script src="{{ asset('js/leaflet.js') }}"></script>
+@endif
 <script src="{{ asset('front/js/layout.js') }}"></script>
 <script src="{{ asset('front/js/jquery.colorbox.js') }}"></script>
+@if ($butuh_peta)
 <script src="{{ asset('js/leaflet-providers.js') }}"></script>
+@endif
+@if ($butuh_mapbox)
 <script src="{{ asset('js/mapbox-gl.js') }}"></script>
 <script src="{{ asset('js/leaflet-mapbox-gl.js') }}"></script>
+@endif
+@if ($butuh_peta)
 <script src="{{ asset('js/peta.js') }}"></script>
+@endif
+@if ($butuh_datatables)
 <script src="{{ asset('bootstrap/js/jquery.dataTables.min.js') }}"></script>
 <script src="{{ asset('bootstrap/js/dataTables.bootstrap.min.js') }}"></script>
+@endif
 @include('core::admin.layouts.components.validasi_form', ['web_ui' => true])
 <script>
     var BASE_URL = '{{ base_url() }}';
@@ -83,19 +114,12 @@
     var setting = @json(setting());
     var config = @json(identitas());
 </script>
-<script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
 @include('theme::commons.style')
-<link rel="stylesheet" href="{{ theme_asset('css/modern.css') }}&amp;r=20261220y">
-<link rel="stylesheet" href="{{ theme_asset('css/minimal.css') }}&amp;r=20261220u">
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-400-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-600-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ theme_asset('css/tema.css') }}&amp;r=20261221h">
-<link rel="stylesheet" href="{{ theme_asset('css/redesign.css') }}&amp;r=20261220d1">
-<link rel="stylesheet" href="{{ theme_asset('css/redesign-menu.css') }}&amp;r=20261220e1">
-<link rel="stylesheet" href="{{ theme_asset('css/redesign-font.css') }}&amp;r=20261221i">
-<link rel="stylesheet" href="{{ theme_asset('css/layout-v2.css') }}&amp;r=20261221b">
-<link rel="stylesheet" href="{{ theme_asset('css/desa-v7.css') }}&amp;r=20261221v7">
-<link rel="stylesheet" href="{{ theme_asset('css/desa-v8.css') }}&amp;r=20261221v8">
+{{-- Bundel generate dari modern+minimal+tema+redesign+redesign-menu+redesign-font+layout-v2+desa-v7+desa-v8 (urutan sama); sumber tetap di file aslinya, regenerate bundel + naikkan r= bila sumber berubah. --}}
+<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261221p1">
 @if (theme_config('jam', true))
     <script type="text/javascript">
         window.setTimeout("renderDate()", 1);
