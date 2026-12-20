@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Desa Sukasetia - v8: navbar halaman dalam disamakan dengan beranda.
+   Dimuat setelah desa-v7.css. Hapus baris desa-v8.css di commons/meta.blade.php
+   untuk kembali ke header lama halaman dalam.
+   ========================================================================== */
+
+/* Menu "Statistik" tambahan disembunyikan di semua halaman (seperti beranda) */
+body .bar-atas .navbar-nav > li.menu-statistik { display: none; }
+
+@media (min-width: 992px) {
+    /* Pita header hijau gelap membulat, sama dengan kartu hero di beranda */
+    body.tanpa-hero .bar-atas {
+        position: relative !important; top: auto; width: calc(100% - 32px); max-width: none; margin: 16px auto 0;
+        border: 0 !important; border-radius: 28px; box-shadow: none !important; z-index: 60;
+        background: linear-gradient(135deg, #04291f 0%, #0b4d38 55%, #0f7a58 100%) !important;
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    }
+    body.tanpa-hero .bar-atas .bar-dalam { display: flex !important; align-items: center; gap: 24px; max-width: none !important; min-height: 84px; padding: 0 32px !important; }
+    body.tanpa-hero .bar-atas .brand-link { flex: none; color: #fff !important; }
+    body.tanpa-hero .bar-atas .brand-link img { width: 44px; height: 48px; }
+    body.tanpa-hero .bar-atas .brand-nama { font-size: 15px !important; font-weight: 800; letter-spacing: .03em; color: #fff !important; max-width: none; }
+    body.tanpa-hero .bar-atas .brand-sub { max-width: none !important; overflow: visible !important; white-space: nowrap !important; font-size: 12px !important; color: rgba(255, 255, 255, .72) !important; }
+    body.tanpa-hero .bar-atas .bar-menu { flex: 1; display: flex; justify-content: center; }
+
+    /* Pil menu kaca */
+    body.tanpa-hero .bar-atas .navbar-default {
+        float: none; margin: 0; min-height: 0; padding: 4px; border-radius: 999px !important;
+        background: rgba(255, 255, 255, .14) !important; border: 1px solid rgba(255, 255, 255, .3) !important;
+        backdrop-filter: blur(18px) saturate(1.5) !important; -webkit-backdrop-filter: blur(18px) saturate(1.5) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 10px 28px -14px rgba(0, 0, 0, .45) !important;
+    }
+    body.tanpa-hero .bar-atas .navbar-default .navbar-nav > li > a {
+        margin: 0 !important; padding: 8px 16px !important; border-radius: 10px !important; font-size: 14px !important; font-weight: 500;
+        color: #fff !important; background: transparent !important; border: 1px solid transparent !important;
+    }
+    body.tanpa-hero .bar-atas .navbar-default .navbar-nav > li > a::before,
+    body.tanpa-hero .bar-atas .navbar-default .navbar-nav > li > a::after { display: none !important; }
+    body.tanpa-hero .bar-atas .navbar-default .navbar-nav > li > a:hover { background: rgba(255, 255, 255, .1) !important; }
+    body.tanpa-hero .bar-atas .navbar-default .navbar-nav > li.active > a,
+    body.tanpa-hero .bar-atas .navbar-default .navbar-nav > li.open > a { background: rgba(255, 255, 255, .22) !important; border-color: rgba(255, 255, 255, .38) !important; font-weight: 600; }
+    body.tanpa-hero .bar-atas .navbar-nav > li > a .caret, body.tanpa-hero .bar-atas .navbar-nav > li > a > i,
+    body.tanpa-hero .bar-atas .navbar-nav > li > a > b, body.tanpa-hero .bar-atas .navbar-nav > li > a > .fa { display: none !important; }
+
+    /* Alat: ikon cari, saklar tema, tombol Layanan Mandiri */
+    body.tanpa-hero .bar-atas .bar-alat { display: flex; align-items: center; gap: 12px; flex: none; }
+    body.tanpa-hero .bar-atas .cari-form {
+        position: relative; width: 40px !important; min-width: 40px !important; max-width: 40px !important; height: 40px !important; padding: 0 !important;
+        overflow: hidden; border-radius: 999px; transition: width .25s;
+        border: 1px solid rgba(255, 255, 255, .45) !important; background: rgba(255, 255, 255, .78) !important;
+        backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    }
+    body.tanpa-hero .bar-atas .cari-form:focus-within { width: 240px !important; max-width: 240px !important; background: rgba(255, 255, 255, .96) !important; }
+    body.tanpa-hero .bar-atas .cari-form i { position: absolute; left: 0; top: 0; width: 40px; height: 40px; display: grid; place-items: center; color: #17332a; pointer-events: none; z-index: 1; }
+    body.tanpa-hero .bar-atas .cari-form .form-control { position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; padding: 0 14px 0 44px !important; border: 0 !important; background: transparent !important; color: #10261d !important; opacity: 0; cursor: pointer; box-shadow: none !important; }
+    body.tanpa-hero .bar-atas .cari-form:focus-within .form-control { opacity: 1; cursor: text; }
+    body.tanpa-hero .bar-atas .tombol-tema {
+        display: inline-flex; align-items: center; gap: 10px; width: auto !important; min-width: 74px; height: 40px !important; padding: 0 12px 0 14px !important;
+        border-radius: 999px !important; border: 1px solid rgba(255, 255, 255, .45) !important; background: rgba(255, 255, 255, .78) !important;
+        backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); color: #22332b !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6) !important;
+    }
+    body.tanpa-hero .bar-atas .tombol-tema::after { content: ""; width: 34px; height: 20px; border-radius: 999px; background: radial-gradient(circle at calc(100% - 10px) 50%, #fff 7px, transparent 7.5px), #12b886; }
+    html[data-tema="gelap"] body.tanpa-hero .bar-atas .tombol-tema::after { background: radial-gradient(circle at 10px 50%, #fff 7px, transparent 7.5px), #475569; }
+    body.tanpa-hero .bar-atas .btn-aksen { height: 40px; }
+    body.tanpa-hero .bar-atas .btn-aksen::after { content: "\2192"; margin-left: 2px; }
+}
+
+/* Tablet & HP: pita hijau ringkas, teks putih, ikon hamburger putih */
+@media (max-width: 991px) {
+    body.tanpa-hero .bar-atas { margin: 12px 12px 0; border: 0 !important; border-radius: 22px; background: linear-gradient(135deg, #04291f, #0b4d38 60%, #0f7a58) !important; }
+    body.tanpa-hero .bar-atas .brand-nama, body.tanpa-hero .bar-atas .brand-sub { color: #fff !important; }
+    body.tanpa-hero .bar-atas .navbar-toggle { border-color: rgba(255, 255, 255, .4) !important; background: transparent !important; }
+    body.tanpa-hero .bar-atas .navbar-toggle .icon-bar { background: #fff !important; }
+}

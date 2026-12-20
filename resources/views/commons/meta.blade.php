@@ -93,6 +93,7 @@
 <link rel="stylesheet" href="{{ theme_asset('css/redesign-font.css') }}&amp;r=20261221i">
 <link rel="stylesheet" href="{{ theme_asset('css/layout-v2.css') }}&amp;r=20261221b">
 <link rel="stylesheet" href="{{ theme_asset('css/desa-v7.css') }}&amp;r=20261221v7">
+<link rel="stylesheet" href="{{ theme_asset('css/desa-v8.css') }}&amp;r=20261221v8">
 @if (theme_config('jam', true))
     <script type="text/javascript">
         window.setTimeout("renderDate()", 1);
