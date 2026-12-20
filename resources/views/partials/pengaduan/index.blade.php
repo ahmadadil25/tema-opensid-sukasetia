@@ -354,37 +354,49 @@
     </style>
 @endpush
 
+@push('styles')
+    <style>
+        body .pengaduan-kepala { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 0 0 18px; }
+        body .pengaduan-kepala .single_category { margin: 0 !important; }
+        body .tombol-buat-pengaduan { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border: 0 !important; border-radius: 12px !important; font-size: 14px; font-weight: 700; color: #fff !important; background: linear-gradient(180deg, #1ccb97, #0fa57c) !important; box-shadow: 0 10px 22px -10px rgba(16, 185, 129, .7); }
+        body .tombol-buat-pengaduan:hover { filter: brightness(1.06); }
+        body .pengaduan-saring { display: flex; gap: 10px; align-items: stretch; margin: 0 0 18px; }
+        body .pengaduan-saring > select { flex: 0 0 220px; width: 220px; }
+        body .pengaduan-saring > .input-group { flex: 1; min-width: 0; }
+        body .keadaan-kosong .btn { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 12px; font-weight: 700; }
+        @media (max-width: 575px) {
+            body .pengaduan-kepala .tombol-buat-pengaduan { width: 100%; justify-content: center; }
+            body .pengaduan-saring { flex-direction: column; }
+            body .pengaduan-saring > select { flex: none; width: 100%; }
+        }
+    </style>
+@endpush
+
 @section('content')
-    <div class="single_category wow fadeInDown" style="margin-bottom: 20px;">
-        <h2> <span class="bold_line"><span></span></span> <span class="solid_line"></span> <span class="title_text">Pengaduan</span></h2>
+    <div class="pengaduan-kepala">
+        <div class="single_category wow fadeInDown">
+            <h2> <span class="bold_line"><span></span></span> <span class="solid_line"></span> <span class="title_text">Pengaduan</span></h2>
+        </div>
+        <button type="button" class="btn btn-success tombol-buat-pengaduan" data-toggle="modal" data-target="#newpengaduan"><i class="fa fa-plus" aria-hidden="true"></i> Buat Pengaduan</button>
     </div>
 
     <div class="row">
         <div class="col-md-12">
 
-            <table class="toolbar-pengaduan">
-                <tr>
-                    <td style="padding-right: 5px"><button type="button" class="btn btn-success btn-block" data-toggle="modal" data-target="#newpengaduan">Formulir Pengaduan</button></td>
-                    <td style="width: 20%; padding-right: 5px">
-                        <select class="form-control select2" id="caristatus" name="caristatus">
-                            <option value="">Semua Status</option>
-                            <option value="1">Menunggu Diproses</option>
-                            <option value="2">Sedang Diproses</option>
-                            <option value="3">Selesai Diproses</option>
-                        </select>
-                    </td>
-                    <td>
-                        <div class="input-group">
-                            <input type="text" name="cari-pengaduan" value="{{ $cari }}" placeholder="Cari pengaduan disini..." class="form-control">
-                            <span class="input-group-btn">
-                                <button type="button" id="btn-search" class="btn btn-info"><i class="fa fa-search"></i></button>
-                            </span>
-                        </div>
-                    </td>
-                </tr>
-            </table>
-
-            <br />
+            <div class="pengaduan-saring">
+                <select class="form-control select2" id="caristatus" name="caristatus" aria-label="Filter status pengaduan">
+                    <option value="">Semua Status</option>
+                    <option value="1">Menunggu Diproses</option>
+                    <option value="2">Sedang Diproses</option>
+                    <option value="3">Selesai Diproses</option>
+                </select>
+                <div class="input-group">
+                    <input type="text" name="cari-pengaduan" value="{{ $cari }}" placeholder="Cari pengaduan disini..." class="form-control" aria-label="Cari pengaduan">
+                    <span class="input-group-btn">
+                        <button type="button" id="btn-search" class="btn btn-info" aria-label="Cari"><i class="fa fa-search"></i></button>
+                    </span>
+                </div>
+            </div>
 
             <!-- Notifikasi -->
             @include('theme::commons.notifikasi')
@@ -517,7 +529,7 @@
             }, 2000);
 
             var data = {{ count(session('data') ?? []) }};
-            if (data) {
+            if (data || location.hash === '#buat') {
                 $('#newpengaduan').modal('show');
             }
 
@@ -561,7 +573,7 @@
                 const pengaduanList = document.getElementById('pengaduan-list');
                 pengaduanList.innerHTML = '';
                 if (!dataPengaduan.data.length) {
-                    pengaduanList.innerHTML = `<div class="keadaan-kosong" role="status"><i class="fa fa-inbox" aria-hidden="true"></i><p>Belum ada pengaduan warga yang ditampilkan.</p><p class="kecil">Sampaikan aspirasi atau keluhan melalui tombol Buat Pengaduan.</p></div>`
+                    pengaduanList.innerHTML = `<div class="keadaan-kosong" role="status"><i class="fa fa-inbox" aria-hidden="true"></i><p>Belum ada pengaduan warga yang ditampilkan.</p><p class="kecil">Sampaikan aspirasi atau keluhan Anda lewat formulir.</p><button type="button" class="btn btn-success" data-toggle="modal" data-target="#newpengaduan"><i class="fa fa-plus" aria-hidden="true"></i> Buat Pengaduan</button></div>`
                     $('#pagination-container').hide();
                     return
                 }
