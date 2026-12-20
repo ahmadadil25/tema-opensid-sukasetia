@@ -362,11 +362,10 @@
     <div class="row">
         <div class="col-md-12">
 
-            <h3 class="judul-tabel-pengaduan" style="margin: 0 0 18px; font-size: 20px; font-weight: 700; color: var(--teks, var(--color-text, #1b2a25));">Formulir Pengaduan</h3>
-
             <table class="toolbar-pengaduan">
                 <tr>
-                    <td style="padding-right: 5px"><button type="button" class="btn btn-success btn-block" data-toggle="modal" data-target="#newpengaduan"><i class="fa fa-pencil"></i> Buat Pengaduan</button></td>
+                    <td style="padding-right: 5px"><div class="btn btn-success btn-block" role="heading" aria-level="3" style="cursor: default; pointer-events: none;">Formulir Pengaduan</div></td>
+                    <td style="width: 1%; white-space: nowrap; padding-right: 5px"><button type="button" class="btn btn-success btn-block" data-toggle="modal" data-target="#newpengaduan"><i class="fa fa-pencil"></i> Buat Pengaduan</button></td>
                     <td style="width: 20%; padding-right: 5px">
                         <select class="form-control select2" id="caristatus" name="caristatus">
                             <option value="">Semua Status</option>
