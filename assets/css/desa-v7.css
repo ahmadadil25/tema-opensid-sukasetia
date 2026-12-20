@@ -137,3 +137,17 @@ html[data-tema="gelap"] body .akses-cepat a > i:first-child { background: var(--
     body:not(.tanpa-hero) .bar-atas .btn-aksen { height: 40px; }
 }
 
+/* ---------- Ronde 3: lebar seragam, efek kaca (glass) pada menu, saklar, badge, kartu ---------- */
+:root { --content-max: 1200px; }
+@media (min-width: 1900px) { :root { --content-max: 1360px; } }
+body .container, body .hero-foto > .hero-isi { max-width: var(--content-max) !important; }
+body .hero-foto .hero-isi p.hero-tagline { color: #fff !important; -webkit-text-fill-color: #fff !important; opacity: 1 !important; font-weight: 600 !important; background: rgba(255, 255, 255, .12) !important; border: 1px solid rgba(255, 255, 255, .3) !important; backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); }
+body .akses-cepat a { background: linear-gradient(180deg, rgba(255, 255, 255, .36), rgba(255, 255, 255, .9)) !important; border: 1px solid rgba(255, 255, 255, .55) !important; backdrop-filter: blur(18px) saturate(1.4) !important; -webkit-backdrop-filter: blur(18px) saturate(1.4) !important; }
+@media (min-width: 992px) {
+    body:not(.tanpa-hero) .bar-atas .navbar-default { background: rgba(255, 255, 255, .14) !important; border: 1px solid rgba(255, 255, 255, .3) !important; backdrop-filter: blur(18px) saturate(1.5) !important; -webkit-backdrop-filter: blur(18px) saturate(1.5) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 10px 28px -14px rgba(0, 0, 0, .45) !important; }
+    body:not(.tanpa-hero) .bar-atas .navbar-default .navbar-nav > li.active > a, body:not(.tanpa-hero) .bar-atas .navbar-default .navbar-nav > li.open > a { background: rgba(255, 255, 255, .22) !important; border-color: rgba(255, 255, 255, .38) !important; }
+    body:not(.tanpa-hero) .bar-atas .tombol-tema { border-radius: 999px !important; border: 1px solid rgba(255, 255, 255, .45) !important; background: rgba(255, 255, 255, .78) !important; backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); color: #22332b !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6) !important; }
+    body:not(.tanpa-hero) .bar-atas .cari-form { border: 1px solid rgba(255, 255, 255, .45) !important; background: rgba(255, 255, 255, .78) !important; backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); }
+    body:not(.tanpa-hero) .bar-atas .cari-form:focus-within { background: rgba(255, 255, 255, .96) !important; }
+}
+
