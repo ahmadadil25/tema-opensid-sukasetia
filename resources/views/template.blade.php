@@ -56,6 +56,7 @@
         @include('theme::partials.footer_bottom')
     </footer>
     @include('theme::commons.meta_footer')
+    @include('theme::partials.helpdesk')
     <script type="text/javascript">
         function formatRupiah(angka, prefix = 'Rp ') {
             var number_string = angka.toString().replace(/[^,\d]/g, ''),
