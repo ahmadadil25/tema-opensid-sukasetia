@@ -6,11 +6,16 @@
     /* Performa: asset peta/DataTables hanya dimuat di halaman yang memakainya.
        Penanda: segmen pertama URL + widget peta aktif di sidebar. Segmen tak
        dikenal tetap memuat keduanya (aman untuk halaman baru/inti). */
-    $segmen = trim((string) parse_url(current_url(), PHP_URL_PATH), '/');
+    $segmen = trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/');
     $segmen = $segmen === '' ? '' : explode('/', $segmen)[0];
+    if ($segmen === 'index.php') {
+        $segmen = explode('/', trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/'))[1] ?? '';
+    }
     $widget_peta = collect($widgetAktif ?? [])->contains(fn ($w) => in_array($w['isi'] ?? '', ['peta_lokasi_kantor', 'peta_wilayah_desa'], true));
     $tanpa_peta = ['pemerintah', 'galeri', 'pengaduan', 'sotk', 'sdgs', 'idm', 'kesehatan'];
-    $butuh_peta = $widget_peta || !in_array($segmen, $tanpa_peta, true);
+    /* Halaman full-content tanpa sidebar tidak menampilkan widget peta,
+       jadi daftar tanpa_peta menang atas widget aktif. */
+    $butuh_peta = !in_array($segmen, $tanpa_peta, true) && ($widget_peta || $segmen !== 'artikel');
     $butuh_mapbox = $butuh_peta && trim((string) setting('mapbox_key')) !== '';
     $tanpa_datatables = ['', 'artikel', 'pemerintah', 'galeri', 'pengaduan', 'sotk', 'peta', 'lapak', 'pembangunan', 'sdgs', 'idm', 'kesehatan', 'wilayah', 'dpt'];
     $butuh_datatables = !in_array($segmen, $tanpa_datatables, true);
