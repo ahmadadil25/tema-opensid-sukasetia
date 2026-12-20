@@ -45,9 +45,9 @@
                 <p class="hero-sub">Portal informasi dan pelayanan digital resmi {{ $nama_desa_lengkap }}, {{ ucwords(setting('sebutan_kecamatan') . ' ' . $desa['nama_kecamatan']) }}, {{ ucwords(setting('sebutan_kabupaten') . ' ' . $desa['nama_kabupaten']) }}.</p>
                 <div class="hero-tombol">
                     @if ((bool) setting('layanan_mandiri'))
-                        <a class="btn-aksen" href="{{ site_url('layanan-mandiri') }}">Layanan Mandiri <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                        <a class="btn-aksen" href="{{ site_url('layanan-mandiri') }}">Mulai Layanan Mandiri <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
                         @if ($url_pendaftaran_mandiri)
-                            <a class="tautan-hero" href="{{ $url_pendaftaran_mandiri }}">Belum punya akun? Pendaftaran Layanan Mandiri</a>
+                            <a class="tautan-hero tautan-kaca" href="{{ $url_pendaftaran_mandiri }}">Daftar Akun Baru</a>
                         @endif
                     @endif
                     <a class="tautan-hero" href="{{ site_url('artikel/2026/12/14/profil-desa-sukasetia') }}">Pelajari Selengkapnya</a>

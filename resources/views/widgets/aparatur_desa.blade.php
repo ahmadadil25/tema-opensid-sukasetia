@@ -13,5 +13,5 @@
             </li>
         @endforeach
     </ul>
-    <a class="lihat-semua" href="{{ site_url('pemerintah') }}">Lihat semua perangkat</a>
+    <a class="lihat-semua" href="{{ site_url('pemerintah') }}">Struktur Pemerintahan</a>
 </div>

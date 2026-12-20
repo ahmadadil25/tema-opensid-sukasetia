@@ -5,7 +5,7 @@
 <a class="brand-link" href="{{ site_url() }}">
     <img class="tlClogo" src="{{ gambar_desa($desa['logo']) }}" alt="{{ $desa['nama_desa'] }}" />
     <span>
-        <span class="brand-nama">{{ $nama_resmi }}</span>
-        <span class="brand-sub">{{ $wilayah }}</span>
+        <span class="brand-nama">{{ mb_strtoupper(ucwords(setting('sebutan_desa')) . ' ' . $desa['nama_desa']) }}</span>
+        <span class="brand-sub">{{ ucwords(setting('sebutan_kecamatan') . ' ' . $desa['nama_kecamatan']) }} &bull; {{ ucwords(setting('sebutan_kabupaten') . ' ' . $desa['nama_kabupaten']) }}</span>
     </span>
 </a>
