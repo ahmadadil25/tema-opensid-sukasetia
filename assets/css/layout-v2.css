@@ -104,7 +104,16 @@ body .isi-artikel blockquote {
 }
 body .isi-artikel img { border-radius: var(--l-radius-kecil); }
 body .isi-artikel iframe, body .isi-artikel video { max-width: 100%; border-radius: var(--l-radius-kecil); }
-body .isi-artikel table { display: table !important; width: 100%; margin: 0 0 1.4em; }
+/* redesign.css memaksa <tr> jadi table-cell (!important) sehingga baris tabel
+   berjajar menyamping dan keluar dari kolom. Kembalikan struktur tabel normal. */
+body .isi-artikel table, body #contentwrapper .single_page_content table { display: table !important; width: 100% !important; max-width: 100%; margin: 0 0 1.4em !important; table-layout: auto; border-collapse: collapse; font-size: 14.5px; }
+body .isi-artikel table thead, body #contentwrapper .single_page_content table thead { display: table-header-group !important; }
+body .isi-artikel table tbody, body #contentwrapper .single_page_content table tbody { display: table-row-group !important; }
+body .isi-artikel table tfoot, body #contentwrapper .single_page_content table tfoot { display: table-footer-group !important; }
+body .isi-artikel table tr, body #contentwrapper .single_page_content table tr { display: table-row !important; }
+body .isi-artikel table th, body .isi-artikel table td, body #contentwrapper .single_page_content table th, body #contentwrapper .single_page_content table td { display: table-cell !important; padding: 10px 12px !important; line-height: 1.5; overflow-wrap: break-word; }
+body .isi-artikel table th, body #contentwrapper .single_page_content table thead th { white-space: normal !important; font-size: 13px; vertical-align: middle; }
+body .isi-artikel table td p, body .isi-artikel table th p { margin: 0; }
 body .isi-artikel .table-responsive { overflow-x: auto; border: 0; }
 
 /* ---------- Tabel ---------- */
@@ -314,7 +323,8 @@ body .galeri-kartu:hover { border-color: var(--color-accent); }
     body #footer .footer_top { padding: 40px 0 28px; }
     body #footer .footer_top .container > .row { grid-template-columns: 1fr; gap: 28px; }
     body #footer .footer_bottom .container > .row { flex-direction: column; align-items: flex-start; }
-    body .isi-artikel table { display: block !important; overflow-x: auto; white-space: normal; }
+    body .isi-artikel table, body #contentwrapper .single_page_content table { display: block !important; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    body .isi-artikel table th, body .isi-artikel table td { white-space: normal; min-width: 0; padding: 7px 6px !important; font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
