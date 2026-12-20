@@ -90,6 +90,7 @@
 <link rel="stylesheet" href="{{ theme_asset('css/tema.css') }}&amp;r=20261221g">
 <link rel="stylesheet" href="{{ theme_asset('css/redesign.css') }}&amp;r=20261220d1">
 <link rel="stylesheet" href="{{ theme_asset('css/redesign-menu.css') }}&amp;r=20261220e1">
+<link rel="stylesheet" href="{{ theme_asset('css/redesign-font.css') }}&amp;r=20261220f1">
 @if (theme_config('jam', true))
     <script type="text/javascript">
         window.setTimeout("renderDate()", 1);
