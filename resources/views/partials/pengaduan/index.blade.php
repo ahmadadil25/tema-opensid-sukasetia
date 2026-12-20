@@ -362,7 +362,7 @@
     <div class="row">
         <div class="col-md-12">
 
-            <h3 class="judul-tabel-pengaduan" style="margin: 0 0 14px; font-size: 18px; font-weight: 700;">Formulir Pengaduan</h3>
+            <h3 class="judul-tabel-pengaduan" style="margin: 0 0 18px; font-size: 20px; font-weight: 700; color: var(--teks, var(--color-text, #1b2a25));">Formulir Pengaduan</h3>
 
             <table class="toolbar-pengaduan">
                 <tr>
@@ -563,7 +563,7 @@
                 const pengaduanList = document.getElementById('pengaduan-list');
                 pengaduanList.innerHTML = '';
                 if (!dataPengaduan.data.length) {
-                    pengaduanList.innerHTML = `<div class="keadaan-kosong" role="status"><i class="fa fa-inbox" aria-hidden="true"></i><p>Belum ada pengaduan warga yang ditampilkan.</p><p class="kecil">Sampaikan aspirasi atau keluhan melalui tombol Buat Pengaduan.</p><button type="button" class="btn btn-success" data-toggle="modal" data-target="#newpengaduan"><i class="fa fa-pencil"></i> Buat Pengaduan</button></div>`
+                    pengaduanList.innerHTML = `<div class="keadaan-kosong" role="status"><i class="fa fa-inbox" aria-hidden="true"></i><p>Belum ada pengaduan warga yang ditampilkan.</p><p class="kecil">Sampaikan aspirasi atau keluhan melalui tombol Buat Pengaduan.</p><button type="button" class="btn btn-success" data-toggle="modal" data-target="#newpengaduan" style="margin-top: 10px;">Buat Pengaduan</button></div>`
                     $('#pagination-container').hide();
                     return
                 }
