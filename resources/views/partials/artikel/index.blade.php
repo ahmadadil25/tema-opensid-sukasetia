@@ -40,8 +40,8 @@
     @if ($beranda)
         <section class="hero-foto" @if ($hero_gambar) style="--hero-foto: url('{{ $hero_gambar }}')" @endif>
             <div class="container hero-isi">
-                <p class="hero-tagline">Setia Membangun, Sejahtera Bersama</p>
-                <h1>Melayani warga dengan <span>cepat, transparan, dan terbuka.</span></h1>
+                <p class="hero-tagline">Portal Resmi {{ $nama_desa_lengkap }}, {{ ucwords($desa['nama_kecamatan']) }}</p>
+                <h1>Melayani Warga dengan <span>Cepat, Transparan, dan Terbuka.</span></h1>
                 <p class="hero-sub">Portal informasi dan pelayanan digital resmi {{ $nama_desa_lengkap }}, {{ ucwords(setting('sebutan_kecamatan') . ' ' . $desa['nama_kecamatan']) }}, {{ ucwords(setting('sebutan_kabupaten') . ' ' . $desa['nama_kabupaten']) }}.</p>
                 <div class="hero-tombol">
                     @if ((bool) setting('layanan_mandiri'))
