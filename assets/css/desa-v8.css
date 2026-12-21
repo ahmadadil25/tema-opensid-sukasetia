@@ -277,3 +277,8 @@ html[data-tema="gelap"] .kotak-daftar-pengaduan{background:#101d17;color:#e8eeea
         vertical-align: top;
     }
 }
+
+/* Helpdesk panel solid kedua tema (21 Des 2026): panel berupa <section>,
+   aturan gelap umum section transparan !important harus dikalahkan khusus panel */
+body .helpdesk .helpdesk-panel{background:#ffffff!important;color:#17332a!important;opacity:1!important}
+html[data-tema="gelap"] body .helpdesk .helpdesk-panel{background:#17251f!important;color:#e8eeea!important;border-color:rgba(255,255,255,.18)!important;opacity:1!important}
