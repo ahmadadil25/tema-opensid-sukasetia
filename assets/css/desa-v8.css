@@ -213,3 +213,9 @@ body .scrollToTop{bottom:calc(70px + env(safe-area-inset-bottom,0px))!important}
 .helpdesk-faq p{margin:8px 0 0;opacity:.9}
 html[data-tema="gelap"] .helpdesk-panel{background:#17251f;color:#e8eeea;border-color:rgba(255,255,255,.16)}
 @media (max-width:767px){.helpdesk{right:10px}.helpdesk-panel{width:calc(100vw - 20px)}}
+
+/* Helpdesk ikon saja + panel solid (21 Des 2026) */
+.helpdesk-pemicu{width:52px;height:52px;padding:0;border-radius:50%;justify-content:center;font-size:20px}
+.helpdesk-panel{bottom:64px;background:#ffffff;color:#17332a;border-color:rgba(0,0,0,.14);opacity:1}
+html[data-tema="gelap"] .helpdesk-panel{background:#17251f;color:#e8eeea;border-color:rgba(255,255,255,.18)}
+body .scrollToTop{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
