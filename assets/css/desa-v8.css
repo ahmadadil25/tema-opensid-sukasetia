@@ -235,3 +235,34 @@ html[data-tema="gelap"] .kotak-daftar-pengaduan{background:#101d17;color:#e8eeea
 
 /* Pengaduan: button di atas daftar di dalam kotak agar tidak tergeser (21 Des 2026) */
 .kotak-daftar-pengaduan .tombol-formulir-pengaduan{margin-top:0;margin-bottom:14px}
+
+/* Tabel isi artikel (Profil/Sejarah Desa) tidak memanjang keluar layar HP */
+.isi-artikel table {
+    max-width: 100%;
+    border-collapse: collapse;
+}
+.isi-artikel th,
+.isi-artikel td {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+.isi-artikel th {
+    background: rgba(127, 127, 127, .14);
+}
+@media (max-width: 767px) {
+    .isi-artikel table {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .isi-artikel th,
+    .isi-artikel td {
+        padding: 6px 8px;
+        font-size: 13px;
+        line-height: 1.4;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
