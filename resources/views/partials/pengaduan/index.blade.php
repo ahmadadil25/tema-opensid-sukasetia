@@ -364,7 +364,6 @@
             <div class="kotak-pengaduan">
             <table class="toolbar-pengaduan">
                 <tr>
-                    <td style="padding-right: 5px"><button type="button" class="btn btn-success btn-block" data-toggle="modal" data-target="#newpengaduan">Formulir Pengaduan</button></td>
                     <td style="width: 20%; padding-right: 5px">
                         <select class="form-control select2" id="caristatus" name="caristatus">
                             <option value="">Semua Status</option>
@@ -388,7 +387,10 @@
 
             <!-- Notifikasi -->
             @include('theme::commons.notifikasi')
-            <div id="pengaduan-list"></div>
+            <div class="kotak-daftar-pengaduan">
+                <div id="pengaduan-list"></div>
+                <button type="button" class="btn btn-success btn-block tombol-formulir-pengaduan" data-toggle="modal" data-target="#newpengaduan">Formulir Pengaduan</button>
+            </div>
             @include('theme::commons.pagination')
             </div>
         </div>
@@ -562,7 +564,7 @@
                 const pengaduanList = document.getElementById('pengaduan-list');
                 pengaduanList.innerHTML = '';
                 if (!dataPengaduan.data.length) {
-                    pengaduanList.innerHTML = `<div class="keadaan-kosong" role="status"><i class="fa fa-inbox" aria-hidden="true"></i><p>Belum ada pengaduan warga yang ditampilkan.</p><p class="kecil">Sampaikan aspirasi atau keluhan melalui tombol Buat Pengaduan.</p></div>`
+                    pengaduanList.innerHTML = `<div class="keadaan-kosong" role="status"><i class="fa fa-inbox" aria-hidden="true"></i><p>Belum ada pengaduan warga yang ditampilkan.</p><p class="kecil">Sampaikan aspirasi atau keluhan melalui tombol Formulir Pengaduan di bawah ini.</p></div>`
                     $('#pagination-container').hide();
                     return
                 }
