@@ -10,7 +10,7 @@
         </div>
         <a class="umkm-beranda-tombol" href="{{ site_url('lapak') }}">Lihat Lapak UMKM</a>
     </div>
-    <div class="umkm-beranda-grid" id="umkm-beranda-grid"></div>
+    <div class="umkm-beranda-grid" id="umkm-beranda-grid" aria-label="Produk UMKM, geser untuk melihat lainnya"></div>
 </section>
 <script>
     (function () {
@@ -89,10 +89,34 @@
             return kartu;
         }
 
+        // Geser dengan mouse (seret); sentuh/trackpad memakai scroll bawaan.
+        var seret = null;
+        grid.addEventListener('pointerdown', function (e) {
+            if (e.pointerType !== 'mouse') return;
+            seret = { x: e.clientX, kiri: grid.scrollLeft, gerak: false };
+        });
+        grid.addEventListener('pointermove', function (e) {
+            if (!seret) return;
+            var dx = e.clientX - seret.x;
+            if (Math.abs(dx) > 4) seret.gerak = true;
+            if (seret.gerak) grid.scrollLeft = seret.kiri - dx;
+        });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (nama) {
+            grid.addEventListener(nama, function () {
+                if (seret && seret.gerak) {
+                    grid.addEventListener('click', function cegah(e) {
+                        e.preventDefault(); e.stopPropagation();
+                        grid.removeEventListener('click', cegah, true);
+                    }, true);
+                }
+                seret = null;
+            });
+        });
+
         fetch('{{ route('api.lapak.produk') }}', { headers: { 'Accept': 'application/json' } })
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (data) {
-                var produk = (data && data.data) ? data.data.slice(0, 3) : [];
+                var produk = (data && data.data) ? data.data.slice(0, 10) : [];
                 if (!produk.length) return;
                 produk.forEach(function (item) { grid.appendChild(buatKartu(item)); });
                 bagian.hidden = false;
