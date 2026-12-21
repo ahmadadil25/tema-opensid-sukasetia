@@ -170,8 +170,10 @@ html[data-tema="gelap"] .sotk-halaman { --sotk-gelap: #0f2a20; --sotk-hijau: #5C
 .umkm-beranda-kepala h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); font-weight: 600; color: var(--judul, inherit); }
 .umkm-beranda-tombol { display: inline-block; padding: 10px 20px; border-radius: 999px; background: var(--aksen, #12b886); color: var(--gelap, #06231a) !important; font-weight: 600; text-decoration: none !important; }
 .umkm-beranda-tombol:hover, .umkm-beranda-tombol:focus { filter: brightness(1.08); }
-.umkm-beranda-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.umkm-kartu { background: var(--perm, #fff); border: 1px solid var(--garis, rgba(0,0,0,.08)); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+.umkm-beranda-grid { display: flex; gap: 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: none; padding: 4px 4px 14px; margin: -4px -4px 0; cursor: grab; }
+.umkm-beranda-grid::-webkit-scrollbar { display: none; }
+.umkm-beranda-grid:active { cursor: grabbing; }
+.umkm-kartu { flex: 0 0 clamp(260px, 31%, 340px); scroll-snap-align: start; background: var(--perm, #fff); border: 1px solid var(--garis, rgba(0,0,0,.08)); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
 .umkm-kartu-foto { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: var(--perm-2, #eee); }
 .umkm-kartu-isi { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .umkm-kartu-kategori { align-self: flex-start; padding: 3px 12px; border-radius: 999px; border: 1px solid var(--garis-kuat, rgba(0,0,0,.15)); color: var(--redup, #666); font-size: 12px; font-weight: 600; }
@@ -180,5 +182,5 @@ html[data-tema="gelap"] .sotk-halaman { --sotk-gelap: #0f2a20; --sotk-hijau: #5C
 .umkm-kartu-penjual { margin: 0; color: var(--redup, #666); font-size: 13.5px; }
 .umkm-kartu-beli { margin-top: auto; align-self: flex-start; display: inline-block; padding: 8px 18px; border-radius: 999px; background: var(--aksen, #12b886); color: var(--gelap, #06231a) !important; font-weight: 600; font-size: 14px; text-decoration: none !important; }
 .umkm-kartu-beli.nonaktif { background: transparent; border: 1px solid var(--garis-kuat, rgba(0,0,0,.2)); color: var(--redup, #666) !important; }
-@media (max-width: 991px) { .umkm-beranda-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .umkm-beranda-grid { grid-template-columns: 1fr; } }
+@media (max-width: 991px) { .umkm-kartu { flex-basis: 46%; } }
+@media (max-width: 600px) { .umkm-kartu { flex-basis: 82%; } }
