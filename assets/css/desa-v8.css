@@ -161,3 +161,24 @@ html[data-tema="gelap"] .sotk-halaman { --sotk-gelap: #0f2a20; --sotk-hijau: #5C
     html[data-tema="gelap"] body:not(.tanpa-hero) .bar-atas .navbar-toggle:not(.collapsed) { background: #e8eeea !important; border-color: #e8eeea !important; }
     html[data-tema="gelap"] body:not(.tanpa-hero) .bar-atas .navbar-toggle:not(.collapsed) .icon-bar { background: #151d19 !important; }
 }
+
+/* Bagian UMKM beranda (21 Des 2026): etalase ringkas modul Lapak.
+   Warna memakai variabel tema agar terbaca di terang dan gelap. */
+.umkm-beranda { margin: 40px 0 8px; }
+.umkm-beranda[hidden] { display: none !important; }
+.umkm-beranda-kepala { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.umkm-beranda-kepala h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); font-weight: 600; color: var(--judul, inherit); }
+.umkm-beranda-tombol { display: inline-block; padding: 10px 20px; border-radius: 999px; background: var(--aksen, #12b886); color: var(--gelap, #06231a) !important; font-weight: 600; text-decoration: none !important; }
+.umkm-beranda-tombol:hover, .umkm-beranda-tombol:focus { filter: brightness(1.08); }
+.umkm-beranda-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.umkm-kartu { background: var(--perm, #fff); border: 1px solid var(--garis, rgba(0,0,0,.08)); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+.umkm-kartu-foto { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: var(--perm-2, #eee); }
+.umkm-kartu-isi { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.umkm-kartu-kategori { align-self: flex-start; padding: 3px 12px; border-radius: 999px; border: 1px solid var(--garis-kuat, rgba(0,0,0,.15)); color: var(--redup, #666); font-size: 12px; font-weight: 600; }
+.umkm-kartu h3 { margin: 2px 0 0; font-size: 18px; font-weight: 600; color: var(--judul, inherit); }
+.umkm-kartu-harga { margin: 0; font-weight: 700; color: var(--aksen, #0b7a5c); }
+.umkm-kartu-penjual { margin: 0; color: var(--redup, #666); font-size: 13.5px; }
+.umkm-kartu-beli { margin-top: auto; align-self: flex-start; display: inline-block; padding: 8px 18px; border-radius: 999px; background: var(--aksen, #12b886); color: var(--gelap, #06231a) !important; font-weight: 600; font-size: 14px; text-decoration: none !important; }
+.umkm-kartu-beli.nonaktif { background: transparent; border: 1px solid var(--garis-kuat, rgba(0,0,0,.2)); color: var(--redup, #666) !important; }
+@media (max-width: 991px) { .umkm-beranda-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .umkm-beranda-grid { grid-template-columns: 1fr; } }
