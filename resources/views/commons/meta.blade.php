@@ -12,10 +12,10 @@
         $segmen = explode('/', trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/'))[1] ?? '';
     }
     $widget_peta = collect($widgetAktif ?? [])->contains(fn ($w) => in_array($w['isi'] ?? '', ['peta_lokasi_kantor', 'peta_wilayah_desa'], true));
-    $tanpa_peta = ['pemerintah', 'galeri', 'pengaduan', 'sotk', 'sdgs', 'idm', 'kesehatan'];
-    /* Halaman full-content tanpa sidebar tidak menampilkan widget peta,
-       jadi daftar tanpa_peta menang atas widget aktif. */
-    $butuh_peta = !in_array($segmen, $tanpa_peta, true) && ($widget_peta || $segmen !== 'artikel');
+    /* Sidebar widget hanya di beranda, jadi asset peta hanya untuk beranda
+       (widget Lokasi Kantor) dan halaman yang petanya sendiri: peta, lapak,
+       pembangunan. Halaman artikel/kategori/arsip tidak lagi memuat Leaflet. */
+    $butuh_peta = in_array($segmen, ['peta', 'lapak', 'pembangunan'], true) || ($segmen === '' && $widget_peta);
     $butuh_mapbox = $butuh_peta && trim((string) setting('mapbox_key')) !== '';
     $tanpa_datatables = ['', 'artikel', 'pemerintah', 'galeri', 'pengaduan', 'sotk', 'peta', 'lapak', 'pembangunan', 'sdgs', 'idm', 'kesehatan', 'wilayah', 'dpt'];
     $butuh_datatables = !in_array($segmen, $tanpa_datatables, true);
@@ -124,7 +124,7 @@
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-400-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-600-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 {{-- Bundel generate dari modern+minimal+tema+redesign+redesign-menu+redesign-font+layout-v2+desa-v7+desa-v8 (urutan sama); sumber tetap di file aslinya, regenerate bundel + naikkan r= bila sumber berubah. --}}
-<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261221p1">
+<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261221p2">
 @if (theme_config('jam', true))
     <script type="text/javascript">
         window.setTimeout("renderDate()", 1);
