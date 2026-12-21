@@ -111,3 +111,14 @@ html[data-tema="gelap"] .sotk-halaman { --sotk-gelap: #0f2a20; --sotk-hijau: #5C
     .sotk-puncak::after { display: none; }
 }
 @media (max-width: 560px) { .sotk-isi.sotk-dua { grid-template-columns: 1fr; } .sotk-kades b { font-size: 21px; } }
+
+/* ---------- Hamburger: kontras eksplisit kedua tema (laporan Ahmad 21 Des 2026:
+   tema terang tidak terlihat). Beranda header terang/gelap mengikuti token,
+   halaman dalam pita hijau gelap selalu ikon putih. ---------- */
+html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .navbar-toggle { border-color: #1b5e4b !important; background: #ffffff !important; }
+html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .navbar-toggle .icon-bar { background: #144a3b !important; }
+html[data-tema="gelap"] body:not(.tanpa-hero) .bar-atas .navbar-toggle { border-color: rgba(255, 255, 255, .45) !important; background: #151d19 !important; }
+html[data-tema="gelap"] body:not(.tanpa-hero) .bar-atas .navbar-toggle .icon-bar { background: #e8eeea !important; }
+body.tanpa-hero .bar-atas .navbar-toggle { border-color: rgba(255, 255, 255, .55) !important; background: rgba(4, 41, 31, .35) !important; }
+body.tanpa-hero .bar-atas .navbar-toggle .icon-bar { background: #ffffff !important; }
+.bar-atas .navbar-toggle:hover .icon-bar, .bar-atas .navbar-toggle:focus .icon-bar { opacity: 1; }

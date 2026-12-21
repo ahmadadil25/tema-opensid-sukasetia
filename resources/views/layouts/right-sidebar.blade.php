@@ -23,14 +23,13 @@
                     </section>
                 </div>
             @else
+                {{-- Sidebar widget hanya di beranda (keputusan Ahmad 21 Des 2026):
+                     halaman artikel/kategori/arsip tampil full-content. --}}
                 <div class="row tata-utama">
-                    <div class="col-lg-9 col-md-9">
+                    <div class="col-lg-12 col-md-12">
                         <div class="content_left">
                             @yield('content')
                         </div>
-                    </div>
-                    <div class="col-lg-3 col-md-3">
-                        @include('theme::partials.sidebar')
                     </div>
                 </div>
             @endif
