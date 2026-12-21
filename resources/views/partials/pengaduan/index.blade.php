@@ -388,8 +388,8 @@
             <!-- Notifikasi -->
             @include('theme::commons.notifikasi')
             <div class="kotak-daftar-pengaduan">
-                <div id="pengaduan-list"></div>
                 <button type="button" class="btn btn-success btn-block tombol-formulir-pengaduan" data-toggle="modal" data-target="#newpengaduan">Formulir Pengaduan</button>
+                <div id="pengaduan-list"></div>
             </div>
             @include('theme::commons.pagination')
             </div>
@@ -564,7 +564,7 @@
                 const pengaduanList = document.getElementById('pengaduan-list');
                 pengaduanList.innerHTML = '';
                 if (!dataPengaduan.data.length) {
-                    pengaduanList.innerHTML = `<div class="keadaan-kosong" role="status"><i class="fa fa-inbox" aria-hidden="true"></i><p>Belum ada pengaduan warga yang ditampilkan.</p><p class="kecil">Sampaikan aspirasi atau keluhan melalui tombol Formulir Pengaduan di bawah ini.</p></div>`
+                    pengaduanList.innerHTML = `<div class="keadaan-kosong" role="status"><i class="fa fa-inbox" aria-hidden="true"></i><p>Belum ada pengaduan warga yang ditampilkan.</p><p class="kecil">Sampaikan aspirasi atau keluhan melalui tombol Formulir Pengaduan di atas ini.</p></div>`
                     $('#pagination-container').hide();
                     return
                 }
