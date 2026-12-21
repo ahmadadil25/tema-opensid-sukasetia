@@ -283,3 +283,10 @@ html[data-tema="gelap"] .kotak-daftar-pengaduan{background:#101d17;color:#e8eeea
    aturan gelap umum section transparan !important harus dikalahkan khusus panel */
 body .helpdesk .helpdesk-panel{background:#ffffff!important;color:#17332a!important;opacity:1!important}
 html[data-tema="gelap"] body .helpdesk .helpdesk-panel{background:#17251f!important;color:#e8eeea!important;border-color:rgba(255,255,255,.18)!important;opacity:1!important}
+
+/* Chat Petugas tawk.to uji coba di dalam panel helpdesk (21 Des 2026):
+   bubble bawaan disembunyikan lewat API, tidak ada tombol melayang kedua */
+.helpdesk button.helpdesk-tombol{width:100%;border:0;cursor:pointer;font:inherit;text-align:left}
+.helpdesk button.helpdesk-tombol:disabled{opacity:.65;cursor:wait}
+.helpdesk-chat-catatan{margin:0;font-size:12px;line-height:1.45;opacity:.82}
+.helpdesk-chat-status{margin:0;padding:9px 11px;border-radius:10px;background:rgba(127,127,127,.16);font-size:12.5px;line-height:1.45}
