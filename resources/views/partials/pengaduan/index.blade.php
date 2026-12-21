@@ -361,7 +361,7 @@
 
     <div class="row">
         <div class="col-md-12">
-
+            <div class="kotak-pengaduan">
             <table class="toolbar-pengaduan">
                 <tr>
                     <td style="padding-right: 5px"><button type="button" class="btn btn-success btn-block" data-toggle="modal" data-target="#newpengaduan">Formulir Pengaduan</button></td>
@@ -390,6 +390,7 @@
             @include('theme::commons.notifikasi')
             <div id="pengaduan-list"></div>
             @include('theme::commons.pagination')
+            </div>
         </div>
     </div>
 
