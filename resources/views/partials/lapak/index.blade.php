@@ -74,7 +74,7 @@
 
                     produk.forEach(function(item) {
                         var fotoHTML = '<div class="slick_slider" style="margin-bottom:5px; max-height: 250px;">';
-                        var fotoList = item.attributes.foto;
+                        var fotoList = item.attributes.foto || [];
 
                         fotoList.forEach(function(fotoItem) {
                             fotoHTML += `
@@ -88,9 +88,27 @@
 
                         fotoHTML += '</div>';
 
-                        var hargaDiskon = formatRupiah(item.attributes.harga_diskon, 'Rp ');
-                        var hargaAwal = formatRupiah(item.attributes.harga, 'Rp ');
-                        var viewDiskon = (hargaAwal === hargaDiskon) ? `` : `<s class="text-xs text-red-500">${hargaAwal}</s>`;
+                        // Produk draf pendataan UMKM: harga bisa null/0 dan WA bisa kosong.
+                        // formatRupiah() melempar error pada null, jadi jangan panggil sebelum dicek.
+                        var hargaNilai = Number(item.attributes.harga);
+                        var diskonNilai = Number(item.attributes.harga_diskon);
+                        var adaHarga = item.attributes.harga !== null && item.attributes.harga !== '' && hargaNilai > 0;
+                        var hargaHTML;
+                        if (adaHarga) {
+                            var hargaDiskon = formatRupiah(diskonNilai > 0 ? diskonNilai : hargaNilai, 'Rp ');
+                            var hargaAwal = formatRupiah(hargaNilai, 'Rp ');
+                            hargaHTML = `Harga: ${hargaDiskon} <small style="color:red; text-decoration: line-through;">${hargaAwal}</small>`;
+                        } else {
+                            hargaHTML = 'Harga menyusul';
+                        }
+
+                        var beliHTML = item.attributes.pesan_wa
+                            ? `<a class="btn btn-sm btn-success" href="${item.attributes.pesan_wa}" rel="noopener noreferrer" target="_blank" title="WhatsApp">
+                                            <i class="fa fa-whatsapp"></i> Beli
+                                        </a>`
+                            : `<button type="button" class="btn btn-sm btn-default" disabled title="Nomor WhatsApp penjual menyusul">
+                                            <i class="fa fa-whatsapp"></i> WA menyusul
+                                        </button>`;
 
                         var produkHTML = `
                     <div class="col-md-4" style="margin-bottom: 20px;">
@@ -98,13 +116,11 @@
                             ${fotoHTML}
                             <div class="card-body">
                                 <h4><b>${item.attributes.nama}</b></h4>
-                                <h6><b style="color:green;">Harga: ${hargaDiskon} <small style="color:red; text-decoration: line-through;">${hargaAwal}</small></b></h6>
+                                <h6><b style="color:green;">${hargaHTML}</b></h6>
                                 <p class="card-text"><b>Deskripsi:</b><br>${item.attributes.deskripsi}</p>
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="btn-group">
-                                        <a class="btn btn-sm btn-success" href="${item.attributes.pesan_wa}" rel="noopener noreferrer" target="_blank" title="WhatsApp">
-                                            <i class="fa fa-whatsapp"></i> Beli
-                                        </a>
+                                        ${beliHTML}
                                         <button class="btn btn-sm btn-primary lokasi-pelapak" data-remote="false" data-toggle="modal"
                                             data-target="#modalLokasi" title="Lokasi" data-lat="${item.attributes.pelapak.lat}"
                                             data-lng="${item.attributes.pelapak.lng}" data-zoom="${item.attributes.pelapak.zoom}"
