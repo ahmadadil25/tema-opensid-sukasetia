@@ -30,6 +30,9 @@
         <div class="helpdesk-isi">
             <p class="helpdesk-sapa">Halo! Pilih bantuan di bawah, atau hubungi kami langsung.</p>
             <div class="helpdesk-aksi">
+                                <button type="button" class="helpdesk-tombol helpdesk-chat" id="helpdesk-chat"><i class="fa fa-comments" aria-hidden="true"></i> <span>Chat Petugas (Uji Coba)</span></button>
+                                <p class="helpdesk-chat-catatan">Chat ini masih uji coba. Jangan kirim NIK, nomor KK, PIN, kata sandi, atau foto KTP.</p>
+                                <p class="helpdesk-chat-status" id="helpdesk-chat-status" role="status" hidden></p>
                                 <a class="helpdesk-tombol" href="{{ site_url('pengaduan') }}"><i class="fa fa-pencil-square-o" aria-hidden="true"></i> Formulir Pengaduan</a>
                                     <a class="helpdesk-tombol" href="{{ site_url('layanan-mandiri') }}"><i class="fa fa-file-text-o" aria-hidden="true"></i> Layanan Mandiri</a>
                             </div>
@@ -63,6 +66,70 @@
         var pemicu = document.getElementById('helpdesk-pemicu');
         var panel = document.getElementById('helpdesk-panel');
         var wa = document.getElementById('helpdesk-wa');
+        var chat = document.getElementById('helpdesk-chat');
+        var chatLabel = chat ? chat.querySelector('span') : null;
+        var chatStatus = document.getElementById('helpdesk-chat-status');
+        var tawkState = 'idle'; /* idle | loading | ready | error */
+        var tawkPending = false;
+        var tawkTimer = null;
+        var tawkScript = null;
+        function chatSetStatus(pesan) {
+            if (!chatStatus) return;
+            chatStatus.textContent = pesan || '';
+            chatStatus.hidden = !pesan;
+        }
+        function chatReset() {
+            if (chat) chat.disabled = false;
+            if (chatLabel) chatLabel.textContent = 'Chat Petugas (Uji Coba)';
+        }
+        function sembunyikanBubble() {
+            try { if (window.Tawk_API && Tawk_API.hideWidget) Tawk_API.hideWidget(); } catch (e) {}
+        }
+        function tawkGagal() {
+            if (tawkTimer) { clearTimeout(tawkTimer); tawkTimer = null; }
+            tawkState = 'error';
+            tawkPending = false;
+            if (tawkScript && tawkScript.parentNode) tawkScript.parentNode.removeChild(tawkScript);
+            tawkScript = null;
+            chatReset();
+            buka(true);
+            chatSetStatus('Chat belum bisa dimuat. Coba lagi, atau sampaikan keperluan Anda lewat Formulir Pengaduan di bawah ini.');
+        }
+        function bukaChat() {
+            try {
+                if (!window.Tawk_API || !Tawk_API.maximize) throw new Error('tawk belum siap');
+                buka(false);
+                Tawk_API.maximize();
+                chatReset();
+                chatSetStatus('');
+            } catch (e) { tawkGagal(); }
+        }
+        function muatTawk() {
+            if (tawkState === 'loading' || tawkState === 'ready') return;
+            tawkState = 'loading';
+            window.Tawk_API = window.Tawk_API || {};
+            window.Tawk_LoadStart = new Date();
+            Tawk_API.onLoad = function () {
+                if (tawkTimer) { clearTimeout(tawkTimer); tawkTimer = null; }
+                tawkState = 'ready';
+                sembunyikanBubble();
+                if (tawkPending) { tawkPending = false; bukaChat(); }
+            };
+            Tawk_API.onChatMinimized = sembunyikanBubble;
+            Tawk_API.onChatEnded = sembunyikanBubble;
+            if (tawkScript && tawkScript.parentNode) tawkScript.parentNode.removeChild(tawkScript);
+            tawkScript = document.createElement('script');
+            tawkScript.async = true;
+            tawkScript.src = 'https://embed.tawk.to/6b28ff0fac552a43c3687239/default';
+            tawkScript.charset = 'UTF-8';
+            tawkScript.setAttribute('crossorigin', '*');
+            tawkScript.onerror = function () { if (tawkPending) tawkGagal(); else { tawkState = 'error'; if (tawkTimer) clearTimeout(tawkTimer); } };
+            tawkTimer = setTimeout(function () {
+                if (tawkState !== 'ready') { if (tawkPending) tawkGagal(); else tawkState = 'error'; }
+            }, 15000);
+            var pertama = document.getElementsByTagName('script')[0];
+            pertama.parentNode.insertBefore(tawkScript, pertama);
+        }
         function buka(tampil) {
             panel.hidden = !tampil;
             kotak.classList.toggle('terbuka', tampil);
@@ -71,8 +138,18 @@
                 var pesan = 'Halo Pemdes ' + kotak.getAttribute('data-nama') + ', saya ingin bertanya.\n(Dari halaman: ' + location.href + ')';
                 wa.href = 'https://wa.me/' + kotak.getAttribute('data-wa') + '?text=' + encodeURIComponent(pesan);
             }
+            if (tampil && tawkState === 'idle') muatTawk();
         }
         pemicu.addEventListener('click', function () { buka(panel.hidden); });
+        if (chat) chat.addEventListener('click', function () {
+            chatSetStatus('');
+            if (tawkState === 'ready') { bukaChat(); return; }
+            tawkPending = true;
+            chat.disabled = true;
+            if (chatLabel) chatLabel.textContent = 'Memuat chat…';
+            chatSetStatus('Memuat chat uji coba…');
+            muatTawk();
+        });
         panel.querySelector('.helpdesk-tutup').addEventListener('click', function () { buka(false); pemicu.focus(); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { buka(false); pemicu.focus(); } });
         document.addEventListener('click', function (e) { if (!panel.hidden && !kotak.contains(e.target)) buka(false); });
