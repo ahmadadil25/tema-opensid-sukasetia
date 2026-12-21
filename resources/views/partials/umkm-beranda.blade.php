@@ -8,25 +8,22 @@
             <h2><i class="fa fa-shopping-basket" aria-hidden="true"></i>&ensp;UMKM Desa Sukasetia</h2>
             <p class="subjudul-bagian">Produk warga Desa Sukasetia, dari kerajinan sampai makanan olahan.</p>
         </div>
-        <div class="umkm-beranda-aksi">
-            <div class="umkm-beranda-panah" id="umkm-beranda-panah" hidden>
-                <button type="button" class="umkm-panah" id="umkm-panah-kiri" aria-label="Geser produk UMKM ke kiri" disabled>
-                    <i class="fa fa-chevron-left" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="umkm-panah" id="umkm-panah-kanan" aria-label="Geser produk UMKM ke kanan">
-                    <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                </button>
-            </div>
-            <a class="umkm-beranda-tombol" href="{{ site_url('lapak') }}">Lihat Lapak UMKM</a>
-        </div>
+        <a class="umkm-beranda-tombol" href="{{ site_url('lapak') }}">Lihat Lapak UMKM</a>
     </div>
-    <div class="umkm-beranda-grid" id="umkm-beranda-grid" aria-label="Produk UMKM, geser untuk melihat lainnya"></div>
+    <div class="umkm-beranda-deret">
+        <div class="umkm-beranda-grid" id="umkm-beranda-grid" aria-label="Produk UMKM, geser untuk melihat lainnya"></div>
+        <button type="button" class="umkm-panah umkm-panah-kiri" id="umkm-panah-kiri" aria-label="Geser produk UMKM ke kiri" disabled hidden>
+            <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="umkm-panah umkm-panah-kanan" id="umkm-panah-kanan" aria-label="Geser produk UMKM ke kanan" hidden>
+            <i class="fa fa-chevron-right" aria-hidden="true"></i>
+        </button>
+    </div>
 </section>
 <script>
     (function () {
         var bagian = document.getElementById('umkm-beranda');
         var grid = document.getElementById('umkm-beranda-grid');
-        var panah = document.getElementById('umkm-beranda-panah');
         var panahKiri = document.getElementById('umkm-panah-kiri');
         var panahKanan = document.getElementById('umkm-panah-kanan');
         if (!bagian || !grid || !window.fetch) return;
@@ -34,9 +31,9 @@
         // Panah hanya tampil bila kartu melebihi lebar yang terlihat;
         // redup/nonaktif di ujung awal dan akhir deret.
         function perbaruiPanah() {
-            if (!panah) return;
+            if (!panahKiri || !panahKanan) return;
             var maks = grid.scrollWidth - grid.clientWidth;
-            panah.hidden = maks <= 4;
+            panahKiri.hidden = panahKanan.hidden = maks <= 4;
             panahKiri.disabled = grid.scrollLeft <= 4;
             panahKanan.disabled = grid.scrollLeft >= maks - 4;
         }
