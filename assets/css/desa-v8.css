@@ -170,6 +170,7 @@ html[data-tema="gelap"] .sotk-halaman { --sotk-gelap: #0f2a20; --sotk-hijau: #5C
 .umkm-beranda-kepala h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); font-weight: 600; color: var(--judul, inherit); }
 .umkm-beranda-tombol { display: inline-block; padding: 10px 20px; border-radius: 999px; background: var(--aksen, #12b886); color: var(--gelap, #06231a) !important; font-weight: 600; text-decoration: none !important; }
 .umkm-beranda-tombol:hover, .umkm-beranda-tombol:focus { filter: brightness(1.08); }
+.umkm-beranda-kaki { display: flex; justify-content: center; margin-top: 18px; }
 .umkm-beranda-grid { display: flex; gap: 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: none; padding: 4px 4px 14px; margin: -4px -4px 0; cursor: grab; }
 .umkm-beranda-grid::-webkit-scrollbar { display: none; }
 .umkm-beranda-grid:active { cursor: grabbing; }

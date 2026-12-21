@@ -8,7 +8,6 @@
             <h2><i class="fa fa-shopping-basket" aria-hidden="true"></i>&ensp;UMKM Desa Sukasetia</h2>
             <p class="subjudul-bagian">Produk warga Desa Sukasetia, dari kerajinan sampai makanan olahan.</p>
         </div>
-        <a class="umkm-beranda-tombol" href="{{ site_url('lapak') }}">Lihat Lapak UMKM</a>
     </div>
     <div class="umkm-beranda-deret">
         <div class="umkm-beranda-grid" id="umkm-beranda-grid" aria-label="Produk UMKM, geser untuk melihat lainnya"></div>
@@ -18,6 +17,9 @@
         <button type="button" class="umkm-panah umkm-panah-kanan" id="umkm-panah-kanan" aria-label="Geser produk UMKM ke kanan" hidden>
             <i class="fa fa-chevron-right" aria-hidden="true"></i>
         </button>
+    </div>
+    <div class="umkm-beranda-kaki">
+        <a class="umkm-beranda-tombol" href="{{ site_url('lapak') }}">Lihat Lapak UMKM</a>
     </div>
 </section>
 <script>
