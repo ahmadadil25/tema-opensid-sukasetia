@@ -100,7 +100,11 @@
             </div>
             @if (!empty($menu_kiri) && !$beranda)
                 <div class="tab-kategori">
-                    <a href="{{ site_url() }}" class="{{ $beranda ? 'aktif' : '' }}">Semua</a>
+                    {{-- Semua = arsip semua artikel OpenSID, bukan beranda
+                         (laporan Ahmad 21 Des 2026: diketuk malah ke beranda).
+                         Rute daftar semua artikel khusus tidak ada: /artikel
+                         404, kategori/semua kosong; /arsip yang benar. --}}
+                    <a href="{{ site_url('arsip') }}">Semua</a>
                     @foreach (collect($menu_kiri)->take(4) as $kat)
                         <a href="{{ ci_route('artikel/kategori/' . $kat['slug']) }}" class="{{ (!empty($judul_kategori) && $title == $kat['kategori']) ? 'aktif' : '' }}">{{ $kat['kategori'] }}</a>
                     @endforeach
