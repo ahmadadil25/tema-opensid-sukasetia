@@ -232,3 +232,6 @@ html[data-tema="gelap"] .kotak-daftar-pengaduan{background:#101d17;color:#e8eeea
 .kotak-daftar-pengaduan .keadaan-kosong{border:0;background:transparent;box-shadow:none;padding:18px 8px 8px}
 .kotak-daftar-pengaduan .tombol-formulir-pengaduan{margin-top:14px}
 @media (max-width:767px){.kotak-daftar-pengaduan{padding:14px;border-radius:12px}}
+
+/* Pengaduan: button di atas daftar di dalam kotak agar tidak tergeser (21 Des 2026) */
+.kotak-daftar-pengaduan .tombol-formulir-pengaduan{margin-top:0;margin-bottom:14px}
