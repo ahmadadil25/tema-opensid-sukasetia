@@ -249,20 +249,31 @@ html[data-tema="gelap"] .kotak-daftar-pengaduan{background:#101d17;color:#e8eeea
 .isi-artikel th {
     background: rgba(127, 127, 127, .14);
 }
+/* Perbaikan: aturan lama .single_page_content menjadikan tr display:table-cell
+   dan tabel display:block, sehingga kolom rusak dan teks vertikal di HP.
+   Kembalikan display tabel yang benar + layout fixed agar muat layar. */
 @media (max-width: 767px) {
-    .isi-artikel table {
-        display: block;
-        width: 100%;
-        max-width: 100%;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
+    body .isi-artikel table {
+        display: table !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: collapse;
+        overflow: visible !important;
     }
-    .isi-artikel th,
-    .isi-artikel td {
-        padding: 6px 8px;
-        font-size: 13px;
-        line-height: 1.4;
-        white-space: normal;
+    body .isi-artikel thead { display: table-header-group !important; }
+    body .isi-artikel tbody { display: table-row-group !important; }
+    body .isi-artikel tr { display: table-row !important; }
+    body .isi-artikel th,
+    body .isi-artikel td {
+        display: table-cell !important;
+        box-sizing: border-box;
+        padding: 6px 5px !important;
+        font-size: 12.5px !important;
+        line-height: 1.35 !important;
+        white-space: normal !important;
         overflow-wrap: anywhere;
+        word-break: break-word;
+        vertical-align: top;
     }
 }
