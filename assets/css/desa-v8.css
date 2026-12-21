@@ -192,3 +192,24 @@ html[data-tema="gelap"] .sotk-halaman { --sotk-gelap: #0f2a20; --sotk-hijau: #5C
 .umkm-panah:hover:not(:disabled), .umkm-panah:focus-visible { filter: brightness(1.12); outline: 2px solid var(--aksen, #12b886); outline-offset: 2px; }
 .umkm-panah:active:not(:disabled) { transform: translateY(-50%) scale(.94); }
 .umkm-panah:disabled { opacity: .32; cursor: default; }
+
+/* Helpdesk: tombol Bantuan melayang kanan bawah, di bawah scroll-to-top */
+.helpdesk{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:1002;font-family:inherit}
+.helpdesk-pemicu{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--aksen,#0f7a58);color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.helpdesk-pemicu:hover,.helpdesk-pemicu:focus-visible{filter:brightness(1.1);outline:2px solid var(--aksen,#12b886);outline-offset:2px}
+body .scrollToTop{bottom:calc(70px + env(safe-area-inset-bottom,0px))!important}
+.helpdesk-panel{position:absolute;right:0;bottom:56px;width:min(360px,calc(100vw - 28px));max-height:min(70vh,560px);overflow-y:auto;background:var(--perm,#fff);color:var(--teks,#17332a);border:1px solid var(--garis,rgba(0,0,0,.12));border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.helpdesk-panel[hidden]{display:none!important}
+.helpdesk-kepala{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--garis,rgba(0,0,0,.1))}
+.helpdesk-judul{font-weight:800;font-size:15px}
+.helpdesk-tutup{border:0;background:transparent;color:inherit;font-size:16px;cursor:pointer;padding:6px}
+.helpdesk-isi{padding:14px 16px;font-size:14px;line-height:1.55}
+.helpdesk-jam{opacity:.8}
+.helpdesk-aksi{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.helpdesk-tombol{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;background:var(--aksen,#0f7a58);color:#fff!important;font-weight:700;text-decoration:none!important}
+.helpdesk-sub{font-size:14px;font-weight:800;margin:14px 0 8px}
+.helpdesk-faq{border-top:1px solid var(--garis,rgba(0,0,0,.1));padding:10px 0}
+.helpdesk-faq summary{cursor:pointer;font-weight:650}
+.helpdesk-faq p{margin:8px 0 0;opacity:.9}
+html[data-tema="gelap"] .helpdesk-panel{background:#17251f;color:#e8eeea;border-color:rgba(255,255,255,.16)}
+@media (max-width:767px){.helpdesk{right:10px}.helpdesk-panel{width:calc(100vw - 20px)}}
