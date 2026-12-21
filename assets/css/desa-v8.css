@@ -219,3 +219,9 @@ html[data-tema="gelap"] .helpdesk-panel{background:#17251f;color:#e8eeea;border-
 .helpdesk-panel{bottom:64px;background:#ffffff;color:#17332a;border-color:rgba(0,0,0,.14);opacity:1}
 html[data-tema="gelap"] .helpdesk-panel{background:#17251f;color:#e8eeea;border-color:rgba(255,255,255,.18)}
 body .scrollToTop{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+
+/* Pengaduan: button Formulir Pengaduan di dalam kotak pengaduan (21 Des 2026) */
+.kotak-pengaduan{background:#ffffff;color:#17332a;border:1px solid rgba(0,0,0,.14);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.10)}
+html[data-tema="gelap"] .kotak-pengaduan{background:#17251f;color:#e8eeea;border-color:rgba(255,255,255,.18)}
+.kotak-pengaduan .toolbar-pengaduan{width:100%}
+@media (max-width:767px){.kotak-pengaduan{padding:14px;border-radius:14px}}
