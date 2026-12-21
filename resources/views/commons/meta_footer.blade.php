@@ -53,8 +53,8 @@
             </details>
         </div>
     </section>
-    <button type="button" class="helpdesk-pemicu" id="helpdesk-pemicu" aria-expanded="false" aria-controls="helpdesk-panel">
-        <i class="fa fa-comments" aria-hidden="true"></i><span>Bantuan</span>
+    <button type="button" class="helpdesk-pemicu" id="helpdesk-pemicu" aria-expanded="false" aria-controls="helpdesk-panel" aria-label="Bantuan">
+        <i class="fa fa-comments" aria-hidden="true"></i>
     </button>
 </div>
 <script>
