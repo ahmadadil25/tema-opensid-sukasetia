@@ -112,13 +112,52 @@ html[data-tema="gelap"] .sotk-halaman { --sotk-gelap: #0f2a20; --sotk-hijau: #5C
 }
 @media (max-width: 560px) { .sotk-isi.sotk-dua { grid-template-columns: 1fr; } .sotk-kades b { font-size: 21px; } }
 
-/* ---------- Hamburger: kontras eksplisit kedua tema (laporan Ahmad 21 Des 2026:
-   tema terang tidak terlihat). Beranda header terang/gelap mengikuti token,
-   halaman dalam pita hijau gelap selalu ikon putih. ---------- */
-html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .navbar-toggle { border-color: #1b5e4b !important; background: #ffffff !important; }
-html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .navbar-toggle .icon-bar { background: #144a3b !important; }
-html[data-tema="gelap"] body:not(.tanpa-hero) .bar-atas .navbar-toggle { border-color: rgba(255, 255, 255, .45) !important; background: #151d19 !important; }
-html[data-tema="gelap"] body:not(.tanpa-hero) .bar-atas .navbar-toggle .icon-bar { background: #e8eeea !important; }
-body.tanpa-hero .bar-atas .navbar-toggle { border-color: rgba(255, 255, 255, .55) !important; background: rgba(4, 41, 31, .35) !important; }
-body.tanpa-hero .bar-atas .navbar-toggle .icon-bar { background: #ffffff !important; }
-.bar-atas .navbar-toggle:hover .icon-bar, .bar-atas .navbar-toggle:focus .icon-bar { opacity: 1; }
+/* ---------- Hamburger rapi (screenshot HP Ahmad 21 Des 2026: kotak abu-abu
+   berstrip putih, tidak menyatu). Akar strip putih: wadah .navbar-default
+   mobile berlatar surface dari tema.css, tombolnya transparan gelap di
+   atasnya. Wadah dibuat transparan, tombol membulat konsisten dengan
+   tombol tema/cari, warna menyatu di kedua tema, beranda & halaman dalam. */
+@media (max-width: 991px) {
+    .bar-atas .navbar-default, .bar-atas .navbar-default .container-fluid,
+    .bar-atas .navbar-header, .bar-atas .navbar-header .row,
+    .bar-atas .navbar-header .col-xs-6 {
+        background: transparent !important; background-image: none !important;
+        border: 0 !important; box-shadow: none !important;
+    }
+    .bar-atas .navbar-toggle {
+        float: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+        width: 46px; height: 44px; margin: 0; padding: 0;
+        border: 1px solid transparent !important; border-radius: 14px !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18) !important;
+        -webkit-tap-highlight-color: transparent;
+        transition: background-color .18s ease, border-color .18s ease;
+    }
+    .bar-atas .navbar-toggle .icon-bar {
+        display: block; width: 20px; height: 2px; margin: 0; border-radius: 2px; opacity: 1;
+        transition: background-color .18s ease;
+    }
+    .bar-atas .navbar-toggle:focus-visible { outline: 2px solid #12b886; outline-offset: 2px; }
+
+    /* Halaman dalam: pita hijau gelap kedua tema, tombol kaca putih */
+    body.tanpa-hero .bar-atas .navbar-toggle { background: rgba(255, 255, 255, .14) !important; border-color: rgba(255, 255, 255, .38) !important; }
+    body.tanpa-hero .bar-atas .navbar-toggle .icon-bar { background: #ffffff !important; }
+    body.tanpa-hero .bar-atas .navbar-toggle:hover, body.tanpa-hero .bar-atas .navbar-toggle:focus { background: rgba(255, 255, 255, .24) !important; }
+    body.tanpa-hero .bar-atas .navbar-toggle:not(.collapsed) { background: #ffffff !important; border-color: #ffffff !important; }
+    body.tanpa-hero .bar-atas .navbar-toggle:not(.collapsed) .icon-bar { background: #0b4d38 !important; }
+
+    /* Beranda tema terang: hijau lembut, ikon hijau tua */
+    html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .navbar-toggle { background: #e9f4ef !important; border-color: #c8ded3 !important; }
+    html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .navbar-toggle .icon-bar { background: #144a3b !important; }
+    html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .navbar-toggle:hover,
+    html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .navbar-toggle:focus { background: #d9ece2 !important; }
+    html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .navbar-toggle:not(.collapsed) { background: #144a3b !important; border-color: #144a3b !important; }
+    html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .navbar-toggle:not(.collapsed) .icon-bar { background: #ffffff !important; }
+
+    /* Beranda tema gelap: kaca gelap, ikon terang */
+    html[data-tema="gelap"] body:not(.tanpa-hero) .bar-atas .navbar-toggle { background: rgba(255, 255, 255, .08) !important; border-color: rgba(255, 255, 255, .22) !important; }
+    html[data-tema="gelap"] body:not(.tanpa-hero) .bar-atas .navbar-toggle .icon-bar { background: #e8eeea !important; }
+    html[data-tema="gelap"] body:not(.tanpa-hero) .bar-atas .navbar-toggle:hover,
+    html[data-tema="gelap"] body:not(.tanpa-hero) .bar-atas .navbar-toggle:focus { background: rgba(255, 255, 255, .16) !important; }
+    html[data-tema="gelap"] body:not(.tanpa-hero) .bar-atas .navbar-toggle:not(.collapsed) { background: #e8eeea !important; border-color: #e8eeea !important; }
+    html[data-tema="gelap"] body:not(.tanpa-hero) .bar-atas .navbar-toggle:not(.collapsed) .icon-bar { background: #151d19 !important; }
+}
