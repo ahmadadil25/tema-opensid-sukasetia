@@ -29,7 +29,6 @@
         </header>
         <div class="helpdesk-isi">
             <p class="helpdesk-sapa">Halo! Pilih bantuan di bawah, atau hubungi kami langsung.</p>
-            <p class="helpdesk-jam"><i class="fa fa-clock-o" aria-hidden="true"></i> Jam layanan: Senin–Jumat, 08.00–15.00 WIB</p>
             <div class="helpdesk-aksi">
                                 <a class="helpdesk-tombol" href="{{ site_url('pengaduan') }}"><i class="fa fa-pencil-square-o" aria-hidden="true"></i> Formulir Pengaduan</a>
                                     <a class="helpdesk-tombol" href="{{ site_url('layanan-mandiri') }}"><i class="fa fa-file-text-o" aria-hidden="true"></i> Layanan Mandiri</a>
@@ -49,7 +48,7 @@
             </details>
             <details class="helpdesk-faq">
                 <summary>Kapan kantor desa buka?</summary>
-                <p>Senin–Jumat, 08.00–15.00 WIB. Di luar jam itu, kirim pesan lewat WhatsApp atau Formulir Pengaduan, nanti dibalas pada jam layanan berikutnya.</p>
+                <p>Informasi jam layanan akan diperbarui. Untuk saat ini, sampaikan keperluan Anda lewat Formulir Pengaduan atau hubungi Pemerintah Desa Sukasetia.</p>
             </details>
         </div>
     </section>
