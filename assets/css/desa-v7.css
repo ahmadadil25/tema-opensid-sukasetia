@@ -204,3 +204,18 @@ body .hero-tombol .btn-aksen:active {
 body .hero-tombol .btn-aksen::before { content: none !important; }
 body .hero-tombol .tautan-kaca { gap: 8px; }
 body .hero-tombol .tautan-kaca::before { content: "\f234"; font-family: FontAwesome; font-weight: normal; font-size: 14px; line-height: 1; }
+
+/* 22 Des 2026: garis bawah Daftar Akun Baru menyatu di bawah ikon + teks.
+   text-decoration hanya menggarisi teks, bukan ikon ::before, jadi garis
+   diganti latar selebar tautan (ikon sampai ujung teks). */
+body .hero-tombol .tautan-kaca {
+    text-decoration: none !important;
+    background-image: linear-gradient(rgba(255, 255, 255, .45), rgba(255, 255, 255, .45)) !important;
+    background-repeat: no-repeat !important;
+    background-size: calc(100% - 8px) 1px !important;
+    background-position: 4px calc(50% + 15px) !important;
+}
+body .hero-tombol .tautan-kaca:hover,
+body .hero-tombol .tautan-kaca:focus {
+    background-image: linear-gradient(#fff, #fff) !important;
+}
