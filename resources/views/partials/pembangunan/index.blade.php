@@ -39,7 +39,7 @@
                     pembangunan.forEach(function(item) {
                         var a = item.attributes;
                         var url = SITE_URL + 'pembangunan/' + a.slug;
-                        var fotoKosong = !a.foto || /no[-_ ]?image|not[-_ ]?available|placeholder/i.test(a.foto);
+                        var fotoKosong = !a.foto || /no[-_ ]?image|not[-_ ]?available|placeholder|404-image|image-not-found/i.test(a.foto);
                         var fotoHTML = fotoKosong
                             ? `<div class="foto-kosong"><i class="fa fa-picture-o" aria-hidden="true"></i><span>Foto belum tersedia</span></div>`
                             : `<img src="${a.foto}" alt="Foto ${a.judul}" loading="lazy"/>`;

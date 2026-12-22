@@ -331,3 +331,12 @@ body .halaman-wilayah { max-width: none; }
   .halaman-wilayah #tabelData tr.tingkat-rt td.nama-wilayah { padding-left: 36px; }
   .wilayah-petunjuk { display: block; margin: 8px 2px 0; font-size: 12.5px; color: var(--redup, inherit); }
 }
+.tata-utama:has(.halaman-wilayah) > [class*="col-"] { width: 100% !important; max-width: 100% !important; flex: 0 0 100% !important; }
+.halaman-wilayah #tabelData tr.tingkat-rw td.nama-wilayah { padding-left: 34px !important; }
+.halaman-wilayah #tabelData tr.tingkat-rt td.nama-wilayah { padding-left: 58px !important; }
+@media (max-width: 767px) {
+  .halaman-wilayah #tabelData { table-layout: fixed; width: 100% !important; min-width: 0 !important; }
+  .halaman-wilayah #tabelData .angka { width: 42px !important; }
+  .halaman-wilayah #tabelData tr.tingkat-rw td.nama-wilayah { padding-left: 18px !important; }
+  .halaman-wilayah #tabelData tr.tingkat-rt td.nama-wilayah { padding-left: 32px !important; }
+}
