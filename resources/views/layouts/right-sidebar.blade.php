@@ -9,7 +9,13 @@
                         <div class="beranda-kiri">
                             @yield('content')
                         </div>
-                        @include('theme::partials.sidebar-kanan', ['dengan_lokasi' => false])
+                        <aside class="beranda-kanan" aria-label="Informasi harian desa">
+                            <section class="agenda-kegiatan" aria-label="Agenda dan kegiatan terdekat">
+                                @includeIf('theme::widgets.agenda', ['judul_widget' => 'Agenda & Kegiatan Terdekat'])
+                            </section>
+                            @includeIf('theme::widgets.aparatur_desa', ['judul_widget' => 'Aparatur Desa'])
+                            @include('theme::partials.hari-ini')
+                        </aside>
                     </div>
                     @include('theme::partials.umkm-beranda')
                     @include('theme::partials.statistik-desa')
@@ -52,17 +58,14 @@
                     </script>
                 </div>
             @else
-                {{-- Sidebar kanan tampil di semua halaman khusus desktop
-                     (keputusan Ahmad 22 Des 2026, membatalkan keputusan
-                     21 Des 2026 yang membatasinya di beranda); mobile
-                     tidak berubah, sidebar disembunyikan CSS. --}}
+                {{-- Sidebar kanan hanya di beranda (keputusan Ahmad 22 Des 2026 malam, membatalkan sidebar semua halaman):
+                     halaman artikel/kategori/arsip tampil full-content. --}}
                 <div class="row tata-utama">
                     <div class="col-lg-12 col-md-12">
                         <div class="content_left">
                             @yield('content')
                         </div>
                     </div>
-                    @include('theme::partials.sidebar-kanan', ['dengan_lokasi' => true])
                 </div>
             @endif
         </div>
