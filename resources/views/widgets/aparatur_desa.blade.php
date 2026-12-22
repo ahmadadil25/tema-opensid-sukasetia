@@ -13,7 +13,10 @@
             </li>
         @endforeach
     </ul>
-    <a class="lihat-semua" href="{{ site_url('pemerintah') }}">Struktur Pemerintahan</a>
+    <div class="tombol-aparatur">
+        <a href="{{ site_url('struktur-organisasi-dan-tata-kerja') }}">Struktur Pemerintahan</a>
+        <a href="{{ site_url('pemerintah') }}">Perangkat Desa</a>
+    </div>
 </div>
 <script>
 (function () {
