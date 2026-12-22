@@ -1468,3 +1468,74 @@ body .statistik-desa .hitung-angka {
         grid-template-columns: minmax(0, 1fr) var(--l-sidebar, 320px);
     }
 }
+
+/* Tabel isi artikel di desktop/tablet (laporan Ahmad 22 Des 2026):
+   aturan lama redesign.css menjadikan semua tr display:table-cell,
+   perbaikan sebelumnya hanya <=767px, sehingga di desktop baris
+   tampil menyamping jadi kolom sempit per huruf dan menimpa sidebar.
+   Kembalikan display tabel yang benar khusus >=768px; mobile tidak
+   diubah. Kolom No. sempit di tengah, Nama lebar, Masa Jabatan
+   tidak membungkus (khusus tabel 3 kolom seperti Sejarah Desa). */
+@media (min-width: 768px) {
+    body .single_page_content.isi-artikel table {
+        display: table !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        table-layout: fixed;
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 1px solid var(--garis);
+        border-radius: 12px;
+        overflow: hidden;
+        margin: 14px 0 22px;
+        font-size: 15px;
+        line-height: 1.5;
+        background: var(--perm);
+    }
+    body .single_page_content.isi-artikel thead { display: table-header-group !important; }
+    body .single_page_content.isi-artikel tbody { display: table-row-group !important; }
+    body .single_page_content.isi-artikel tr { display: table-row !important; }
+    body .single_page_content.isi-artikel th,
+    body .single_page_content.isi-artikel td {
+        display: table-cell !important;
+        box-sizing: border-box;
+        padding: 11px 14px !important;
+        border: 0 !important;
+        border-bottom: 1px solid var(--garis) !important;
+        white-space: normal !important;
+        overflow-wrap: break-word;
+        word-break: normal;
+        vertical-align: middle;
+        color: var(--teks) !important;
+        background: transparent !important;
+    }
+    body .single_page_content.isi-artikel tr:first-child th,
+    body .single_page_content.isi-artikel thead th {
+        background: var(--perm-2) !important;
+        color: var(--judul) !important;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .02em;
+        text-align: left;
+        border-bottom: 2px solid var(--garis-kuat, var(--garis)) !important;
+    }
+    body .single_page_content.isi-artikel tr:last-child td { border-bottom: 0 !important; }
+    body .single_page_content.isi-artikel tbody tr:nth-child(even) td,
+    body .single_page_content.isi-artikel tr:nth-child(even) td { background: var(--perm-2) !important; }
+    body .single_page_content.isi-artikel tr:first-child td { background: var(--perm-2) !important; }
+    /* Tabel 3 kolom (No. | Nama | Masa Jabatan) */
+    body .single_page_content.isi-artikel table:has(> tbody > tr:first-child > th:nth-child(3):last-child) th:nth-child(1),
+    body .single_page_content.isi-artikel table:has(> tbody > tr:first-child > th:nth-child(3):last-child) td:nth-child(1) {
+        width: 64px;
+        text-align: center !important;
+        color: var(--redup) !important;
+        font-variant-numeric: tabular-nums;
+    }
+    body .single_page_content.isi-artikel table:has(> tbody > tr:first-child > th:nth-child(3):last-child) th:nth-child(3),
+    body .single_page_content.isi-artikel table:has(> tbody > tr:first-child > th:nth-child(3):last-child) td:nth-child(3) {
+        width: 180px;
+        text-align: center !important;
+        white-space: nowrap !important;
+        font-variant-numeric: tabular-nums;
+    }
+}
