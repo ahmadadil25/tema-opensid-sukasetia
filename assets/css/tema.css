@@ -1385,3 +1385,9 @@ body .sambutan-kades-penuh .sisa-sambutan-tunggu.sisa-sambutan-muncul {
         transition: none;
     }
 }
+
+/* Angka statistik yang menghitung naik: lebar digit tetap agar tidak
+   bergeser selama animasi. */
+body .statistik-desa .hitung-angka {
+    font-variant-numeric: tabular-nums;
+}

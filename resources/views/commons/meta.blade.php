@@ -124,7 +124,7 @@
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-400-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-600-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 {{-- Bundel generate dari modern+minimal+tema+redesign+redesign-menu+redesign-font+layout-v2+desa-v7+desa-v8 (urutan sama); sumber tetap di file aslinya, regenerate bundel + naikkan r= bila sumber berubah. --}}
-<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p69">
+<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p70">
 @if ($segmen === '')
 <script>
     /* Refresh beranda harus kembali ke atas, bukan memulihkan posisi scroll
@@ -315,6 +315,88 @@
             io.observe(bagian);
             /* Pengaman: bila tidak pernah masuk layar, kembalikan teks penuh
                agar tidak tertahan kosong (mis. JS lain mengganggu observer). */
+            setTimeout(function () { io.disconnect(); tuntaskan(); }, 60000);
+        });
+    })();
+</script>
+<script>
+    /* Animasi menghitung angka ringkasan Statistik (keputusan Ahmad 22 Des
+       2026): total jiwa, laki-laki, perempuan, dan KK menghitung naik
+       sekali saat bagian masuk layar, sekitar 1,5 detik dan melambat di
+       akhir. APBDes dan kartu "Belum tersedia" tidak ikut. Reduced-motion
+       / tanpa IntersectionObserver -> angka tampil langsung seperti biasa.
+       Nilai diambil dari teks yang dirender server (dinamis dari data),
+       format ribuan Indonesia (titik). */
+    (function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!('IntersectionObserver' in window)) return;
+        document.addEventListener('DOMContentLoaded', function () {
+            var bagian = document.querySelector('.statistik-desa');
+            if (!bagian) return;
+            var kartu = bagian.querySelectorAll('.grid-angka-desa .kartu-angka-desa');
+            if (kartu.length < 2) return;
+            function angkaDari(teks) {
+                var bersih = (teks || '').replace(/[^\d]/g, '');
+                return bersih ? parseInt(bersih, 10) : null;
+            }
+            function format(n) {
+                return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            }
+            var target = [];
+            /* Kartu pertama: total jiwa + rincian laki-laki/perempuan.
+               Kartu kedua: kepala keluarga. Kartu dusun/RW-RT tidak ikut. */
+            [0, 1].forEach(function (idx) {
+                var el = kartu[idx].querySelector('.angka-desa');
+                if (!el) return;
+                var nilai = angkaDari(el.textContent);
+                if (nilai === null || nilai <= 0) return;
+                el.setAttribute('aria-label', el.textContent.trim());
+                var span = document.createElement('span');
+                span.className = 'hitung-angka';
+                span.setAttribute('aria-hidden', 'true');
+                span.textContent = '0';
+                el.textContent = '';
+                el.appendChild(span);
+                target.push({ el: span, nilai: nilai });
+            });
+            var rinci = kartu[0].querySelector('.rinci-angka-desa');
+            if (rinci) {
+                var cocok = (rinci.textContent || '').match(/Laki-laki\s*([\d.]+)[\s\S]*Perempuan\s*([\d.]+)/);
+                if (cocok) {
+                    rinci.setAttribute('aria-label', rinci.textContent.replace(/\s+/g, ' ').trim());
+                    rinci.innerHTML = 'Laki-laki <span class="hitung-angka" aria-hidden="true">0</span> &middot; Perempuan <span class="hitung-angka" aria-hidden="true">0</span>';
+                    var spanRinci = rinci.querySelectorAll('.hitung-angka');
+                    target.splice(1, 0,
+                        { el: spanRinci[0], nilai: angkaDari(cocok[1]) },
+                        { el: spanRinci[1], nilai: angkaDari(cocok[2]) });
+                }
+            }
+            if (!target.length) return;
+            var selesai = false;
+            function tuntaskan() {
+                if (selesai) return;
+                selesai = true;
+                target.forEach(function (t) { t.el.textContent = format(t.nilai); });
+            }
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting || selesai) return;
+                    io.disconnect();
+                    var durasi = 1500, awal = null;
+                    function langkah(waktu) {
+                        if (selesai) return;
+                        if (awal === null) awal = waktu;
+                        var p = Math.min((waktu - awal) / durasi, 1);
+                        var eased = 1 - Math.pow(1 - p, 3);
+                        target.forEach(function (t) { t.el.textContent = format(t.nilai * eased); });
+                        if (p < 1) requestAnimationFrame(langkah);
+                        else tuntaskan();
+                    }
+                    requestAnimationFrame(langkah);
+                });
+            }, { threshold: 0.35 });
+            io.observe(bagian);
+            /* Pengaman: angka tidak boleh tertahan 0 bila observer gagal. */
             setTimeout(function () { io.disconnect(); tuntaskan(); }, 60000);
         });
     })();
