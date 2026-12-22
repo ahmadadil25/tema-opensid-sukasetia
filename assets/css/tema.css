@@ -1405,3 +1405,43 @@ body .statistik-desa .hitung-angka {
 @media (max-width: 991px) {
     body .beranda-kanan .agenda-kegiatan { margin-bottom: 20px; }
 }
+
+/* Lokasi Kantor Desa di paling bawah kolom kanan, di bawah Cuaca, khusus
+   desktop (keputusan Ahmad 22 Des 2026). Node dipindah JS pada >=992px;
+   di mobile bagian ini tetap sesudah Statistik seperti semula. */
+@media (min-width: 992px) {
+    /* Cuaca bukan lagi item terakhir kolom kanan: garis pemisahnya kembali. */
+    body .beranda-kanan .hari-ini-grid > :last-child {
+        border-bottom: 1px solid var(--garis) !important;
+        padding-bottom: 26px !important;
+        margin-bottom: 26px !important;
+    }
+    body .beranda-kanan .lokasi-kantor {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border-top: 0;
+    }
+    body .beranda-kanan .lokasi-kantor .single_bottom_rightbar {
+        padding: 0 !important;
+        margin: 0 !important;
+        border-bottom: 0 !important;
+    }
+    body .beranda-kanan .lokasi-kantor .single_bottom_rightbar > h2 {
+        font-size: 20px !important;
+        margin: 0 0 14px;
+    }
+    body .beranda-kanan .lokasi-kantor .info-desa td { font-size: 13.5px; }
+    body .beranda-kanan .lokasi-kantor .info-desa td:first-child { width: 30% !important; }
+    body .beranda-kanan .lokasi-kantor .box-body {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    body .beranda-kanan .lokasi-kantor #map_canvas {
+        width: 100%;
+        height: 260px !important;
+    }
+    body .beranda-kanan .lokasi-kantor #collapse2 { margin: 0 !important; }
+    body .beranda-kanan .lokasi-kantor a.tautan-peta { align-self: flex-start; }
+}
