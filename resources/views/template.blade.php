@@ -93,8 +93,9 @@
             var dalam = document.querySelector('.bar-dalam');
             if (!alat || !dalam) return;
             var kurangiGerak = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var DURASI = 300;
+            var DURASI = 260;
             var animasiSampai = 0;
+            var animasiId = 0;
             function perbaruiTop(panel, kepala) {
                 if (panel && kepala) panel.style.top = window.innerWidth <= 991 ? kepala.getBoundingClientRect().bottom + 'px' : '';
             }
@@ -125,12 +126,22 @@
                 // (terutama panel tertutup, saat yang terlihat hanya konten
                 // di bawah header). Kelas dilepas begitu animasi selesai.
                 document.documentElement.classList.add('alat-animasi');
+                var idSaya = ++animasiId;
                 var panelTerbuka = panel.classList.contains('in') || panel.classList.contains('collapsing');
                 var menu = panel.querySelector('.navbar-nav');
+                // Posisi awal diukur apa adanya, termasuk transform animasi
+                // sebelumnya bila arah scroll berbalik di tengah jalan, lalu
+                // transform lama dibersihkan sebelum posisi akhir diukur.
+                // Dulu pembalikan arah saat animasi berjalan dipindah
+                // seketika tanpa animasi, itu yang terasa meloncat di HP.
                 var rAlat0 = alat.getBoundingClientRect();
                 var rMenu0 = panelTerbuka && menu ? menu.getBoundingClientRect() : null;
                 var tinggi0 = dalam.getBoundingClientRect().height;
                 var topPanel0 = panel.getBoundingClientRect().top;
+                alat.classList.remove('alat-masuk');
+                alat.style.transform = '';
+                alat.style.opacity = '';
+                if (menu) menu.style.transform = '';
                 pindahDom(pindah, panel);
                 var tinggi1 = dalam.getBoundingClientRect().height;
                 dalam.style.height = tinggi0 + 'px';
@@ -144,13 +155,13 @@
                 var rMenu1 = rMenu0 && menu ? menu.getBoundingClientRect() : null;
                 panel.style.top = topPanel0 + 'px';
                 var gerak = [];
+                // Panel tertutup dan alat kembali ke header: alat memudar
+                // masuk di loop rAF yang sama, bukan animasi CSS terpisah
+                // yang easing/durasinya tidak sinkron dengan tinggi header.
+                var pudarMasuk = !panelTerbuka && !pindah;
                 if (panelTerbuka && rAlat0.height) {
                     gerak.push([alat, rAlat0, rAlat1]);
                     if (rMenu1) gerak.push([menu, rMenu0, rMenu1]);
-                } else if (!pindah) {
-                    alat.classList.remove('alat-masuk');
-                    void alat.offsetWidth;
-                    alat.classList.add('alat-masuk');
                 }
                 gerak.forEach(function (g) {
                     g[0].style.transition = 'none';
@@ -159,10 +170,18 @@
                 animasiSampai = Date.now() + DURASI + 60;
                 var mulai = null;
                 function langkah(saat) {
+                    if (idSaya !== animasiId) return;
                     if (mulai === null) mulai = saat;
                     var t = Math.min(1, (saat - mulai) / DURASI);
-                    var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+                    // Ease-out kubik: mulai mengikuti jari, melambat halus
+                    // di akhir; ease-in-out lama terasa menahan lalu ngebut
+                    // di tengah saat halaman sedang momentum scroll.
+                    var e = 1 - Math.pow(1 - t, 3);
                     dalam.style.height = (tinggi0 + (tinggi1 - tinggi0) * e) + 'px';
+                    if (pudarMasuk) {
+                        alat.style.opacity = String(e);
+                        alat.style.transform = 'translate3d(0,' + (-8 * (1 - e)) + 'px,0)';
+                    }
                     var topPanel = topPanel0 + (topPanel1 - topPanel0) * e;
                     panel.style.top = topPanel + 'px';
                     gerak.forEach(function (g) {
@@ -180,12 +199,13 @@
                         requestAnimationFrame(langkah);
                     } else {
                         dalam.style.height = '';
+                        alat.style.opacity = '';
+                        alat.style.transform = '';
                         gerak.forEach(function (g) {
                             g[0].style.transition = '';
                             g[0].style.transform = '';
                             g[0].style.willChange = '';
                         });
-                        alat.classList.remove('alat-masuk');
                         document.documentElement.classList.remove('alat-animasi');
                         animasiSampai = 0;
                         perbaruiTop(panel, kepala);
@@ -203,7 +223,10 @@
                 document.body.classList.toggle('tergulir', pindah);
                 var kepala = document.querySelector('.bar-atas');
                 var perluPindah = panel && ((pindah && alat.parentNode !== panel) || (!pindah && alat.parentNode !== dalam));
-                if (perluPindah && !kurangiGerak && window.innerWidth <= 991 && Date.now() >= animasiSampai) {
+                if (perluPindah && !kurangiGerak && window.innerWidth <= 991) {
+                    // Boleh menginterupsi animasi yang sedang jalan: loop
+                    // lama berhenti lewat animasiId dan yang baru mulai dari
+                    // posisi layar saat ini, tanpa lompatan seketika.
                     pindahHalus(pindah, panel, kepala);
                 } else {
                     if (perluPindah) pindahDom(pindah, panel);
