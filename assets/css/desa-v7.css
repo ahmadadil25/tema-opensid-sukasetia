@@ -321,23 +321,31 @@ body #berita .ringkas-beranda .artikel-item h3 a {
     body #berita .ringkas-beranda .artikel-item h3 { font-size: 16.5px !important; }
 }
 
-/* Tombol Baca Selengkapnya kartu berita: gaya sama tombol Sambutan (btn-aksen). */
+/* Tombol Baca Selengkapnya kartu berita: tanpa latar di mobile dan
+   desktop (keputusan Dil 22 Des 2026), teks aksen saja seperti
+   sebelumnya. Target klik tetap 40px, hover/fokus bergaris bawah,
+   fokus keyboard beroutline jelas. */
 body #berita .ringkas-beranda .artikel-item .lanjut {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    height: 40px; padding: 0 18px; border-radius: 8px;
-    background: var(--aksen) !important; border: 1px solid var(--aksen) !important;
-    color: var(--color-on-accent) !important;
+    height: 40px; padding: 0 2px; border-radius: 8px;
+    background: transparent !important; border: 1px solid transparent !important;
+    color: var(--aksen-teks) !important;
     font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap;
     box-shadow: none !important; transform: none !important;
-    transition: background-color .15s, border-color .15s, color .15s;
+    transition: color .15s;
 }
 body #berita .ringkas-beranda .artikel-item .lanjut:hover,
-body #berita .ringkas-beranda .artikel-item .lanjut:focus {
-    background: var(--aksen-tua) !important; border-color: var(--aksen-tua) !important;
-    color: var(--color-on-accent) !important; text-decoration: none;
+body #berita .ringkas-beranda .artikel-item .lanjut:focus,
+body #berita .ringkas-beranda .artikel-item .lanjut:active {
+    background: transparent !important; border-color: transparent !important;
+    color: var(--aksen-tua) !important; text-decoration: underline;
+    text-underline-offset: 3px;
+}
+body #berita .ringkas-beranda .artikel-item .lanjut:focus-visible {
+    outline: 2px solid var(--aksen-teks); outline-offset: 2px;
 }
 @media (max-width: 767px) {
-    body #berita .ringkas-beranda .artikel-item .lanjut { padding: 0 14px; font-size: 13px; }
+    body #berita .ringkas-beranda .artikel-item .lanjut { padding: 0 2px; font-size: 13px; }
 }
 
 /* Tombol Lihat semua berita: gaya sama btn-aksen. */
