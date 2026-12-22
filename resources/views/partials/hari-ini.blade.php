@@ -1,23 +1,17 @@
 <section class="hari-ini" aria-label="Jadwal sholat dan cuaca">
     <div class="hari-ini-grid">
         <article class="kartu-sholat">
-            <div class="kartu-atas"><h3><i class="fa fa-moon-o"></i> Jadwal Sholat</h3><div class="tanggal-sholat"><span id="tanggal-masehi"></span><span id="tanggal-hijriah"></span></div></div>
-            <div class="sholat-berikutnya"><span id="nama-berikutnya">Memuat jadwal…</span><strong id="jam-berikutnya">--.--</strong><span id="hitung-mundur"></span></div>
+            <div class="kartu-atas"><h3><i class="fa fa-moon-o"></i> Jadwal Sholat</h3><span class="tanggal-sholat" id="tanggal-hijriah"></span></div>
+            <div class="sholat-berikutnya"><div class="berikutnya-kiri"><span id="nama-berikutnya">Memuat jadwal…</span><strong id="jam-berikutnya">--.--</strong></div><span id="hitung-mundur"></span></div>
             <div class="daftar-sholat" id="daftar-sholat"></div>
             <p class="catatan-kartu" id="imsak-terbit"></p>
-            <svg class="siluet-masjid-svg" viewBox="0 0 508 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V52h70V34l8-14 8 14v18h84V48c0-18 18-24 42-34 24-10 38-20 42-34 4 14 18 24 42 34 24 10 42 16 42 34v4h84V34l8-14 8 14v18h70v18z"/></svg>
-            <p class="catatan-kartu">Desa Sukasetia dan sekitarnya · kriteria Kemenag RI · Ashar Syafi'i</p>
         </article>
         <article class="kartu-cuaca">
-            <div class="kartu-atas"><h3><i class="fa fa-cloud"></i> Cuaca Sukasetia</h3><span class="lencana-bmkg">Prakiraan BMKG</span></div>
-            <p class="lokasi-cuaca">Desa Sukasetia, Kec. Cisayong</p>
-            <div class="cuaca-utama"><i id="ikon-cuaca" class="fa fa-cloud"></i><strong id="suhu-cuaca">--°</strong><span id="kondisi-cuaca">Memuat cuaca…</span></div>
-            <p id="hujan-berikutnya"></p>
-            <div class="chip-cuaca"><span id="lembap-cuaca"></span><span id="angin-cuaca"></span></div>
+            <div class="kartu-atas"><div><h3><i class="fa fa-cloud"></i> Cuaca Sukasetia</h3><p class="lokasi-cuaca">Desa Sukasetia, Kec. Cisayong</p></div><span class="lencana-bmkg">BMKG</span></div>
+            <div class="cuaca-utama"><i id="ikon-cuaca" class="fa fa-cloud"></i><strong id="suhu-cuaca">--°</strong><span id="kondisi-cuaca">Memuat cuaca…</span><div class="chip-cuaca"><span id="lembap-cuaca"></span><span id="angin-cuaca"></span></div></div>
             <div class="strip-cuaca" id="strip-cuaca"></div>
-            <div class="ringkasan-cuaca" id="ringkasan-cuaca"></div>
-            <p class="catatan-kartu" id="diperbarui-cuaca"></p>
-            <p class="catatan-kartu">Sumber: <a href="https://www.bmkg.go.id/" target="_blank" rel="noopener noreferrer">BMKG</a></p>
+            <p class="ringkasan-cuaca" id="ringkasan-cuaca"></p>
+            <p class="catatan-kartu"><span id="diperbarui-cuaca"></span> · Sumber: <a href="https://www.bmkg.go.id/" target="_blank" rel="noopener noreferrer">BMKG</a></p>
         </article>
     </div>
 </section>
@@ -27,7 +21,6 @@
     function sekarangJakarta() { return new Date(new Date().toLocaleString('en-US', { timeZone: zona })); }
     function jam(teks) { return teks.replace(':', '.'); }
     var kini = sekarangJakarta();
-    document.getElementById('tanggal-masehi').textContent = kini.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     var tanggal = String(kini.getDate()).padStart(2, '0') + '-' + String(kini.getMonth() + 1).padStart(2, '0') + '-' + kini.getFullYear();
     fetch('https://api.aladhan.com/v1/timings/' + tanggal + '?latitude=-7.23133369&longitude=108.13011257&method=20')
         .then(function (r) { return r.json(); })
@@ -40,7 +33,7 @@
                 var kotak = document.createElement('div'); kotak.className = 'kotak-sholat'; kotak.dataset.nama = item[0]; kotak.dataset.jam = item[1];
                 kotak.innerHTML = '<span></span><strong></strong>'; kotak.querySelector('span').textContent = item[0]; kotak.querySelector('strong').textContent = jam(item[1]); wadah.appendChild(kotak);
             });
-            document.getElementById('imsak-terbit').textContent = 'Imsak ' + jam(t.Imsak) + ' · Terbit ' + jam(t.Sunrise);
+            document.getElementById('imsak-terbit').textContent = 'Imsak ' + jam(t.Imsak) + ' · Terbit ' + jam(t.Sunrise) + ' · Sukasetia · kriteria Kemenag RI · Ashar Syafi\'i';
             function perbarui() {
                 var now = sekarangJakarta(), berikut = null;
                 daftar.forEach(function (item) {
@@ -71,27 +64,23 @@
             document.getElementById('ikon-cuaca').className = 'fa ' + ikonCuaca(pertama.weather_desc);
             document.getElementById('lembap-cuaca').textContent = 'Lembap ' + pertama.hu + '%';
             document.getElementById('angin-cuaca').textContent = 'Angin ' + String(pertama.ws).replace('.', ',') + ' km/j';
-            var hujan = tampil.slice(1).filter(function (slot) { return (slot.tp ?? 0) > 0 || /hujan|petir/i.test(slot.weather_desc); })[0];
-            document.getElementById('hujan-berikutnya').textContent = 'Prakiraan pukul ' + pertama.local_datetime.slice(11, 16).replace(':', '.') + ' WIB' + (hujan ? ' · hujan berikutnya pukul ' + hujan.local_datetime.slice(11, 16).replace(':', '.') : '');
             var strip = document.getElementById('strip-cuaca');
             tampil.forEach(function (slot, i) {
                 var item = document.createElement('div'); item.className = 'item-cuaca';
-                item.innerHTML = '<span></span><i></i><strong></strong><small></small><div class="batang-hujan"><b></b></div><em></em>';
+                item.innerHTML = '<span></span><i></i><strong></strong><small></small><em></em>';
                 item.querySelector('span').textContent = slot.local_datetime.slice(11, 16).replace(':', '.');
                 item.querySelector('i').className = 'fa ' + ikonCuaca(slot.weather_desc);
                 item.querySelector('strong').textContent = slot.t + '°'; item.querySelector('small').textContent = slot.weather_desc;
-                if (slot.tp == null) { item.querySelector('em').style.display = 'none'; item.querySelector('.batang-hujan').style.display = 'none'; } else { item.querySelector('em').textContent = String(slot.tp).replace('.', ',') + ' mm'; item.querySelector('.batang-hujan b').style.height = Math.min(34, 3 + slot.tp * 3) + 'px'; } strip.appendChild(item);
+                if (slot.tp == null) { item.querySelector('em').style.display = 'none'; } else { item.querySelector('em').textContent = String(slot.tp).replace('.', ',') + ' mm'; } strip.appendChild(item);
             });
-            var ringkasan = document.getElementById('ringkasan-cuaca');
+            var ringkasan = [];
             hasil.data[0].cuaca.slice(0, 3).forEach(function (hari, i) {
                 var suhu = hari.map(function (slot) { return slot.t; });
                 var nama = i === 0 ? (hari.length < 8 ? 'Malam ini' : 'Hari ini') : new Date(hari[0].local_datetime.replace(' ', 'T')).toLocaleDateString('id-ID', { weekday: 'long' });
-                var kotak = document.createElement('div'); kotak.innerHTML = '<span></span><strong></strong>';
-                kotak.querySelector('span').textContent = nama;
-                kotak.querySelector('strong').textContent = Math.max.apply(null, suhu) + '°/ ' + Math.min.apply(null, suhu) + '°';
-                ringkasan.appendChild(kotak);
+                ringkasan.push(nama + ' ' + Math.max.apply(null, suhu) + '°/' + Math.min.apply(null, suhu) + '°');
             });
-            document.getElementById('diperbarui-cuaca').textContent = 'Prakiraan per 3 jam · diperbarui ' + kini.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.') + ' WIB';
+            document.getElementById('ringkasan-cuaca').textContent = ringkasan.join(' · ');
+            document.getElementById('diperbarui-cuaca').textContent = 'Per 3 jam · diperbarui ' + kini.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.') + ' WIB';
         })
         .catch(function () { document.getElementById('kondisi-cuaca').textContent = 'Cuaca BMKG belum dapat dimuat'; });
 })();
