@@ -95,10 +95,11 @@
         @if ($beranda)
             @php
                 // Sambutan Kepala Desa bagian sendiri tetap di atas Berita &
-                // Kegiatan Terbaru (keputusan Ahmad 22 Des 2026), dinamis dari
-                // artikel panel admin slug sambutan-kepala-desa: operator edit
-                // judul/isi/foto artikel itu, bagian ini ikut berubah. Artikel
-                // tidak ada/nonaktif -> bagian disembunyikan, beranda tetap tampil.
+                // Kegiatan Terbaru dan ditampilkan penuh di beranda (keputusan
+                // Ahmad 22 Des 2026), dinamis dari artikel panel admin slug
+                // sambutan-kepala-desa: operator edit judul/isi/foto artikel
+                // itu, bagian ini ikut berubah. Artikel tidak ada/nonaktif ->
+                // bagian disembunyikan, beranda tetap tampil.
                 $sambutan_kades = null;
                 try {
                     $sambutan_kades = \App\Models\Artikel::active()
@@ -111,21 +112,17 @@
                 @php
                     $sambutan_foto = !empty($sambutan_kades['gambar'])
                         && is_file(LOKASI_FOTO_ARTIKEL . 'sedang_' . $sambutan_kades['gambar']);
-                    $sambutan_ringkas = trim(strip_tags(potong_teks($sambutan_kades['isi'], 320)));
                 @endphp
                 <section class="sambutan-kades" aria-label="{{ $sambutan_kades['judul'] }}">
                     @if ($sambutan_foto)
-                        <a class="sambutan-kades-foto" href="{{ $sambutan_kades->url_slug }}" tabindex="-1" aria-hidden="true">
-                            <img data-src="{{ AmbilFotoArtikel($sambutan_kades['gambar'], 'sedang') }}" src="{{ asset('images/img-loader.gif') }}" class="yall_lazy" alt="" loading="lazy" decoding="async" />
-                        </a>
+                        <figure class="sambutan-kades-foto">
+                            <img data-src="{{ AmbilFotoArtikel($sambutan_kades['gambar'], 'sedang') }}" src="{{ asset('images/img-loader.gif') }}" class="yall_lazy" alt="Kepala Desa Sukasetia" loading="lazy" decoding="async" />
+                        </figure>
                     @endif
                     <div class="sambutan-kades-isi">
                         <p class="sambutan-kades-label"><i class="fa fa-quote-left" aria-hidden="true"></i> Sambutan Kepala Desa</p>
                         <h2>{{ $sambutan_kades['judul'] }}</h2>
-                        @if ($sambutan_ringkas !== '')
-                            <p class="sambutan-kades-ringkas">{{ $sambutan_ringkas }}</p>
-                        @endif
-                        <a class="btn-aksen sambutan-kades-tombol" href="{{ $sambutan_kades->url_slug }}">Baca Selengkapnya <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                        <div class="sambutan-kades-penuh">{!! $sambutan_kades['isi'] !!}</div>
                     </div>
                 </section>
             @endif
