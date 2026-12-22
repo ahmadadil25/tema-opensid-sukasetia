@@ -116,17 +116,62 @@
             // jangan tampil di Berita Terbaru beranda. Pengecualian: Sambutan
             // Kepala Desa memang ditampilkan di Berita & Kegiatan (keputusan
             // Ahmad 19 Des 2026), jadi slug itu lolos saringan statis.
-            $daftar_artikel = $beranda
-                ? collect($artikel)->reject(fn ($p) => ($p['tipe'] ?? '') === 'statis'
-                    && ($p['slug'] ?? '') !== 'sambutan-kepala-desa')->take(4)
-                : $artikel;
+            // Beranda: maksimal 10 berita terbaru dalam area gulir vertikal
+            // (keputusan Ahmad 22 Des 2026). Data bawaan $artikel hanya
+            // memuat satu halaman (4 kartu), jadi ambil langsung dari model
+            // artikel panel admin. Saringan sama seperti sebelumnya: halaman
+            // statis/agenda/keuangan bukan berita, kecuali Sambutan Kepala
+            // Desa. Gagal baca -> cadangan data bawaan, beranda tetap tampil.
+            $daftar_artikel = $artikel;
+            if ($beranda) {
+                try {
+                    $daftar_artikel = \App\Models\Artikel::active()
+                        ->whereNotIn('tipe', ['agenda', 'keuangan'])
+                        ->where(function ($q) {
+                            $q->where('tipe', '!=', 'statis')
+                                ->orWhere('slug', 'sambutan-kepala-desa');
+                        })
+                        ->orderByDesc('tgl_upload')->orderByDesc('id')
+                        ->take(10)->get()
+                        ->each(fn ($p) => $p->setAttribute('owner', $p->author->nama ?? 'ADMIN'));
+                } catch (\Throwable $e) {
+                    $daftar_artikel = collect($artikel)->reject(fn ($p) => ($p['tipe'] ?? '') === 'statis'
+                        && ($p['slug'] ?? '') !== 'sambutan-kepala-desa')->take(10);
+                }
+            }
         @endphp
         @if (collect($daftar_artikel)->count() > 0)
+            @if ($beranda)
+            <div class="bungkus-gulir-berita">
+                <div class="gulir-berita" id="gulir-berita" tabindex="0" aria-label="Daftar berita terbaru, dapat digeser ke bawah">
+            @endif
             <div class="daftar-artikel {{ $beranda ? 'ringkas-beranda' : '' }}">
                 @foreach ($daftar_artikel as $post)
                     @include('theme::partials.artikel.list', ['post' => $post])
                 @endforeach
             </div>
+            @if ($beranda)
+                </div>
+                @if (collect($daftar_artikel)->count() > 4)
+                    <span class="petunjuk-gulir-berita" aria-hidden="true"><i class="fa fa-angle-down"></i> Geser untuk berita lainnya</span>
+                @endif
+            </div>
+            <script>
+            (function () {
+                var gulir = document.getElementById('gulir-berita');
+                if (!gulir) return;
+                var bungkus = gulir.parentElement;
+                function perbarui() {
+                    var diUjung = gulir.scrollTop + gulir.clientHeight >= gulir.scrollHeight - 8;
+                    var bisaGulir = gulir.scrollHeight > gulir.clientHeight + 8;
+                    bungkus.classList.toggle('gulir-berita-ujung', diUjung || !bisaGulir);
+                }
+                gulir.addEventListener('scroll', perbarui, { passive: true });
+                window.addEventListener('resize', perbarui);
+                perbarui();
+            })();
+            </script>
+            @endif
             @if ($beranda)
                 @php $kat_pertama = !empty($menu_kiri) ? collect($menu_kiri)->first() : null; @endphp
                 @if ($kat_pertama)
