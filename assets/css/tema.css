@@ -1445,3 +1445,19 @@ body .statistik-desa .hitung-angka {
     body .beranda-kanan .lokasi-kantor #collapse2 { margin: 0 !important; }
     body .beranda-kanan .lokasi-kantor a.tautan-peta { align-self: flex-start; }
 }
+
+/* Sidebar kanan di semua halaman khusus desktop (keputusan Ahmad
+   22 Des 2026): isi sama seperti kolom kanan beranda (Agenda, Aparatur,
+   Jadwal Sholat, Cuaca, Lokasi Kantor Desa). Mobile tidak berubah:
+   sidebar halaman lain disembunyikan, isi utama selebar semula. */
+@media (max-width: 991px) {
+    body .sidebar-halaman { display: none !important; }
+}
+@media (min-width: 992px) {
+    body .sidebar-halaman { min-width: 0; }
+    /* Agenda di kolom kanan halaman lain sama seperti beranda desktop. */
+    body .sidebar-halaman .agenda-kegiatan { margin-bottom: 0; }
+}
+@media print {
+    body .sidebar-halaman { display: none !important; }
+}
