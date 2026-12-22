@@ -194,3 +194,34 @@ body .hero-tombol .btn-aksen:active {
     transform: none !important;
     text-shadow: none !important;
 }
+
+/* 22 Des 2026 (p35): Ahmad masih melihat bayangan di tombol hero tema
+   terang. Computed style membuktikan tombol/parent/pseudo sudah
+   box-shadow/filter none dan latar flat; gelapnya adalah overlay hero
+   kiri .68/.58 + foto gelap di kiri-bawah tombol (piksel kiri tombol
+   ~RGB 25-38,50-61), terbaca sebagai halo. Tema terang kini memakai
+   wash terang kuat di sisi teks/tombol dan teks gelap, sehingga tepi
+   tombol bersih tanpa pita gelap. Tema gelap tidak diubah. */
+html[data-tema="terang"] body .hero-foto {
+    background: linear-gradient(90deg, rgba(243, 250, 245, .92) 0%, rgba(243, 250, 245, .84) 46%, rgba(243, 250, 245, .52) 74%, rgba(243, 250, 245, .30) 100%) 0 0 / 100% 100% no-repeat,
+        var(--hero-foto, linear-gradient(135deg, #dff3e7, #9fd8bb)) center right / cover no-repeat !important;
+}
+html[data-tema="terang"] body .hero-foto h1 { color: #0a2c20 !important; text-shadow: none !important; }
+html[data-tema="terang"] body .hero-foto h1 span { color: #067a56 !important; }
+html[data-tema="terang"] body .hero-sub { color: rgba(16, 48, 37, .90) !important; text-shadow: none !important; }
+html[data-tema="terang"] body .hero-foto .hero-isi p.hero-tagline {
+    color: #0a2c20 !important; -webkit-text-fill-color: #0a2c20 !important;
+    background: rgba(255, 255, 255, .68) !important;
+    border-color: rgba(10, 60, 44, .16) !important;
+    box-shadow: none !important;
+}
+html[data-tema="terang"] body .hero-tombol .tautan-hero,
+html[data-tema="terang"] body .hero-tombol .tautan-kaca {
+    color: #0a2c20 !important; text-decoration-color: rgba(10, 60, 44, .45) !important;
+    text-shadow: none !important; box-shadow: none !important;
+}
+html[data-tema="terang"] body .hero-tombol .tautan-kaca:hover { text-decoration-color: #0a2c20 !important; }
+@media (min-width: 992px) {
+    html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .brand-nama { color: #0a2c20 !important; }
+    html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .brand-sub { color: rgba(16, 48, 37, .78) !important; }
+}
