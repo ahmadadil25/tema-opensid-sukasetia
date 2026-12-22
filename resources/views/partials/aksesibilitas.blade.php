@@ -38,9 +38,10 @@
             <button type="button" class="akses-atur-ulang" id="akses-atur-ulang">Atur ulang ke normal</button>
         </div>
     </section>
-    <button type="button" class="akses-pemicu" id="akses-pemicu" aria-expanded="false" aria-controls="akses-panel">
-        <svg class="akses-ikon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="4.6" r="2.1" fill="currentColor"/><path fill="currentColor" d="M20.4 8.2c-2.7.7-5.5 1-8.4 1s-5.7-.3-8.4-1l-.5 2c2.4.6 4.8 1 7.2 1.1v3.4l-2.5 6.1 1.9.8 2.3-5.4 2.3 5.4 1.9-.8-2.5-6.1v-3.4c2.4-.1 4.8-.5 7.2-1.1l-.5-2z"/></svg>
-        <span>Aksesibilitas</span>
+    {{-- Tombol ikon saja simbol kursi roda (umpan balik Ahmad 22 Des 2026);
+         nama tetap terbaca pembaca layar lewat aria-label. --}}
+    <button type="button" class="akses-pemicu" id="akses-pemicu" aria-expanded="false" aria-controls="akses-panel" aria-label="Aksesibilitas" title="Aksesibilitas">
+        <svg class="akses-ikon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="14" cy="3.6" r="2" fill="currentColor"/><path d="M14 6.5v5.5h5l2.2 5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 9h4.2" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M16.9 13.4a5.9 5.9 0 1 0 1.2 5.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
     </button>
 </div>
 <script>
