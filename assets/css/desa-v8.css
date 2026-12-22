@@ -657,3 +657,44 @@ html.akses-tautan .bar-bawah-item{outline:2px solid var(--aksen-teks,var(--color
   body .bar-atas .brand-sub{display:block!important}
   body .bar-atas .bar-alat .btn-aksen{display:inline-flex!important}
 }
+
+/* ==========================================================================
+   Audit desktop semua halaman (22 Des 2026 malam, Ahmad tidak bisa cek
+   desktop): header halaman dalam 992-1340 tumpang tindih (subjudul brand
+   nowrap tanpa-hero menimpa pil menu, Galeri tertutup ikon cari), kartu
+   Lokasi Kantor Desa di sidebar kanan melar kosong (grid lebar beranda
+   8fr/4fr terjepit di kolom 320px, tabel alamat tidak terbaca), select
+   status Pengaduan terpotong, tabel isi artikel >3 kolom kolom nama
+   terjepit membungkus per kata, dan halaman Menu Belum Aktif berteriak
+   merah besar. Khusus desktop; mobile tidak diubah.
+   ========================================================================== */
+@media (min-width:992px) and (max-width:1340px){
+  body.tanpa-hero .bar-atas .bar-dalam{gap:14px!important;padding:0 20px!important}
+  body.tanpa-hero .bar-atas .brand-sub{max-width:185px!important;white-space:normal!important;line-height:1.25!important}
+  body.tanpa-hero .bar-atas .navbar-default .navbar-nav>li>a{padding:8px 11px!important;font-size:13.5px!important}
+  body.tanpa-hero .bar-atas .bar-alat{gap:8px!important}
+}
+@media (min-width:992px){
+  /* Lokasi Kantor Desa di kolom kanan: satu kolom, alamat terbaca */
+  body .beranda-kanan .lokasi-kantor{margin:0!important;padding:0!important;border:0!important;max-width:none}
+  body .beranda-kanan .lokasi-kantor .single_bottom_rightbar{background:var(--perm)!important;border:1px solid var(--garis)!important;border-radius:var(--radius)!important;padding:20px!important;overflow:hidden}
+  body .beranda-kanan .lokasi-kantor .single_bottom_rightbar>h2{font-size:16px!important;margin:0 0 14px!important}
+  body .beranda-kanan .lokasi-kantor .box-body{display:flex!important;flex-direction:column;gap:12px}
+  body .beranda-kanan .lokasi-kantor #map_canvas{order:1;width:100%;height:220px!important}
+  body .beranda-kanan .lokasi-kantor #collapse2{order:2;display:block!important;visibility:visible!important;height:auto!important;margin:0!important}
+  body .beranda-kanan .lokasi-kantor a.tautan-peta{order:3;align-self:flex-start}
+  body .beranda-kanan .lokasi-kantor .info-desa table{width:100%;font-size:13px}
+  body .beranda-kanan .lokasi-kantor .info-desa td{padding:4px 0!important}
+  /* Select status Pengaduan tidak terpotong */
+  body #caristatus,body .select2-container:has(#caristatus){min-width:172px!important;flex:0 0 172px}
+  /* Tabel isi artikel >3 kolom: kolom nama tidak terjepit */
+  body .single_page_content.isi-artikel table:has(>tbody>tr:first-child>th:nth-child(4)){table-layout:auto}
+  body .single_page_content.isi-artikel table:has(>tbody>tr:first-child>th:nth-child(4)) th,
+  body .single_page_content.isi-artikel table:has(>tbody>tr:first-child>th:nth-child(4)) td{overflow-wrap:normal;word-break:normal}
+  /* Halaman Menu Belum Aktif rapi seperti kartu keterangan */
+  body .error_page_content{background:var(--perm);border:1px solid var(--garis);border-radius:16px;padding:36px 32px;text-align:center;margin:8px 0 24px}
+  body .error_page_content h1{font-size:26px!important;font-weight:700;color:var(--judul)!important;letter-spacing:-.02em;margin:0 0 8px!important}
+  body .error_page_content h3{font-size:17px;color:var(--teks);margin:0 0 12px}
+  body .error_page_content p{color:var(--redup);line-height:1.65;margin:0}
+  body .error_page_content a{color:var(--aksen-teks);font-weight:600}
+}
