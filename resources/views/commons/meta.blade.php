@@ -124,7 +124,7 @@
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-400-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-600-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 {{-- Bundel generate dari modern+minimal+tema+redesign+redesign-menu+redesign-font+layout-v2+desa-v7+desa-v8 (urutan sama); sumber tetap di file aslinya, regenerate bundel + naikkan r= bila sumber berubah. --}}
-<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p70">
+<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p71">
 @if ($segmen === '')
 <script>
     /* Refresh beranda harus kembali ke atas, bukan memulihkan posisi scroll
@@ -398,6 +398,50 @@
             io.observe(bagian);
             /* Pengaman: angka tidak boleh tertahan 0 bila observer gagal. */
             setTimeout(function () { io.disconnect(); tuntaskan(); }, 60000);
+        });
+    })();
+</script>
+<script>
+    /* Animasi zoom peta Lokasi Kantor Desa seperti jatuh dari langit
+       (keputusan Ahmad 22 Des 2026): peta mulai dari kawasan desa
+       (3 tingkat zoom lebih jauh), lalu mendekat turun ke titik kantor
+       sekitar 2 detik, sekali saja saat masuk layar. Sesudahnya diam
+       dan bisa digeser warga seperti biasa. Reduced-motion / tanpa
+       IntersectionObserver -> peta langsung di titik akhir. */
+    (function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!('IntersectionObserver' in window)) return;
+        document.addEventListener('DOMContentLoaded', function () {
+            /* Widget peta menyetel ulang tampilannya 300ms sesudah dimuat;
+               tunggu lewat dulu agar setelan jauh ini tidak tertimpa. */
+            setTimeout(function () {
+                var wadah = document.getElementById('map_canvas');
+                var peta = window.lokasi_kantor;
+                if (!wadah || !peta || typeof peta.flyTo !== 'function') return;
+                var tujuan = (typeof window.posisi !== 'undefined') ? window.posisi : peta.getCenter();
+                var zoomAkhir = (typeof window.zoom === 'number') ? window.zoom : peta.getZoom();
+                var zoomAwal = Math.max(zoomAkhir - 3, 1);
+                if (zoomAwal >= zoomAkhir) return;
+                var sudah = false;
+                try { peta.setView(tujuan, zoomAwal, { animate: false }); } catch (e) { return; }
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (e) {
+                        if (!e.isIntersecting || sudah) return;
+                        sudah = true;
+                        io.disconnect();
+                        peta.invalidateSize();
+                        peta.flyTo(tujuan, zoomAkhir, { duration: 2, easeLinearity: 0.25 });
+                    });
+                }, { threshold: 0.35 });
+                io.observe(wadah);
+                /* Pengaman: peta tidak boleh tertahan jauh bila observer gagal. */
+                setTimeout(function () {
+                    if (sudah) return;
+                    sudah = true;
+                    io.disconnect();
+                    peta.setView(tujuan, zoomAkhir, { animate: false });
+                }, 60000);
+            }, 600);
         });
     })();
 </script>
