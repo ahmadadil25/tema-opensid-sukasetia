@@ -315,10 +315,47 @@ body .galeri-kartu:hover { border-color: var(--color-accent); }
     body #footer .footer_top .container > .row { grid-template-columns: 1fr; gap: 28px; }
     body #footer .footer_bottom .container > .row { flex-direction: column; align-items: flex-start; }
     body .isi-artikel table { display: block !important; overflow-x: auto; white-space: normal; }
+
+    /* Garis hijau menu HP mengikuti buka/tutup submenu (laporan Ahmad
+       22 Des): hover sentuh menempel sesudah ketukan, jadi garis menu
+       ber-submenu hanya boleh menyala saat .open — tanpa ini garis
+       tetap penuh sesudah submenu ditutup. Submenu ikut beranimasi
+       (tinggi + opacity) dengan durasi sama supaya garis menyusut
+       bersamaan, bukan hilang mendadak. */
+    body .bar-atas .navbar-default .navbar-nav > li.dropdown > a::before {
+        left: 0; right: 0; bottom: 8px; opacity: 0;
+        transition: transform .28s ease, opacity .28s ease;
+    }
+    body .bar-atas .navbar-default .navbar-nav > li.dropdown.open > a::before {
+        transform: scaleX(1); opacity: 1;
+    }
+    body .bar-atas .navbar-default .navbar-nav > li.dropdown:not(.open) > a::before {
+        transform: scaleX(0); opacity: 0;
+    }
+    body .bar-atas .navbar-nav .caret-submenu { transition: transform .28s ease; }
+    body .bar-atas .navbar-nav > li.dropdown > .dropdown-menu {
+        display: block !important;
+        max-height: 0; opacity: 0 !important; visibility: hidden !important; overflow: hidden;
+        margin: 0; padding-top: 0; padding-bottom: 0;
+        border: 0 solid transparent; box-shadow: none; pointer-events: none;
+        transition: max-height .28s ease, opacity .28s ease,
+            padding-top .28s ease, padding-bottom .28s ease,
+            margin .28s ease, visibility 0s linear .28s;
+    }
+    body .bar-atas .navbar-nav > li.dropdown.open > .dropdown-menu {
+        max-height: 480px; opacity: 1 !important; visibility: visible !important;
+        padding-top: 8px; padding-bottom: 8px; pointer-events: auto;
+        border: 1px solid var(--garis-kuat);
+        transition: max-height .28s ease, opacity .28s ease,
+            padding-top .28s ease, padding-bottom .28s ease,
+            margin .28s ease, visibility 0s;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body .bar-atas .navbar-default .navbar-nav > li > a::before, body .bar-alat .cari-form { transition: none; }
+    body .bar-atas .navbar-default .navbar-nav > li > a::before, body .bar-alat .cari-form,
+    body .bar-atas .navbar-nav > li.dropdown > .dropdown-menu,
+    body .bar-atas .navbar-nav .caret-submenu { transition: none; }
 }
 @media print {
     body .bar-atas, body #footer, body .content_bottom > .row.tata-utama > [class*="col-"]:last-child, body .scrollToTop { display: none !important; }
