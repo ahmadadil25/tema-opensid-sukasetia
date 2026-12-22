@@ -22,6 +22,40 @@
                     <section class="lokasi-kantor" aria-label="Lokasi kantor desa">
                         @includeIf('theme::widgets.peta_lokasi_kantor', ['judul_widget' => 'Lokasi Kantor Desa'])
                     </section>
+                    <script>
+                        /* Lokasi Kantor Desa di paling bawah kolom kanan, di bawah
+                           Cuaca, khusus desktop (keputusan Ahmad 22 Des 2026).
+                           Di mobile urutannya tetap seperti semula (sesudah
+                           Statistik), jadi node hanya dipindah pada >=992px dan
+                           dikembalikan bila jendela menyempit melewati batas itu. */
+                        (function () {
+                            var lokasi = document.querySelector('.beranda-utama > .lokasi-kantor');
+                            var kanan = document.querySelector('.beranda-kanan');
+                            if (!lokasi || !kanan || !window.matchMedia) return;
+                            var asal = lokasi.parentNode;
+                            var penanda = document.createComment('lokasi-kantor-asal');
+                            asal.insertBefore(penanda, lokasi);
+                            var mq = window.matchMedia('(min-width: 992px)');
+                            function atur() {
+                                if (mq.matches) {
+                                    if (lokasi.parentNode !== kanan) kanan.appendChild(lokasi);
+                                } else if (lokasi.parentNode !== asal) {
+                                    asal.insertBefore(lokasi, penanda.nextSibling);
+                                }
+                                /* Ukuran kotak peta berubah sesudah pindah kolom;
+                                   hitung ulang tile tanpa mengubah pusat/zoom,
+                                   animasi zoom jatuh dari langit tetap jalan. */
+                                if (window.lokasi_kantor && window.lokasi_kantor.invalidateSize) {
+                                    requestAnimationFrame(function () {
+                                        window.lokasi_kantor.invalidateSize({ animate: false, pan: false });
+                                    });
+                                }
+                            }
+                            atur();
+                            if (mq.addEventListener) mq.addEventListener('change', atur);
+                            else if (mq.addListener) mq.addListener(atur);
+                        })();
+                    </script>
                 </div>
             @else
                 {{-- Sidebar widget hanya di beranda (keputusan Ahmad 21 Des 2026):
