@@ -124,7 +124,7 @@
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-400-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-600-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 {{-- Bundel generate dari modern+minimal+tema+redesign+redesign-menu+redesign-font+layout-v2+desa-v7+desa-v8 (urutan sama); sumber tetap di file aslinya, regenerate bundel + naikkan r= bila sumber berubah. --}}
-<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p47">
+<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p48">
 @if ($segmen === '')
 <script>
     /* Animasi masuk beranda sekali saja. Tanpa JS / reduced-motion isi tampil biasa.
@@ -137,7 +137,7 @@
         root.classList.add('anim-beranda');
         var pengaman = setTimeout(function () { root.classList.remove('anim-beranda'); }, 4000);
         document.addEventListener('DOMContentLoaded', function () {
-            var target = document.querySelectorAll('.hero-isi,.akses-cepat .container > a,.sambutan-kades,#berita .judul-berita,.agenda-kegiatan,.widget-aparatur,.hari-ini,.umkm-beranda,.statistik-desa,.lokasi-kantor');
+            var target = document.querySelectorAll('.hero-isi,.akses-cepat .container > a,.sambutan-kades,#berita .judul-berita,.agenda-kegiatan,.widget-aparatur,.hari-ini-grid,.umkm-beranda,.statistik-desa,.lokasi-kantor');
             if (!target.length) { clearTimeout(pengaman); root.classList.remove('anim-beranda'); return; }
             var urutan = 0;
             var io = new IntersectionObserver(function (entries) {
