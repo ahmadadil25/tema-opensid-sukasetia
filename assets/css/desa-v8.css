@@ -698,3 +698,28 @@ html.akses-tautan .bar-bawah-item{outline:2px solid var(--aksen-teks,var(--color
   body .error_page_content p{color:var(--redup);line-height:1.65;margin:0}
   body .error_page_content a{color:var(--aksen-teks);font-weight:600}
 }
+
+/* Panel pencarian desktop (laporan Ahmad 22 Des 2026 malam): di desktop
+   sempit kolom cari yang melebar 40->240px mendorong pil menu ke kiri
+   menimpa brand (beranda) dan menutup menu Galeri (halaman dalam).
+   Khusus 992-1535px kolom cari terbuka sebagai panel turun di bawah
+   header kanan, brand dan menu tidak bergeser. >=1536px dan mobile
+   tidak diubah. */
+@media (min-width:992px) and (max-width:1535px){
+  body .bar-atas .bar-alat{position:relative}
+  body .bar-atas .bar-alat:has(.cari-form:focus-within){padding-left:48px}
+  body .bar-atas .cari-form:focus-within{
+    position:absolute!important;right:0;top:calc(100% + 24px);z-index:90;
+    width:320px!important;min-width:320px!important;max-width:320px!important;height:48px!important;
+    background:rgba(255,255,255,.98)!important;border:1px solid rgba(15,60,45,.14)!important;
+    box-shadow:0 24px 48px -18px rgba(4,32,24,.45)!important;
+    animation:panel-cari-turun .22s ease;
+  }
+  body .bar-atas .cari-form:focus-within i{width:48px;height:48px;color:#17332a}
+  body .bar-atas .cari-form:focus-within .form-control{padding:0 16px 0 52px!important;text-align:left;color:#10261d!important}
+  body .bar-atas .cari-form:focus-within .form-control::placeholder{color:#5b665f}
+}
+@keyframes panel-cari-turun{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){
+  body .bar-atas .cari-form:focus-within{animation:none}
+}
