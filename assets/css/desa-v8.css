@@ -622,3 +622,38 @@ html.akses-kontras .bar-bawah{border-top-width:2px}
 /* Teks lega + sorot tautan: bar tetap ringkas, penanda di dalam sel */
 html.akses-lega .bar-bawah,html.akses-lega .bar-bawah *{letter-spacing:normal;word-spacing:normal;line-height:1.1}
 html.akses-tautan .bar-bawah-item{outline:2px solid var(--aksen-teks,var(--color-accent,#1b5e4b));outline-offset:-2px}
+
+/* ==========================================================================
+   Desktop rapi lagi (laporan Ahmad 22 Des 2026 sore: beranda desktop
+   jadi tidak rapi sesudah perubahan mobile/aksesibilitas). Di lebar
+   1152-1340 pil menu menimpa subjudul brand dan ikon cari menimpa
+   Galeri; di 992-1151 brand tertutup pil dan tombol Layanan Mandiri
+   hilang. Perbaikan hanya desktop: 1200-1340 header diringkas satu
+   baris (subjudul dua baris, menu/alat lebih rapat), 992-1199 menu
+   turun baris kedua di tengah seperti teks diperbesar. Footer desktop
+   diberi ruang bawah agar kursi roda/Bantuan tidak menimpa Login
+   Admin. Mobile (<=991px) dan panel aksesibilitas tidak diubah.
+   ========================================================================== */
+@media (min-width:992px) and (max-width:1340px){
+  body .bar-atas .bar-dalam{gap:14px!important;padding:0 20px!important}
+  body .bar-atas .brand-sub{max-width:185px!important;white-space:normal!important;line-height:1.25!important}
+  body .bar-atas .navbar-default .navbar-nav>li>a{padding:8px 11px!important;font-size:13.5px!important}
+  body .bar-atas .bar-alat{gap:8px!important}
+  body .bar-atas .tombol-tema{min-width:64px!important;padding:0 8px 0 10px!important;gap:6px!important}
+  body .bar-atas .btn-aksen{padding:0 12px!important;font-size:13px!important;white-space:nowrap}
+}
+@media (min-width:992px) and (max-width:1199px){
+  body .bar-atas .bar-dalam{flex-wrap:wrap!important;row-gap:8px!important;padding-top:10px!important;padding-bottom:10px!important}
+  body .bar-atas .bar-menu{order:3;flex:1 1 100%!important;justify-content:center}
+  body .bar-atas .bar-alat{margin-left:auto}
+  body .bar-atas .brand-sub{max-width:none!important;white-space:nowrap!important}
+}
+@media (min-width:768px){
+  footer{padding-bottom:76px}
+}
+@media (min-width:992px) and (max-width:1199px){
+  /* Ruang baris pertama cukup: subjudul brand + tombol Layanan
+     Mandiri yang semula disembunyikan di lebar ini ditampilkan lagi */
+  body .bar-atas .brand-sub{display:block!important}
+  body .bar-atas .bar-alat .btn-aksen{display:inline-flex!important}
+}
