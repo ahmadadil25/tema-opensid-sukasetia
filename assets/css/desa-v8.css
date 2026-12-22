@@ -918,3 +918,51 @@ body .bungkus-gulir-berita.gulir-berita-digeser .petunjuk-gulir-berita{
   html[data-akses-teks="130"] body #berita .ringkas-beranda .artikel-item .lanjut i{display:none}
 }
 
+
+/* ==========================================================================
+   Batas gulir Agenda (keputusan Dil 22 Des 2026): daftar agenda tiap tab
+   dibatasi sekitar 3 kartu dengan gulir vertikal di dalam kotaknya,
+   mobile maupun sidebar desktop, agar agenda sebanyak apa pun tidak
+   menumpuk mendorong Berita/widget sidebar. Tinggi persisnya dihitung
+   skrip template agenda dari 3 kartu pertama + intipan berikutnya;
+   max-height di sini cadangan bila skrip tidak jalan. Isi sedikit
+   tingginya menyesuaikan isi. Petunjuk "Geser untuk agenda lainnya"
+   tampil hanya bila daftar tab aktif bisa digulir dan hilang begitu
+   digeser, pola sama petunjuk Berita.
+   ========================================================================== */
+body .bungkus-gulir-agenda{position:relative}
+body .gulir-agenda{
+  max-height:464px;overflow-y:auto;overflow-x:hidden;
+  padding:2px 10px 2px 2px;scrollbar-width:thin;
+  scrollbar-color:rgba(15,157,118,.45) transparent;
+  overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;
+  scroll-behavior:smooth}
+body .gulir-agenda::-webkit-scrollbar{width:6px}
+body .gulir-agenda::-webkit-scrollbar-track{background:transparent}
+body .gulir-agenda::-webkit-scrollbar-thumb{
+  background:rgba(15,157,118,.45);border-radius:999px}
+body .gulir-agenda:focus-visible{
+  outline:2px solid var(--color-accent);outline-offset:2px;border-radius:14px}
+body .bungkus-gulir-agenda::after{
+  content:"";position:absolute;left:0;right:10px;bottom:0;height:48px;
+  background:linear-gradient(180deg,transparent,var(--color-bg));
+  pointer-events:none;opacity:0;transition:opacity .25s}
+body .bungkus-gulir-agenda.gulir-agenda-bisa:not(.gulir-agenda-ujung)::after{
+  opacity:1}
+body .petunjuk-gulir-agenda{
+  position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;
+  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;
+  border-radius:999px;background:var(--color-surface);
+  border:1px solid var(--color-border);color:var(--color-text-muted);
+  font-size:12.5px;font-weight:600;white-space:nowrap;pointer-events:none;
+  box-shadow:0 6px 18px -8px rgba(0,0,0,.35);
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+body .petunjuk-gulir-agenda i{
+  color:var(--color-accent);animation:petunjuk-gulir-berita 1.6s ease-in-out infinite}
+body .bungkus-gulir-agenda.gulir-agenda-bisa:not(.gulir-agenda-digeser):not(.gulir-agenda-ujung) .petunjuk-gulir-agenda{
+  opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){
+  body .petunjuk-gulir-agenda{transition:none}
+  body .petunjuk-gulir-agenda i{animation:none}
+  body .gulir-agenda{scroll-behavior:auto}
+}

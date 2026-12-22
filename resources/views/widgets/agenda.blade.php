@@ -33,6 +33,15 @@
             <div class="tab-content">
                 @foreach ($kelompok_agenda as $id => $kelompok)
                     <div id="{{ $id }}" class="tab-pane fade {{ $id === $tab_aktif ? 'in active' : '' }}" role="tabpanel">
+                        {{-- Batas gulir Agenda (keputusan Dil 22 Des 2026):
+                             daftar tiap tab dibatasi sekitar 3 kartu dengan
+                             gulir di dalam kotaknya, agar agenda sebanyak
+                             apa pun tidak menumpuk mendorong Berita/widget
+                             sidebar. Tinggi persisnya dihitung skrip di
+                             bawah dari 3 kartu pertama + intipan kartu
+                             berikutnya; isi sedikit tingginya menyesuaikan. --}}
+                        <div class="bungkus-gulir-agenda">
+                        <div class="gulir-agenda" tabindex="0" aria-label="Daftar agenda {{ $kelompok['label'] }}, dapat digeser ke bawah">
                         <div class="agenda-list">
                             @foreach ($kelompok['daftar'] as $agenda)
                                 @php $tgl = strtotime($agenda['tgl_agenda']); @endphp
@@ -56,9 +65,94 @@
                                 </article>
                             @endforeach
                         </div>
+                        </div>
+                        @if (count($kelompok['daftar']) > 1)
+                            <span class="petunjuk-gulir-agenda" aria-hidden="true"><i class="fa fa-angle-down"></i> Geser untuk agenda lainnya</span>
+                        @endif
+                        </div>
                     </div>
                 @endforeach
             </div>
+            <script>
+            (function () {
+                var bungkusDaftar = document.querySelectorAll('#agenda .bungkus-gulir-agenda');
+                if (!bungkusDaftar.length) return;
+
+                function aturSatu(bungkus) {
+                    var gulir = bungkus.querySelector('.gulir-agenda');
+                    if (!gulir) return;
+                    var kartu = gulir.querySelectorAll('.agenda-card');
+                    /* Batas sekitar 3 kartu utuh + intipan kartu
+                       berikutnya, dihitung dari ukuran nyata agar pas
+                       di mobile, sidebar desktop, dan teks diperbesar.
+                       Isi 3 ke bawah: tinggi menyesuaikan, tanpa gulir. */
+                    if (kartu.length > 3 && gulir.clientHeight > 0) {
+                        var awal = kartu[0].getBoundingClientRect().top;
+                        var akhir = kartu[2].getBoundingClientRect().bottom;
+                        /* Teks diperbesar memakai zoom pada body, jadi
+                           ukuran rect ikut membesar; bagi faktor zoom
+                           agar max-height CSS tidak ter-zoom dua kali. */
+                        var faktor = kartu[0].offsetHeight > 0
+                            ? kartu[0].getBoundingClientRect().height / kartu[0].offsetHeight
+                            : 1;
+                        if (!faktor || faktor < 0.5 || faktor > 2) faktor = 1;
+                        var batas = Math.round((akhir - awal) / faktor + 36) + 'px';
+                        if (gulir.style.maxHeight !== batas) {
+                            gulir.style.maxHeight = batas;
+                        }
+                    } else if (gulir.style.maxHeight) {
+                        gulir.style.maxHeight = '';
+                    }
+                    var bisaGulir = gulir.scrollHeight > gulir.clientHeight + 8;
+                    var diUjung = gulir.scrollTop + gulir.clientHeight >= gulir.scrollHeight - 8;
+                    bungkus.classList.toggle('gulir-agenda-bisa', bisaGulir);
+                    bungkus.classList.toggle('gulir-agenda-ujung', diUjung || !bisaGulir);
+                    if (gulir.scrollTop > 8) {
+                        bungkus.classList.add('gulir-agenda-digeser');
+                    }
+                }
+
+                function aturSemua() {
+                    bungkusDaftar.forEach(aturSatu);
+                }
+
+                bungkusDaftar.forEach(function (bungkus) {
+                    var gulir = bungkus.querySelector('.gulir-agenda');
+                    if (!gulir) return;
+                    gulir.addEventListener('scroll', function () { aturSatu(bungkus); }, { passive: true });
+                    if (window.ResizeObserver) {
+                        new ResizeObserver(function () { aturSatu(bungkus); }).observe(gulir);
+                    }
+                });
+
+                /* Ganti tab: daftar tab itu kembali ke atas dan
+                   petunjuknya dinilai ulang untuk tab tersebut. */
+                document.querySelectorAll('#agenda .nav-tabs a[data-toggle="tab"]').forEach(function (tautan) {
+                    tautan.addEventListener('click', function () {
+                        var pane = document.querySelector(tautan.getAttribute('href'));
+                        if (!pane) return;
+                        var bungkus = pane.querySelector('.bungkus-gulir-agenda');
+                        var gulir = pane.querySelector('.gulir-agenda');
+                        if (gulir) gulir.scrollTop = 0;
+                        if (bungkus) bungkus.classList.remove('gulir-agenda-digeser');
+                        setTimeout(aturSemua, 60);
+                        setTimeout(aturSemua, 350);
+                    });
+                });
+
+                window.addEventListener('resize', aturSemua);
+                /* Ukuran teks aksesibilitas berubah: hitung ulang batas. */
+                if (window.MutationObserver) {
+                    new MutationObserver(function () { setTimeout(aturSemua, 60); })
+                        .observe(document.documentElement, { attributes: true, attributeFilter: ['data-akses-teks'] });
+                }
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(aturSemua);
+                }
+                aturSemua();
+                setTimeout(aturSemua, 400);
+            })();
+            </script>
         @else
             <p class="agenda-kosong">Belum ada agenda. Kegiatan desa yang dijadwalkan akan muncul di sini.</p>
         @endif
