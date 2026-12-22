@@ -225,3 +225,17 @@ html[data-tema="terang"] body .hero-tombol .tautan-kaca:hover { text-decoration-
     html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .brand-nama { color: #0a2c20 !important; }
     html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .brand-sub { color: rgba(16, 48, 37, .78) !important; }
 }
+@media (min-width: 992px) {
+    html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .navbar-default {
+        background: rgba(255, 255, 255, .72) !important;
+        border-color: rgba(10, 60, 44, .14) !important;
+        box-shadow: none !important;
+    }
+    html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .navbar-default .navbar-nav > li > a { color: #123528 !important; }
+    html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .navbar-default .navbar-nav > li > a:hover,
+    html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .navbar-default .navbar-nav > li.open > a,
+    html[data-tema="terang"] body:not(.tanpa-hero) .bar-atas .navbar-default .navbar-nav > li.active > a {
+        background: rgba(6, 122, 86, .12) !important; color: #0a2c20 !important;
+        border-color: rgba(10, 60, 44, .14) !important;
+    }
+}
