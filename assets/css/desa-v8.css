@@ -340,3 +340,4 @@ body .halaman-wilayah { max-width: none; }
   .halaman-wilayah #tabelData tr.tingkat-rw td.nama-wilayah { padding-left: 18px !important; }
   .halaman-wilayah #tabelData tr.tingkat-rt td.nama-wilayah { padding-left: 32px !important; }
 }
+.content_bottom > .row.tata-utama:has(.halaman-wilayah) { grid-template-columns: minmax(0, 1fr); }
