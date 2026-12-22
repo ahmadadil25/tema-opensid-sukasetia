@@ -124,7 +124,43 @@
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-400-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-600-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 {{-- Bundel generate dari modern+minimal+tema+redesign+redesign-menu+redesign-font+layout-v2+desa-v7+desa-v8 (urutan sama); sumber tetap di file aslinya, regenerate bundel + naikkan r= bila sumber berubah. --}}
-<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p45">
+<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p46">
+@if ($segmen === '')
+<script>
+    /* Animasi masuk beranda sekali saja. Tanpa JS / reduced-motion isi tampil biasa.
+       Pengaman: kelas anim-beranda dicabut paksa sesudah 4 detik agar isi tidak
+       pernah tertahan tersembunyi bila observer gagal. */
+    (function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!('IntersectionObserver' in window)) return;
+        var root = document.documentElement;
+        root.classList.add('anim-beranda');
+        var pengaman = setTimeout(function () { root.classList.remove('anim-beranda'); }, 4000);
+        document.addEventListener('DOMContentLoaded', function () {
+            var target = document.querySelectorAll('.hero-isi,.akses-cepat .container > a,.sambutan-kades,#berita .judul-berita,#berita .artikel-item,.agenda-kegiatan,.widget-aparatur,.hari-ini,.umkm-beranda,.statistik-desa,.lokasi-kantor');
+            if (!target.length) { clearTimeout(pengaman); root.classList.remove('anim-beranda'); return; }
+            var urutan = 0;
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    var el = e.target;
+                    el.style.transitionDelay = Math.min(urutan++ * 60, 240) + 'ms';
+                    el.classList.add('anim-tampil');
+                    io.unobserve(el);
+                    setTimeout(function () { el.style.transitionDelay = ''; el.style.willChange = 'auto'; }, 900);
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+            target.forEach(function (el) { io.observe(el); });
+            /* Sesudah semua tampil, cabut pengaman; elemen di bawah layar tetap
+               menunggu giliran scroll-nya (kelas html dipertahankan). */
+            clearTimeout(pengaman);
+            setTimeout(function () {
+                target.forEach(function (el) { el.classList.add('anim-tampil'); });
+            }, 60000);
+        });
+    })();
+</script>
+@endif
 @if (theme_config('jam', true))
     <script type="text/javascript">
         window.setTimeout("renderDate()", 1);
