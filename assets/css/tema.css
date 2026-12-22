@@ -943,6 +943,9 @@ html[data-tema="terang"] .kartu-berita .foto {
    tidak menggeser scrollY melawan arah jari tiap frame (getaran panel
    tertutup); kelas dipasang/dilepas JS template. */
 html.alat-animasi, html.alat-animasi body { overflow-anchor: none; }
+/* Selama animasi tinggi header berjalan tiap frame, bayangan header/panel
+   dimatikan agar repaint per frame lebih ringan di HP; kembali sesudahnya. */
+html.alat-animasi .bar-atas, html.alat-animasi .bar-atas .navbar-collapse { box-shadow: none !important; }
 @media (prefers-reduced-motion: reduce) {
     .bar-alat.alat-masuk { animation: none; }
 }
