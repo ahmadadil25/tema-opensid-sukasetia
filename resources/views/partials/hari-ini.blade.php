@@ -33,7 +33,7 @@
                 var kotak = document.createElement('div'); kotak.className = 'kotak-sholat'; kotak.dataset.nama = item[0]; kotak.dataset.jam = item[1];
                 kotak.innerHTML = '<span></span><strong></strong>'; kotak.querySelector('span').textContent = item[0]; kotak.querySelector('strong').textContent = jam(item[1]); wadah.appendChild(kotak);
             });
-            document.getElementById('imsak-terbit').textContent = 'Imsak ' + jam(t.Imsak) + ' · Terbit ' + jam(t.Sunrise) + ' · Sukasetia · kriteria Kemenag RI · Ashar Syafi\'i';
+            document.getElementById('imsak-terbit').textContent = 'Imsak ' + jam(t.Imsak) + ' · Terbit ' + jam(t.Sunrise) + ' · Kemenag RI · Ashar Syafi\'i';
             function perbarui() {
                 var now = sekarangJakarta(), berikut = null;
                 daftar.forEach(function (item) {
