@@ -291,3 +291,43 @@ html[data-tema="gelap"] body .helpdesk .helpdesk-panel{background:#17251f!import
 .helpdesk button.helpdesk-tombol:disabled{opacity:.65;cursor:wait}
 .helpdesk-chat-catatan{margin:0;font-size:12px;line-height:1.45;opacity:.82}
 .helpdesk-chat-status{margin:0;padding:9px 11px;border-radius:10px;background:rgba(127,127,127,.16);font-size:12.5px;line-height:1.45}
+
+/* Rapi 3 halaman 22 Des 2026: Peta, Pembangunan, Data Wilayah (preview) */
+#map { position: relative; z-index: 0; border-radius: 16px; overflow: hidden; }
+.peta-judul { margin: 0 0 14px; }
+.peta-judul h2 { margin: 0 0 6px; font-size: clamp(26px, 3vw, 34px); line-height: 1.2; }
+.peta-judul p { margin: 0; color: var(--redup, inherit); max-width: 760px; }
+.leaflet-control-layers-toggle { width: auto !important; min-width: 44px; height: 44px !important; padding: 0 12px 0 40px; display: flex; align-items: center; background-position: 8px center !important; font-size: 13px; font-weight: 600; color: #17332a; text-decoration: none !important; }
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle { display: none; }
+#pembangunan-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 20px; margin: 0; }
+#pembangunan-list .kartu-pembangunan { display: flex; flex-direction: column; border: 1px solid var(--garis, rgba(0,0,0,.12)); border-radius: 16px; overflow: hidden; background: var(--perm, #fff); }
+#pembangunan-list .kartu-pembangunan img { width: 100%; height: 190px; object-fit: cover; display: block; }
+#pembangunan-list .foto-kosong { height: 190px; display: grid; place-items: center; align-content: center; gap: 8px; background: var(--perm-2, #eef3f0); color: var(--redup, #5b6b62); font-size: 14px; }
+#pembangunan-list .foto-kosong .fa { font-size: 40px; opacity: .55; }
+#pembangunan-list .isi-kartu { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+#pembangunan-list .isi-kartu h3 { margin: 0; font-size: 18px; line-height: 1.35; }
+#pembangunan-list .meta-kartu { margin: 0; color: var(--redup, inherit); font-size: 14px; }
+#pembangunan-list .meta-kartu .fa { width: 18px; text-align: center; margin-right: 4px; }
+#pembangunan-list .isi-kartu .btn { margin-top: auto; align-self: flex-start; }
+.pembangunan-kosong { grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: var(--redup, inherit); }
+.pembangunan-kosong .fa { font-size: 44px; opacity: .5; display: block; margin-bottom: 12px; }
+.pembangunan-kosong b { display: block; font-size: 18px; color: var(--judul, inherit); margin-bottom: 6px; }
+body .halaman-wilayah { max-width: none; }
+.halaman-wilayah #tabelData { width: 100%; margin: 0; }
+.halaman-wilayah #tabelData th, .halaman-wilayah #tabelData td { padding: 9px 12px; vertical-align: middle; }
+.halaman-wilayah #tabelData .angka { text-align: right; white-space: nowrap; width: 84px; }
+.halaman-wilayah #tabelData .kol-no { width: 52px; text-align: center; }
+.halaman-wilayah #tabelData tr.tingkat-dusun td { font-weight: 700; }
+.halaman-wilayah #tabelData tr.tingkat-rw td.nama-wilayah { padding-left: 34px; }
+.halaman-wilayah #tabelData tr.tingkat-rt td.nama-wilayah { padding-left: 58px; color: var(--redup, inherit); }
+.halaman-wilayah #tabelData tfoot td { font-weight: 800; background: var(--aksen-latar, rgba(61,220,151,.13)); border-top: 2px solid var(--aksen, #2bbf80); }
+.wilayah-petunjuk { display: none; }
+@media (max-width: 767px) {
+  .halaman-wilayah #tabelData { font-size: 13px; }
+  .halaman-wilayah #tabelData th, .halaman-wilayah #tabelData td { padding: 8px 6px; }
+  .halaman-wilayah #tabelData .kol-no { display: none; }
+  .halaman-wilayah #tabelData .angka { width: 44px; }
+  .halaman-wilayah #tabelData tr.tingkat-rw td.nama-wilayah { padding-left: 20px; }
+  .halaman-wilayah #tabelData tr.tingkat-rt td.nama-wilayah { padding-left: 36px; }
+  .wilayah-petunjuk { display: block; margin: 8px 2px 0; font-size: 12.5px; color: var(--redup, inherit); }
+}

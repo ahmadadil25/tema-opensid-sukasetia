@@ -11,7 +11,7 @@
     <style>
         #map {
             width: 100%;
-            height: 88vh !important;
+            height: 72vh !important; min-height: 420px;
         }
 
         #map .leaflet-popup-content {
@@ -46,6 +46,10 @@
 @endpush
 
 @section('content')
+    <div class="peta-judul">
+        <h2>Peta Wilayah {{ ucwords(setting('sebutan_desa')) }} {{ $desa['nama_desa'] ?? '' }}</h2>
+        <p>Titik lokasi fasilitas dan tempat penting di desa. Ketuk penanda untuk melihat keterangan lokasi; gunakan tombol lapisan di kiri atas peta untuk menampilkan atau menyembunyikan kelompok titik.</p>
+    </div>
     <div>
         <div class="row">
             <div class="col-md-12">
@@ -347,9 +351,19 @@
                     let info_pembangunan = '{{ ci_route('pembangunan') }}';
                     let all_persil = JSON.stringify(data.persil)
                     let TAMPIL_LUAS = '{{ setting('tampil_luas_peta') }}';
-                    let PENGATURAN_WILAYAH = '{!! SebutanDesa(setting('default_tampil_peta_wilayah')) ?: [] !!}';
-                    let PENGATURAN_INFRASTRUKTUR = '{!! SebutanDesa(setting('default_tampil_peta_infrastruktur')) ?: [] !!}';
+                    @php
+                        $parsePengaturanPeta = function ($nilai) {
+                            $terurai = is_string($nilai) ? json_decode($nilai, true) : $nilai;
+                            return is_array($terurai) ? array_values($terurai) : [];
+                        };
+                    @endphp
+                    let PENGATURAN_WILAYAH = @json($parsePengaturanPeta(setting('default_tampil_peta_wilayah')));
+                    let PENGATURAN_INFRASTRUKTUR = @json($parsePengaturanPeta(setting('default_tampil_peta_infrastruktur')));
                     let WILAYAH_INFRASTRUKTUR = PENGATURAN_WILAYAH.concat(PENGATURAN_INFRASTRUKTUR);
+                    // Titik lokasi tampil sejak awal agar warga langsung melihat penanda.
+                    if (!WILAYAH_INFRASTRUKTUR.includes('Infrastruktur (Lokasi)')) {
+                        WILAYAH_INFRASTRUKTUR.push('Infrastruktur (Lokasi)');
+                    }
 
                     //OVERLAY WILAYAH DESA
                     if (data.desa['path']) {
@@ -467,8 +481,20 @@
                         collapsed: true
                     }).addTo(mymap);
 
+                    // Beri label teks pada dua tombol lapisan agar tidak membingungkan.
+                    const tombolLapisan = document.querySelectorAll('#map .leaflet-control-layers-toggle');
+                    const labelLapisan = ['Peta dasar & wilayah', 'Infrastruktur desa'];
+                    tombolLapisan.forEach(function(tombol, i) {
+                        const teks = labelLapisan[i] || 'Lapisan peta';
+                        tombol.setAttribute('title', teks);
+                        tombol.setAttribute('aria-label', teks);
+                        const span = document.createElement('span');
+                        span.textContent = teks;
+                        tombol.appendChild(span);
+                    });
+
                     let labelCheckbox
-                    $('input[type=checkbox]').each(function() {
+                    $('#map input[type=checkbox]').each(function() {
                         labelCheckbox = $(this).next().text().trim()
                         if (WILAYAH_INFRASTRUKTUR.includes(labelCheckbox)) {
                             $(this).click();
@@ -479,6 +505,14 @@
                             }
                         }
                     });
+
+                    // Pasang tampilan agar semua titik lokasi terlihat.
+                    const titikLokasi = (data.lokasi || [])
+                        .filter(function(l) { return l.lat && l.lng; })
+                        .map(function(l) { return [parseFloat(l.lat), parseFloat(l.lng)]; });
+                    if (titikLokasi.length > 1) {
+                        mymap.fitBounds(titikLokasi, { padding: [40, 40] });
+                    }
                 }
 
             }; //EOF window.onload

@@ -32,48 +32,29 @@
                     pembangunanList.empty();
 
                     if (!pembangunan.length) {
-                        pembangunanList.html('<p class="text-center">Tidak ada pembangunan yang ditemukan.</p>');
+                        pembangunanList.html(`<div class="pembangunan-kosong"><i class="fa fa-building-o" aria-hidden="true"></i><b>Belum ada data pembangunan</b>Data kegiatan pembangunan desa akan tampil di sini setelah diisi petugas melalui panel admin.</div>`);
                         return;
                     }
 
                     pembangunan.forEach(function(item) {
-                        var url = SITE_URL + 'pembangunan/' + item.attributes.slug;
-                        var fotoHTML = `<img width="auto" class="img-fluid img-thumbnail card-img-top" src="${item.attributes.foto}" alt="Foto Pembangunan"/>`;
-
+                        var a = item.attributes;
+                        var url = SITE_URL + 'pembangunan/' + a.slug;
+                        var fotoKosong = !a.foto || /no[-_ ]?image|not[-_ ]?available|placeholder/i.test(a.foto);
+                        var fotoHTML = fotoKosong
+                            ? `<div class="foto-kosong"><i class="fa fa-picture-o" aria-hidden="true"></i><span>Foto belum tersedia</span></div>`
+                            : `<img src="${a.foto}" alt="Foto ${a.judul}" loading="lazy"/>`;
+                        var keterangan = (a.keterangan || '').length > 140 ? a.keterangan.substring(0, 140) + '...' : (a.keterangan || '');
                         var pembangunanHTML = `
-                        <div class="col-sm-4">
-                            <div class="card">
-                                ${fotoHTML}
-                                <div class="card-body">
-                                    <table class="table">
-                                        <tbody>
-                                            <tr>
-                                                <th width="auto">Nama Kegiatan</th>
-                                                <td width="1%">:</td>
-                                                <td>${item.attributes.judul}</td>
-                                            </tr>
-                                            <tr>
-                                                <th>Alamat</th>
-                                                <td>:</td>
-                                                <td>${item.attributes.lokasi}</td>
-                                            </tr>
-                                            <tr>
-                                                <th>Tahun</th>
-                                                <td>:</td>
-                                                <td>${item.attributes.tahun_anggaran}</td>
-                                            </tr>
-                                            <tr>
-                                                <th>Keterangan</th>
-                                                <td>:</td>
-                                                <td>${item.attributes.keterangan.length > 100 ? item.attributes.keterangan.substring(0, 100) + '...' : item.attributes.keterangan}</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                        <article class="kartu-pembangunan">
+                            ${fotoHTML}
+                            <div class="isi-kartu">
+                                <h3>${a.judul}</h3>
+                                <p class="meta-kartu"><i class="fa fa-map-marker" aria-hidden="true"></i>${a.lokasi || 'Lokasi belum diisi'}</p>
+                                <p class="meta-kartu"><i class="fa fa-calendar" aria-hidden="true"></i>Tahun anggaran ${a.tahun_anggaran || '-'}</p>
+                                ${keterangan ? `<p class="meta-kartu">${keterangan}</p>` : ''}
                                 <a href="${url}" class="btn btn-primary">Selengkapnya</a>
                             </div>
-                        </div>
-                    `;
-
+                        </article>`;
                         pembangunanList.append(pembangunanHTML);
                     });
 

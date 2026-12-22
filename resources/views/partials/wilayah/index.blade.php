@@ -8,17 +8,20 @@
                 <table class="table table-striped table-bordered" id="tabelData">
                     <thead>
                         <tr>
-                            <th>No</th>
-                            <th colspan="8">Wilayah / Ketua</th>
-                            <th class="text-center">KK</th>
-                            <th class="text-center">L+P</th>
-                            <th class="text-center">L</th>
-                            <th class="text-center">P</th>
+                            <th class="kol-no">No</th>
+                            <th>Wilayah / Ketua</th>
+                            <th class="angka">KK</th>
+                            <th class="angka">L+P</th>
+                            <th class="angka">L</th>
+                            <th class="angka">P</th>
+                            <th class="angka">%</th>
                         </tr>
                     </thead>
                     <tbody></tbody>
+                    <tfoot></tfoot>
                 </table>
             </div>
+            <p class="wilayah-petunjuk">Kolom % adalah persentase penduduk wilayah terhadap total penduduk desa.</p>
         </div>
     </div>
 @endsection
@@ -41,7 +44,7 @@
                     tabelData.find('tfoot').empty();
 
                     if (!wilayah.length) {
-                        tabelData.find('tbody').append('<tr><td colspan="13" class="text-center">Tidak ada data wilayah yang tersedia</td></tr>');
+                        tabelData.find('tbody').append('<tr><td colspan="7" class="text-center">Tidak ada data wilayah yang tersedia</td></tr>');
                         return;
                     }
 
@@ -49,92 +52,66 @@
                 });
             }
 
-            // Tingkat 1 : Dusun
-            function loadDusun(data) {
-                let no = 1;
-                let totalKK = 0;
-                let totalPriaWanita = 0;
-                let totalPria = 0;
-                let totalWanita = 0;
+            function persen(jumlah, total) {
+                return total > 0 ? (jumlah / total * 100).toFixed(1).replace('.', ',') + '%' : '0%';
+            }
 
-                data.forEach(function(item, index) {
-                    var row = `<tr>
-                    <td class="text-center">${no}</td>
-                    <td colspan="8">${item.attributes.sebutan_dusun + ' ' + item.attributes.dusun + item.attributes.kepala_nama}</td>
-                    <td class="text-right">${item.attributes.keluarga_aktif_count}</td>
-                    <td class="text-right">${item.attributes.penduduk_pria_wanita_count}</td>
-                    <td class="text-right">${item.attributes.penduduk_pria_count}</td>
-                    <td class="text-right">${item.attributes.penduduk_wanita_count}</td>
+            function barisWilayah(no, nama, a, tingkat, totalJiwa) {
+                return `<tr class="tingkat-${tingkat}">
+                    <td class="kol-no">${no}</td>
+                    <td class="nama-wilayah">${nama}</td>
+                    <td class="angka">${a.keluarga_aktif_count}</td>
+                    <td class="angka">${a.penduduk_pria_wanita_count}</td>
+                    <td class="angka">${a.penduduk_pria_count}</td>
+                    <td class="angka">${a.penduduk_wanita_count}</td>
+                    <td class="angka">${persen(a.penduduk_pria_wanita_count, totalJiwa)}</td>
                 </tr>`;
+            }
 
-                    wilayahHTML += row;
+            function loadDusun(data) {
+                let totalKK = 0, totalJiwa = 0, totalPria = 0, totalWanita = 0;
+                data.forEach(function(item) {
                     totalKK += item.attributes.keluarga_aktif_count;
-                    totalPriaWanita += item.attributes.penduduk_pria_wanita_count;
+                    totalJiwa += item.attributes.penduduk_pria_wanita_count;
                     totalPria += item.attributes.penduduk_pria_count;
                     totalWanita += item.attributes.penduduk_wanita_count;
-                    no++;
+                });
 
-                    loadRW(item.attributes.rws);
+                let no = 1;
+                data.forEach(function(item) {
+                    wilayahHTML += barisWilayah(no, item.attributes.sebutan_dusun + ' ' + item.attributes.dusun + item.attributes.kepala_nama, item.attributes, 'dusun', totalJiwa);
+                    no++;
+                    loadRW(item.attributes.rws, totalJiwa);
                 });
 
                 tabelData.find('tbody').append(wilayahHTML);
-
-                let totalPW = totalPria + totalWanita;
-                var tfoot = `<tr style="font-weight:bold;">
-                <td class="text-center" colspan="9">TOTAL</td>
-                <td class="text-right">${totalKK}</td>
-                <td class="text-right">${totalPW}</td>
-                <td class="text-right">${totalPria}</td>
-                <td class="text-right">${totalWanita}</td>
-            </tr>`;
-
-                tabelData.find('tbody').after(tfoot);
+                tabelData.find('tfoot').html(`<tr>
+                    <td class="kol-no"></td>
+                    <td>TOTAL</td>
+                    <td class="angka">${totalKK}</td>
+                    <td class="angka">${totalJiwa}</td>
+                    <td class="angka">${totalPria}</td>
+                    <td class="angka">${totalWanita}</td>
+                    <td class="angka">${persen(totalJiwa, totalJiwa)}</td>
+                </tr>`);
             }
 
-            // Tingkat 2 : RW
-            function loadRW(data) {
+            function loadRW(data, totalJiwa) {
                 let no = 1;
-
                 data.forEach(function(item) {
                     if (item.rw !== '-') {
-                        let row = `
-                        <tr>
-                            <td></td>
-                            <td class="text-center">${no}</td>
-                            <td colspan="7">${item.sebutan_rw + ' ' + item.rw + item.kepala_nama}</td>
-                            <td class="text-right">${item.keluarga_aktif_count}</td>
-                            <td class="text-right">${item.penduduk_pria_wanita_count}</td>
-                            <td class="text-right">${item.penduduk_pria_count}</td>
-                            <td class="text-right">${item.penduduk_wanita_count}</td>
-                        </tr>`;
-
-                        wilayahHTML += row;
+                        wilayahHTML += barisWilayah(no, item.sebutan_rw + ' ' + item.rw + item.kepala_nama, item, 'rw', totalJiwa);
                         no++;
                     }
-
-                    loadRT(item.rw, item.rts);
+                    loadRT(item.rw, item.rts, totalJiwa);
                 });
             }
 
-            // Tingkat 3 : RT
-            function loadRT(rw, data) {
+            function loadRT(rw, data, totalJiwa) {
                 let no = 1;
-
                 data.forEach(function(item) {
                     if (rw == item.rw && item.rt !== '-') {
-                        let row = `
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td class="text-center">${no}</td>
-                            <td colspan="6">${item.sebutan_rt + ' ' + item.rt + item.kepala_nama}</td>
-                            <td class="text-right">${item.keluarga_aktif_count}</td>
-                            <td class="text-right">${item.penduduk_pria_wanita_count}</td>
-                            <td class="text-right">${item.penduduk_pria_count}</td>
-                            <td class="text-right">${item.penduduk_wanita_count}</td>
-                        </tr>`;
-
-                        wilayahHTML += row;
+                        wilayahHTML += barisWilayah(no, item.sebutan_rt + ' ' + item.rt + item.kepala_nama, item, 'rt', totalJiwa);
                         no++;
                     }
                 });
