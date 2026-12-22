@@ -1252,3 +1252,11 @@ a.kartu-pilihan-aktif:focus-visible { outline: 2px solid var(--aksen-teks, var(-
     .cuaca-utama span { font-size: 14px !important; }
     .chip-cuaca span { font-size: 11px; padding: 3px 8px; }
 }
+
+/* Daftar Akun Baru hero: tanpa kotak putih saat ditekan (22 Des 2026).
+   Kotak itu sorotan sentuh bawaan browser + latar/outline fokus umum;
+   fokus keyboard tetap terlihat lewat :focus-visible. */
+body .hero-tombol .tautan-kaca { -webkit-tap-highlight-color: transparent; }
+body .hero-tombol .tautan-kaca:active,
+body .hero-tombol .tautan-kaca:focus:not(:focus-visible) { background-color: transparent !important; box-shadow: none !important; outline: none !important; }
+body .hero-tombol .tautan-kaca:focus-visible { outline: 2px solid var(--aksen) !important; outline-offset: 3px; border-radius: 6px; }
