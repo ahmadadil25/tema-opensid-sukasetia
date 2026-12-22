@@ -332,6 +332,25 @@ body .galeri-kartu:hover { border-color: var(--color-accent); }
     body .bar-atas .navbar-default .navbar-nav > li.dropdown:not(.open) > a::before {
         transform: scaleX(0); opacity: 0;
     }
+
+    /* Kotak hijau menu HP tidak kebalik (laporan Ahmad 22 Des): hover
+       sentuh menempel sesudah ketukan, jadi menu ber-submenu yang
+       tertutup tidak boleh berlatar hijau; latar hijau hanya saat
+       submenu terbuka, dan :active memberi umpan balik saat ditekan. */
+    body .bar-atas .navbar-default .navbar-nav > li.dropdown:has(> .dropdown-menu) > a {
+        transition: background-color .28s ease, color .28s ease;
+    }
+    body .bar-atas .navbar-default .navbar-nav > li.dropdown:has(> .dropdown-menu):not(.open) > a:hover,
+    body .bar-atas .navbar-default .navbar-nav > li.dropdown:has(> .dropdown-menu):not(.open) > a:focus {
+        background: transparent !important; color: var(--color-text) !important;
+    }
+    body .bar-atas .navbar-default .navbar-nav > li.dropdown:has(> .dropdown-menu).open > a,
+    body .bar-atas .navbar-default .navbar-nav > li.dropdown:has(> .dropdown-menu).open > a:hover,
+    body .bar-atas .navbar-default .navbar-nav > li.dropdown:has(> .dropdown-menu).open > a:focus,
+    body .bar-atas .navbar-default .navbar-nav > li.dropdown:has(> .dropdown-menu) > a:active,
+    body .bar-atas .navbar-default .navbar-nav > li.dropdown:has(> .dropdown-menu):not(.open) > a:active {
+        background: var(--color-accent-soft) !important; color: var(--color-accent) !important;
+    }
     body .bar-atas .navbar-nav .caret-submenu { transition: transform .28s ease; }
     body .bar-atas .navbar-nav > li.dropdown > .dropdown-menu {
         display: block !important;
