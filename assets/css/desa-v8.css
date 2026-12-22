@@ -808,3 +808,20 @@ html.akses-tautan .bar-bawah-item{outline:2px solid var(--aksen-teks,var(--color
 @media (prefers-reduced-motion:reduce){
   .rotasi-isi{transition:none}
 }
+
+/* ==========================================================================
+   Agenda & Kegiatan di atas Berita khusus mobile (keputusan Ahmad
+   22 Des 2026): node agenda dipindah JS ke kolom kiri sebelum judul
+   Berita pada <=767px. Aturan kolom kanan tidak ikut, jadi gaya agenda
+   di tempat barunya disamakan: judul, daftar satu kolom, kartu, dan
+   tab membungkus. Jarak ke judul Berita sama seperti jarak antar
+   bagian beranda mobile; sambutan di atasnya tetap berjarak sendiri.
+   ========================================================================== */
+@media (max-width:767px){
+  body #berita .agenda-kegiatan{margin:0 0 36px}
+  body #berita .agenda-kegiatan .single_bottom_rightbar>h2{font-size:20px!important;margin:0 0 14px}
+  body #berita .agenda-kegiatan .agenda-list{grid-template-columns:minmax(0,1fr);gap:10px}
+  body #berita .agenda-kegiatan .agenda-card{padding:12px;gap:12px}
+  body #berita .agenda-kegiatan .agenda-card .agenda-body h4{font-size:14px!important}
+  body #berita .agenda-kegiatan .nav-tabs{flex-wrap:wrap}
+}
