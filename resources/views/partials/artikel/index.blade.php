@@ -91,6 +91,45 @@
         @if (setting('covid_desa'))
             @include('theme::partials.corona-local')
         @endif
+
+        @if ($beranda)
+            @php
+                // Sambutan Kepala Desa bagian sendiri tetap di atas Berita &
+                // Kegiatan Terbaru (keputusan Ahmad 22 Des 2026), dinamis dari
+                // artikel panel admin slug sambutan-kepala-desa: operator edit
+                // judul/isi/foto artikel itu, bagian ini ikut berubah. Artikel
+                // tidak ada/nonaktif -> bagian disembunyikan, beranda tetap tampil.
+                $sambutan_kades = null;
+                try {
+                    $sambutan_kades = \App\Models\Artikel::active()
+                        ->where('slug', 'sambutan-kepala-desa')->first();
+                } catch (\Throwable $e) {
+                    $sambutan_kades = null;
+                }
+            @endphp
+            @if ($sambutan_kades)
+                @php
+                    $sambutan_foto = !empty($sambutan_kades['gambar'])
+                        && is_file(LOKASI_FOTO_ARTIKEL . 'sedang_' . $sambutan_kades['gambar']);
+                    $sambutan_ringkas = trim(strip_tags(potong_teks($sambutan_kades['isi'], 320)));
+                @endphp
+                <section class="sambutan-kades" aria-label="{{ $sambutan_kades['judul'] }}">
+                    @if ($sambutan_foto)
+                        <a class="sambutan-kades-foto" href="{{ $sambutan_kades->url_slug }}" tabindex="-1" aria-hidden="true">
+                            <img data-src="{{ AmbilFotoArtikel($sambutan_kades['gambar'], 'sedang') }}" src="{{ asset('images/img-loader.gif') }}" class="yall_lazy" alt="" loading="lazy" decoding="async" />
+                        </a>
+                    @endif
+                    <div class="sambutan-kades-isi">
+                        <p class="sambutan-kades-label"><i class="fa fa-quote-left" aria-hidden="true"></i> Sambutan Kepala Desa</p>
+                        <h2>{{ $sambutan_kades['judul'] }}</h2>
+                        @if ($sambutan_ringkas !== '')
+                            <p class="sambutan-kades-ringkas">{{ $sambutan_ringkas }}</p>
+                        @endif
+                        <a class="btn-aksen sambutan-kades-tombol" href="{{ $sambutan_kades->url_slug }}">Baca Selengkapnya <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </section>
+            @endif
+        @endif
         <div class="judul-berita">
             <div>
                 <h2>{{ $title }}</h2>
@@ -113,30 +152,28 @@
         </div>
         @php
             // Halaman statis (Profil, Sejarah, Syarat Surat, dll.) bukan berita;
-            // jangan tampil di Berita Terbaru beranda. Pengecualian: Sambutan
-            // Kepala Desa memang ditampilkan di Berita & Kegiatan (keputusan
-            // Ahmad 19 Des 2026), jadi slug itu lolos saringan statis.
+            // jangan tampil di Berita Terbaru beranda. Sambutan Kepala Desa
+            // sejak 22 Des 2026 bagian sendiri di atas daftar ini, jadi tidak
+            // lagi masuk daftar berita agar tidak tergeser berita baru.
             // Beranda: maksimal 10 berita terbaru dalam area gulir vertikal
             // (keputusan Ahmad 22 Des 2026). Data bawaan $artikel hanya
             // memuat satu halaman (4 kartu), jadi ambil langsung dari model
-            // artikel panel admin. Saringan sama seperti sebelumnya: halaman
-            // statis/agenda/keuangan bukan berita, kecuali Sambutan Kepala
-            // Desa. Gagal baca -> cadangan data bawaan, beranda tetap tampil.
+            // artikel panel admin. Saringan: halaman statis/agenda/keuangan
+            // bukan berita, Sambutan Kepala Desa juga dikeluarkan karena
+            // sudah tampil di bagian sendiri. Gagal baca -> cadangan data
+            // bawaan, beranda tetap tampil.
             $daftar_artikel = $artikel;
             if ($beranda) {
                 try {
                     $daftar_artikel = \App\Models\Artikel::active()
-                        ->whereNotIn('tipe', ['agenda', 'keuangan'])
-                        ->where(function ($q) {
-                            $q->where('tipe', '!=', 'statis')
-                                ->orWhere('slug', 'sambutan-kepala-desa');
-                        })
+                        ->whereNotIn('tipe', ['agenda', 'keuangan', 'statis'])
+                        ->where('slug', '!=', 'sambutan-kepala-desa')
                         ->orderByDesc('tgl_upload')->orderByDesc('id')
                         ->take(10)->get()
                         ->each(fn ($p) => $p->setAttribute('owner', $p->author->nama ?? 'ADMIN'));
                 } catch (\Throwable $e) {
                     $daftar_artikel = collect($artikel)->reject(fn ($p) => ($p['tipe'] ?? '') === 'statis'
-                        && ($p['slug'] ?? '') !== 'sambutan-kepala-desa')->take(10);
+                        || ($p['slug'] ?? '') === 'sambutan-kepala-desa')->take(10);
                 }
             }
         @endphp
