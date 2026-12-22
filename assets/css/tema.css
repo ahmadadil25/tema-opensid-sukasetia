@@ -1461,3 +1461,10 @@ body .statistik-desa .hitung-angka {
 @media print {
     body .sidebar-halaman { display: none !important; }
 }
+@media (min-width: 992px) {
+    /* Data Wilayah dulu selebar penuh; sekarang sidebar kanan tampil juga
+       di halaman ini, jadi gridnya kembali dua kolom di desktop. */
+    body .content_bottom > .row.tata-utama:has(.halaman-wilayah) {
+        grid-template-columns: minmax(0, 1fr) var(--l-sidebar, 320px);
+    }
+}
