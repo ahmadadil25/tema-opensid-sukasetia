@@ -684,7 +684,7 @@ html.akses-tautan .bar-bawah-item{outline:2px solid var(--aksen-teks,var(--color
   body .beranda-kanan .lokasi-kantor #collapse2{order:2;display:block!important;visibility:visible!important;height:auto!important;margin:0!important}
   body .beranda-kanan .lokasi-kantor a.tautan-peta{order:3;align-self:flex-start}
   body .beranda-kanan .lokasi-kantor .info-desa table{width:100%;font-size:13px}
-  body .beranda-kanan .lokasi-kantor .info-desa td{padding:4px 0!important}
+  body .beranda-kanan .lokasi-kantor .info-desa td{padding:4px 0!important;overflow-wrap:anywhere}
   /* Select status Pengaduan tidak terpotong */
   body #caristatus,body .select2-container:has(#caristatus){min-width:172px!important;flex:0 0 172px}
   /* Tabel isi artikel >3 kolom: kolom nama tidak terjepit */
