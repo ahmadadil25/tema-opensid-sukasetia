@@ -200,7 +200,7 @@ body .hero-tombol .btn-aksen:active {
     text-shadow: none !important;
 }
 
-/* 22 Des 2026: ikon external kiri tombol hero dipindah ke Daftar Akun Baru */
+/* 22 Des 2026: Daftar Akun Baru ikon user-plus (tambah akun), tombol hero panah kanan saja */
 body .hero-tombol .btn-aksen::before { content: none !important; }
 body .hero-tombol .tautan-kaca { gap: 8px; }
-body .hero-tombol .tautan-kaca::before { content: "\f08e"; font-family: FontAwesome; font-weight: normal; font-size: 14px; line-height: 1; }
+body .hero-tombol .tautan-kaca::before { content: "\f234"; font-family: FontAwesome; font-weight: normal; font-size: 14px; line-height: 1; }
