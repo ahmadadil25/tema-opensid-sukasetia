@@ -2,7 +2,7 @@
 
 <script defer src="{{ theme_asset('js/wow.min.js') }}"></script>
 <script defer src="{{ theme_asset('js/slick.min.js') }}"></script>
-<script defer src="{{ theme_asset('js/custom.js') }}&amp;r=20261221a"></script>
+<script defer src="{{ theme_asset('js/custom.js') }}&amp;r=20261222p72"></script>
 <script>
     if (window.jQuery && $.fn.dataTable) {
         $.extend($.fn.dataTable.defaults, {
@@ -178,3 +178,5 @@
         document.addEventListener('click', function (e) { if (!panel.hidden && !kotak.contains(e.target)) buka(false); });
     })();
 </script>
+
+@include('theme::partials.aksesibilitas')

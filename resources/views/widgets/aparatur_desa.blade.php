@@ -34,8 +34,10 @@
         if (!salinanPertama) salinanPertama = salinan;
         daftar.appendChild(salinan);
     });
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__aksesKurangiAnimasi || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var berhenti = false, terlihat = true, sentuhSampai = 0, terakhir = null;
+    var aksesBerhenti = false;
+    document.addEventListener('akses-animasi', function () { aksesBerhenti = true; });
     /* Akumulator pecahan: tambahan <1px per frame hilang bila langsung
        ditambahkan ke scrollLeft yang dibulatkan browser. */
     var posisi = daftar.scrollLeft;
@@ -60,7 +62,7 @@
     }
     function langkah(waktu) {
         requestAnimationFrame(langkah);
-        if (berhenti || !terlihat || document.hidden || Date.now() < sentuhSampai) { terakhir = null; return; }
+        if (aksesBerhenti || berhenti || !terlihat || document.hidden || Date.now() < sentuhSampai) { terakhir = null; return; }
         if (terakhir === null) { terakhir = waktu; return; }
         var dt = Math.min(waktu - terakhir, 100);
         terakhir = waktu;

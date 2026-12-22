@@ -18,6 +18,7 @@
         (function () {
             var intro = document.getElementById('layer-intro');
             if (!intro) return;
+            if (window.__aksesKurangiAnimasi) { intro.remove(); return; }
             var sudah = false;
             try { sudah = sessionStorage.getItem('intro-sukasetia') === '1'; } catch (e) {}
             if (sudah) { intro.remove(); return; }
@@ -37,7 +38,7 @@
     </script>
     <a class="scrollToTop" href="#"><i class="fa fa-angle-up"></i></a>
     @php $ada_hero = trim($__env->yieldContent('hero')) !== ''; @endphp
-    <a class="lompat" href="#konten">Lewati ke konten</a>
+    <a class="lompat" href="#konten">Lompat ke isi halaman</a>
     <header class="bar-atas">
         <div class="container bar-dalam">
             @include('theme::partials.header')
@@ -92,7 +93,8 @@
             var alat = document.querySelector('.bar-alat');
             var dalam = document.querySelector('.bar-dalam');
             if (!alat || !dalam) return;
-            var kurangiGerak = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var kurangiGerak = !!window.__aksesKurangiAnimasi || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            document.addEventListener('akses-animasi', function () { kurangiGerak = true; });
             var DURASI = 260;
             var animasiSampai = 0;
             var animasiId = 0;
