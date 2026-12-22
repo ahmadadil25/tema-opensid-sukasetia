@@ -37,7 +37,7 @@ body .hero-tombol .tautan-kaca { padding: 0 22px !important; border-radius: 12px
 body .hero-tombol .tautan-kaca:hover { background: rgba(255, 255, 255, .2) !important; text-decoration: none; }
 
 /* Tombol hijau (header, hero) */
-body .btn-aksen { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 20px; border: 0 !important; border-radius: 999px !important; background: linear-gradient(180deg, #1ccb97, #0fa57c) !important; color: #fff !important; font-weight: 700; font-size: 14px; box-shadow: 0 10px 22px -8px rgba(16, 185, 129, .65) !important; transition: filter .15s, transform .15s; }
+body .btn-aksen { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 20px; border: 0 !important; border-radius: 999px !important; background: linear-gradient(180deg, #1ccb97, #0fa57c) !important; color: #fff !important; font-weight: 700; font-size: 14px; box-shadow: 0 6px 14px -8px rgba(6, 60, 45, .35) !important; transition: filter .15s, transform .15s; }
 body .btn-aksen:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
 /* ---------- Kartu akses cepat menimpa dasar hero ---------- */
