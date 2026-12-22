@@ -1,0 +1,181 @@
+@php defined('BASEPATH') || exit('No direct script access allowed'); @endphp
+{{-- Rotasi info pojok kanan atas header mobile (keputusan Ahmad 22 Des
+     2026): menggantikan hamburger navbar atas (menu sekarang dibuka dari
+     bar bawah). Berganti tanggal+jam WIB, sholat berikutnya, dan cuaca
+     Sukasetia. Sumber sholat/cuaca sama dengan kartu beranda
+     (partials/hari-ini, yang tidak diubah); hasil fetch di-cache
+     localStorage agar tidak mengambil data berat di tiap halaman.
+     Hanya tampil <=767px (CSS desa-v8.css); desktop tidak berubah. --}}
+@php
+    $rotasi_zona = new DateTimeZone('Asia/Jakarta');
+    $rotasi_kini = new DateTime('now', $rotasi_zona);
+    $rotasi_hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', "Jum'at", 'Sabtu'];
+    $rotasi_bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    $rotasi_tanggal = $rotasi_hari[(int) $rotasi_kini->format('w')] . ', ' . $rotasi_kini->format('j')
+        . ' ' . $rotasi_bulan[(int) $rotasi_kini->format('n') - 1] . ' ' . $rotasi_kini->format('Y');
+    $rotasi_jam = $rotasi_kini->format('H.i') . ' WIB';
+@endphp
+<button type="button" class="rotasi-header" id="rotasi-header"
+    aria-label="Info tanggal, jadwal sholat, dan cuaca. Ketuk untuk info berikutnya"
+    title="Ketuk untuk info berikutnya">
+    <i class="fa fa-calendar-o rotasi-ikon" id="rotasi-ikon" aria-hidden="true"></i>
+    <span class="rotasi-isi" aria-hidden="true">
+        <span class="rotasi-atas" id="rotasi-atas">{{ $rotasi_tanggal }}</span>
+        <span class="rotasi-bawah" id="rotasi-bawah">{{ $rotasi_jam }}</span>
+    </span>
+</button>
+<script>
+    (function () {
+        var kotak = document.getElementById('rotasi-header');
+        if (!kotak) return;
+        var ikon = document.getElementById('rotasi-ikon');
+        var atas = document.getElementById('rotasi-atas');
+        var bawah = document.getElementById('rotasi-bawah');
+        var zona = 'Asia/Jakarta';
+        var hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', "Jum'at", 'Sabtu'];
+        var bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        function sekarangJakarta() { return new Date(new Date().toLocaleString('en-US', { timeZone: zona })); }
+        function dua(n) { return String(n).padStart(2, '0'); }
+        function slideJam() {
+            var kini = sekarangJakarta();
+            return {
+                ikon: 'fa-calendar-o',
+                atas: hari[kini.getDay()] + ', ' + kini.getDate() + ' ' + bulan[kini.getMonth()] + ' ' + kini.getFullYear(),
+                bawah: dua(kini.getHours()) + '.' + dua(kini.getMinutes()) + ' WIB'
+            };
+        }
+        var slide = [slideJam()];
+        var indeks = 0;
+        var mulai = false;
+        function kurangiGerak() {
+            return document.documentElement.classList.contains('akses-animasi')
+                || !!window.__aksesKurangiAnimasi
+                || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        }
+        function tampilkan(i, animasi) {
+            indeks = ((i % slide.length) + slide.length) % slide.length;
+            var s = slide[indeks];
+            function pasang() {
+                ikon.className = 'fa ' + s.ikon + ' rotasi-ikon';
+                atas.textContent = s.atas;
+                bawah.textContent = s.bawah;
+                kotak.classList.remove('rotasi-ganti');
+            }
+            if (animasi && !kurangiGerak()) {
+                kotak.classList.add('rotasi-ganti');
+                setTimeout(pasang, 220);
+            } else {
+                pasang();
+            }
+        }
+        function segarkanJam() {
+            slide[0] = slideJam();
+            if (indeks === 0) tampilkan(0, false);
+        }
+        /* Sholat berikutnya: hitungan dan koordinat sama dengan kartu
+           beranda (Aladhan metode 20 = Kemenag, Ashar Syafi'i). */
+        function slideSholat(timings) {
+            var daftar = [['Subuh', timings.Fajr], ['Dzuhur', timings.Dhuhr], ['Ashar', timings.Asr],
+                ['Maghrib', timings.Maghrib], ['Isya', timings.Isha]];
+            var kini = sekarangJakarta(), berikut = null;
+            daftar.forEach(function (item) {
+                var jam = String(item[1]).slice(0, 5), bagian = jam.split(':');
+                var waktu = new Date(kini); waktu.setHours(+bagian[0], +bagian[1], 0, 0);
+                if (!berikut && waktu > kini) berikut = { nama: item[0], jam: jam };
+            });
+            if (!berikut) berikut = { nama: 'Subuh besok', jam: String(daftar[0][1]).slice(0, 5) };
+            return { ikon: 'fa-moon-o', atas: 'Sholat berikutnya', bawah: berikut.nama + ' ' + berikut.jam.replace(':', '.') };
+        }
+        function muatSholat() {
+            var kini = sekarangJakarta();
+            var tanggal = dua(kini.getDate()) + '-' + dua(kini.getMonth() + 1) + '-' + kini.getFullYear();
+            function pakai(timings) {
+                if (!timings || !timings.Fajr) return;
+                slide.splice(1, slide.length > 1 && slide[1].ikon === 'fa-moon-o' ? 1 : 0, slideSholat(timings));
+            }
+            try {
+                var cache = JSON.parse(localStorage.getItem('rotasi-sholat-sukasetia') || 'null');
+                if (cache && cache.tanggal === tanggal && cache.timings) { pakai(cache.timings); return; }
+            } catch (e) {}
+            fetch('https://api.aladhan.com/v1/timings/' + tanggal + '?latitude=-7.23133369&longitude=108.13011257&method=20')
+                .then(function (r) { return r.json(); })
+                .then(function (hasil) {
+                    var timings = hasil && hasil.data && hasil.data.timings;
+                    if (!timings) return;
+                    try { localStorage.setItem('rotasi-sholat-sukasetia', JSON.stringify({ tanggal: tanggal, timings: timings })); } catch (e) {}
+                    pakai(timings);
+                })
+                .catch(function () { /* gagal: rotasi tanggal+jam dan cuaca saja */ });
+        }
+        /* Cuaca: BMKG adm4 sama dengan kartu beranda, cache 30 menit. */
+        function ikonCuaca(kondisi) {
+            if (/petir/i.test(kondisi)) return 'fa-bolt';
+            if (/hujan/i.test(kondisi)) return 'fa-umbrella';
+            if (/cerah/i.test(kondisi)) return 'fa-sun-o';
+            return 'fa-cloud';
+        }
+        function pakaiCuaca(suhu, kondisi) {
+            if (suhu === null || suhu === undefined || !kondisi) return;
+            var s = { ikon: ikonCuaca(kondisi), atas: 'Cuaca Sukasetia', bawah: suhu + '° ' + kondisi };
+            var ada = -1;
+            slide.forEach(function (item, i) { if (item.atas === 'Cuaca Sukasetia') ada = i; });
+            if (ada >= 0) slide[ada] = s; else slide.push(s);
+        }
+        function muatCuaca() {
+            try {
+                var cache = JSON.parse(localStorage.getItem('rotasi-cuaca-sukasetia') || 'null');
+                if (cache && Date.now() - cache.waktu < 30 * 60 * 1000) { pakaiCuaca(cache.suhu, cache.kondisi); return; }
+            } catch (e) {}
+            fetch('https://www.bmkg.go.id/publik/cuaca/32.06.32.2009')
+                .then(function (r) { return r.json(); })
+                .then(function (hasil) {
+                    var semua = [];
+                    hasil.data[0].cuaca.forEach(function (hariCuaca) { hariCuaca.forEach(function (slot) { semua.push(slot); }); });
+                    var kini = sekarangJakarta(), mulaiSlot = 0;
+                    semua.forEach(function (slot, i) {
+                        if (new Date(slot.local_datetime.replace(' ', 'T')) <= kini) mulaiSlot = i;
+                    });
+                    var slot = semua[mulaiSlot];
+                    if (!slot) return;
+                    try {
+                        localStorage.setItem('rotasi-cuaca-sukasetia',
+                            JSON.stringify({ waktu: Date.now(), suhu: slot.t, kondisi: slot.weather_desc }));
+                    } catch (e) {}
+                    pakaiCuaca(slot.t, slot.weather_desc);
+                })
+                .catch(function () { /* gagal: tanpa slide cuaca, tanpa teks error */ });
+        }
+        function jalan() {
+            if (mulai) return;
+            mulai = true;
+            segarkanJam();
+            muatSholat();
+            muatCuaca();
+            setInterval(segarkanJam, 20000);
+            mulaiRotasi();
+        }
+        var timerRotasi = null;
+        function mulaiRotasi() {
+            if (timerRotasi) clearInterval(timerRotasi);
+            timerRotasi = setInterval(function () {
+                if (document.hidden || kurangiGerak() || slide.length < 2) return;
+                tampilkan(indeks + 1, true);
+            }, 5000);
+        }
+        kotak.addEventListener('click', function () {
+            if (slide.length > 1) tampilkan(indeks + 1, true);
+            /* Ketukan mengulang hitungan 5 detik agar info yang baru
+               dipilih tidak langsung berganti lagi. */
+            if (mulai) mulaiRotasi();
+        });
+        /* Sakelar Kurangi animasi dinyalakan: kembali diam di tanggal+jam. */
+        document.addEventListener('akses-animasi', function () { tampilkan(0, false); });
+        /* Hanya mobile: desktop tidak menampilkan widget dan tidak fetch. */
+        var layarMobile = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        if (!layarMobile || layarMobile.matches) {
+            jalan();
+        } else if (layarMobile.addEventListener) {
+            layarMobile.addEventListener('change', function (e) { if (e.matches) jalan(); });
+        }
+    })();
+</script>

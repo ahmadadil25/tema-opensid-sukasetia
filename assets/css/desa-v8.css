@@ -723,3 +723,88 @@ html.akses-tautan .bar-bawah-item{outline:2px solid var(--aksen-teks,var(--color
 @media (prefers-reduced-motion:reduce){
   body .bar-atas .cari-form:focus-within{animation:none}
 }
+
+/* ==========================================================================
+   Rotasi info header mobile (keputusan Ahmad 22 Des 2026): pojok kanan
+   atas bekas hamburger berganti tanggal+jam WIB, sholat berikutnya, dan
+   cuaca Sukasetia. Hanya <=767px (lebar yang sama dengan bar bawah);
+   desktop tidak berubah dan widget tidak tampil. Ukuran tetap, tidak
+   ikut membesar saat teks aksesibilitas diperbesar (header sudah
+   dikecilkan sebagian oleh aturan teks 115/130%). Menu dibuka dari bar
+   bawah; panel menu tetap panel yang sama.
+   ========================================================================== */
+.rotasi-header{display:none}
+@media (max-width:767px){
+  /* Wadah hamburger lama kosong: jangan makan tinggi header. Brand
+     tidak lagi flex-grow memenuhi baris, widget duduk sebaris di pojok
+     kanan atas bekas hamburger, baris alat tetap baris kedua. */
+  .bar-atas .navbar-header{display:none!important}
+  .bar-atas .bar-dalam{column-gap:10px!important;padding-left:12px!important;padding-right:12px!important}
+  .bar-atas .brand-link{flex:1 1 0!important;min-width:0;gap:10px}
+  .bar-atas .brand-link img{width:38px;height:38px}
+  .bar-atas .bar-menu{order:4;flex:0 0 0;width:0;min-width:0}
+  .bar-atas .bar-menu .navbar-default{width:0;min-width:0;padding:0;border:0}
+  .rotasi-header{
+    order:2;margin-left:auto;flex:0 0 146px;min-width:0;height:44px;
+    display:flex;align-items:center;gap:6px;padding:4px 8px;
+    border:1px solid #c8ded3;border-radius:14px;background:#e9f4ef;color:#144a3b;
+    font-family:inherit;text-align:right;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .rotasi-header:focus-visible{outline:3px solid var(--aksen-teks,var(--color-accent,#0f7a58));outline-offset:2px}
+  .rotasi-ikon{flex:none;font-size:16px;line-height:1;color:#0b7a5c}
+  .rotasi-isi{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;
+    transition:opacity .22s ease,transform .22s ease}
+  .rotasi-header.rotasi-ganti .rotasi-isi{opacity:0;transform:translateY(4px)}
+  .rotasi-atas{display:block;font-size:10px;letter-spacing:-.02em;font-weight:600;line-height:1.3;color:#4c665b;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rotasi-bawah{display:block;font-size:13.5px;font-weight:800;line-height:1.3;
+    font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* Beranda tema gelap: kaca gelap seperti tombol lama */
+  html[data-tema="gelap"] body:not(.tanpa-hero) .rotasi-header{
+    background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#e8eeea}
+  html[data-tema="gelap"] body:not(.tanpa-hero) .rotasi-atas{color:rgba(232,238,234,.72)}
+  html[data-tema="gelap"] body:not(.tanpa-hero) .rotasi-ikon{color:#5cc9a0}
+  /* Halaman dalam: pita hijau gelap kedua tema, widget kaca putih */
+  body.tanpa-hero .rotasi-header{
+    background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.38);color:#ffffff}
+  body.tanpa-hero .rotasi-atas{color:rgba(255,255,255,.78)}
+  body.tanpa-hero .rotasi-ikon{color:#a9d8c4}
+  /* Pita hijau halaman dalam lebih sempit: brand diringkas agar nama
+     desa tidak terpotong oleh widget */
+  body.tanpa-hero .bar-atas .brand-link{gap:8px}
+  body.tanpa-hero .bar-atas .brand-link img{width:34px;height:34px}
+  body.tanpa-hero .bar-atas .brand-nama{font-size:13px!important}
+  /* Kontras tinggi: garis tegas, warna mengikuti token kontras */
+  html.akses-kontras .rotasi-header{border-width:2px}
+  html[data-tema="terang"].akses-kontras body:not(.tanpa-hero) .rotasi-header{
+    background:#ffffff;border-color:#000000;color:#000000}
+  html[data-tema="terang"].akses-kontras body:not(.tanpa-hero) .rotasi-atas{color:#1f2a24}
+  html[data-tema="terang"].akses-kontras body:not(.tanpa-hero) .rotasi-ikon{color:#004d33}
+  html[data-tema="gelap"].akses-kontras body:not(.tanpa-hero) .rotasi-header{
+    background:#000000;border-color:#ffffff;color:#ffffff}
+  html[data-tema="gelap"].akses-kontras body:not(.tanpa-hero) .rotasi-atas{color:#eef4f0}
+  html[data-tema="gelap"].akses-kontras body:not(.tanpa-hero) .rotasi-ikon{color:#5cffb1}
+  /* Teks lega + sorot tautan: widget tetap ringkas */
+  html.akses-lega .rotasi-header,html.akses-lega .rotasi-header *{
+    letter-spacing:normal;word-spacing:normal}
+  html.akses-tautan .rotasi-header{outline:2px solid var(--aksen-teks,var(--color-accent,#0f7a58));outline-offset:2px}
+}
+@media (max-width:767px){
+  /* Teks diperbesar: widget mengecil agar tetap sebaris dengan brand */
+  html[data-akses-teks="115"] .rotasi-header{flex-basis:134px}
+  html[data-akses-teks="130"] .rotasi-header{flex-basis:124px;padding:4px 8px;gap:6px}
+  html[data-akses-teks="130"] .bar-atas .brand-nama{font-size:13.5px!important}
+  html[data-akses-teks="130"] .rotasi-atas{font-size:9.5px}
+  html[data-akses-teks="130"] .rotasi-bawah{font-size:12.5px}
+}
+@media (max-width:374px){
+  .rotasi-header{flex-basis:128px;padding:4px 8px;gap:6px}
+  .rotasi-ikon{font-size:15px}
+  .rotasi-atas{font-size:9.5px}
+  .rotasi-bawah{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rotasi-isi{transition:none}
+}
