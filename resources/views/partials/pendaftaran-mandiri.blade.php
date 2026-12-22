@@ -82,5 +82,31 @@
             <p class="catatan-daftar-mandiri">Tombol pendaftaran akan aktif sendiri di halaman ini begitu semua syarat di atas terpenuhi. Sudah punya akun? <a href="{{ site_url('layanan-mandiri') }}">Masuk Layanan Mandiri</a> dengan NIK dan PIN Anda.</p>
         @endif
     </div>
+
+    <div class="grid-persiapan-alur-mandiri">
+        <div class="kartu-pendaftaran-mandiri kartu-persiapan-mandiri">
+            <h3><i class="fa fa-check-square-o" aria-hidden="true"></i> Yang perlu disiapkan warga</h3>
+            <p class="pengantar-persiapan-mandiri">Siapkan ini dulu sebelum mengisi formulir, supaya tidak berhenti di tengah jalan:</p>
+            <ul class="daftar-persiapan-mandiri">
+                <li><strong>KTP</strong> — foto atau pindaian yang jelas terbaca.</li>
+                <li><strong>Kartu Keluarga (KK)</strong> — foto atau pindaian yang jelas terbaca.</li>
+                <li><strong>Foto diri sambil memegang KTP</strong> — wajah dan KTP terlihat, ukuran berkas paling besar 1 MB.</li>
+                <li><strong>Email yang masih aktif</strong> — untuk menerima kode verifikasi.</li>
+                <li><strong>Akun Telegram yang masih aktif</strong> — untuk menerima kode verifikasi juga.</li>
+                <li><strong>PIN pilihan sendiri</strong> — angka rahasia untuk masuk nanti, jangan dibagikan ke siapa pun.</li>
+            </ul>
+        </div>
+
+        <div class="kartu-pendaftaran-mandiri kartu-alur-mandiri">
+            <h3><i class="fa fa-list-ol" aria-hidden="true"></i> Alur sesudah mendaftar</h3>
+            <ol class="daftar-alur-mandiri">
+                <li><strong>Isi formulir pendaftaran</strong> dengan data yang sama seperti di KTP dan KK, lalu unggah berkas yang disiapkan.</li>
+                <li><strong>Verifikasi email dan Telegram</strong> — masukkan kode OTP yang dikirim ke email dan Telegram Anda.</li>
+                <li><strong>Menunggu persetujuan petugas desa</strong> — petugas memeriksa data Anda terlebih dahulu.</li>
+                <li><strong>Akun belum langsung aktif</strong> — sesudah disetujui petugas, barulah Anda bisa masuk dengan NIK dan PIN.</li>
+            </ol>
+            <p class="catatan-daftar-mandiri">Kalau ada yang sulit, minta bantuan petugas di kantor desa. Jangan titipkan PIN atau kode OTP ke orang lain.</p>
+        </div>
+    </div>
 </section>
 @endif
