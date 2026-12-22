@@ -353,3 +353,7 @@ body .halaman-wilayah { max-width: none; }
   .halaman-wilayah #tabelData .angka { white-space: nowrap !important; }
   .halaman-wilayah #tabelData td.nama-wilayah { overflow-wrap: break-word; }
 }
+@media (max-width: 767px) {
+  .halaman-wilayah #tabelData col.kol-angka { width: 40px; }
+  .halaman-wilayah #tabelData td.nama-wilayah { font-size: 12px; }
+}
