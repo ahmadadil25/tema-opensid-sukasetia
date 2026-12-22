@@ -366,9 +366,10 @@ body .halaman-wilayah { max-width: none; }
    akses-lega di <html>. Panel di partials/aksesibilitas.blade.php.
    ========================================================================== */
 .aksesibilitas{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:1002;font-family:inherit}
-.akses-pemicu{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#0b5c43;color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+/* Tombol ikon kursi roda saja, lingkaran seperti tombol Bantuan */
+.akses-pemicu{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;min-height:54px;padding:0;border:0;border-radius:50%;background:#0b5c43;color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28)}
 .akses-pemicu:hover,.akses-pemicu:focus-visible{filter:brightness(1.12);outline:3px solid #0b5c43;outline-offset:2px}
-.akses-ikon{flex:none}
+.akses-ikon{flex:none;width:30px;height:30px}
 .akses-panel{position:absolute;left:0;bottom:60px;width:min(340px,calc(100vw - 28px));max-height:min(76vh,600px);overflow-y:auto;background:#ffffff;color:#17332a;border:1px solid rgba(0,0,0,.16);border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.30);opacity:1}
 .akses-panel[hidden]{display:none!important}
 html[data-tema="gelap"] .akses-panel{background:#17251f;color:#e8eeea;border-color:rgba(255,255,255,.20)}
@@ -488,8 +489,9 @@ html[data-tema="gelap"].akses-kontras body .aksesibilitas .akses-panel,
 html[data-tema="gelap"].akses-kontras body .helpdesk .helpdesk-panel{background:#000000!important;color:#ffffff!important;border-color:#ffffff!important}
 
 /* Teks diperbesar di desktop sempit: kolom cari header disembunyikan
-   agar menu, tombol tema, dan Layanan Mandiri tidak bertumpuk. */
-@media (max-width:1400px){
+   agar menu, tombol tema, dan Layanan Mandiri tidak bertumpuk.
+   Hanya desktop; di HP kolom cari tetap tampil (baris alat sendiri). */
+@media (min-width:992px) and (max-width:1400px){
   html[data-akses-teks="115"] .bar-atas .bar-alat .cari-form,
   html[data-akses-teks="130"] .bar-atas .bar-alat .cari-form{display:none!important}
 }
@@ -506,4 +508,74 @@ html[data-tema="gelap"].akses-kontras body .helpdesk .helpdesk-panel{background:
   html[data-akses-teks="130"] body .bar-atas .bar-menu{order:3;flex:1 1 100%!important;justify-content:center}
   html[data-akses-teks="115"] body .bar-atas .bar-alat,
   html[data-akses-teks="130"] body .bar-atas .bar-alat{margin-left:auto}
+}
+
+/* ==========================================================================
+   Teks diperbesar tetap rapi (umpan balik Ahmad dari HP asli 22 Des 2026:
+   115/130% belum rapi). Zoom memperkecil lebar efektif layar, jadi header
+   dikecilkan sebagian (chrome tidak ikut membengkak), judul dibatasi,
+   kartu akses cepat jadi 1 kolom di 130%, angka statistik mengecil dan
+   boleh membungkus, tab agenda membungkus, tabel bisa digeser menyamping,
+   footer diberi ruang agar tidak tertutup tombol melayang.
+   ========================================================================== */
+@media (max-width:991px){
+  /* Header: brand + hamburger satu baris, cari + tema baris kedua */
+  html[data-akses-teks="115"] .bar-atas{zoom:.9}
+  html[data-akses-teks="130"] .bar-atas{zoom:.82}
+  html[data-akses-teks="115"] .bar-atas .bar-alat .cari-form,
+  html[data-akses-teks="130"] .bar-atas .bar-alat .cari-form{display:flex!important;flex:1 1 auto;min-width:0}
+  /* Judul tidak raksasa */
+  html[data-akses-teks="115"] h1{font-size:28px!important;line-height:1.25!important}
+  html[data-akses-teks="130"] h1{font-size:26px!important;line-height:1.25!important}
+  html[data-akses-teks="115"] .hero-foto h1{font-size:32px!important;line-height:1.15!important}
+  html[data-akses-teks="130"] .hero-foto h1{font-size:29px!important;line-height:1.18!important}
+  html[data-akses-teks="115"] .hero-tagline,html[data-akses-teks="130"] .hero-tagline{font-size:11px!important;padding:6px 12px!important}
+  html[data-akses-teks="115"] h2,html[data-akses-teks="130"] h2{line-height:1.25!important}
+  html[data-akses-teks="115"] .sambutan-kades h2,html[data-akses-teks="115"] #berita h2,
+  html[data-akses-teks="115"] .agenda-kegiatan h2,html[data-akses-teks="115"] .statistik-desa>h2{font-size:24px!important}
+  html[data-akses-teks="130"] .sambutan-kades h2,html[data-akses-teks="130"] #berita h2,
+  html[data-akses-teks="130"] .agenda-kegiatan h2,html[data-akses-teks="130"] .statistik-desa>h2{font-size:22px!important}
+  /* Kartu akses cepat: 115% dua kolom, 130% satu kolom penuh */
+  html[data-akses-teks="115"] .akses-cepat .container{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  html[data-akses-teks="130"] .akses-cepat .container{grid-template-columns:1fr!important;gap:10px!important}
+  html[data-akses-teks="115"] .akses-cepat a,html[data-akses-teks="130"] .akses-cepat a{min-height:0!important;padding:14px!important;gap:12px!important}
+  /* Sambutan: foto mengecil agar label + judul tidak sempit */
+  html[data-akses-teks="115"] body .sambutan-kades-foto{width:96px!important}
+  html[data-akses-teks="130"] body .sambutan-kades-foto{width:84px!important;margin:0 14px 10px 0!important}
+  html[data-akses-teks="130"] body .sambutan-kades-isi h2{font-size:20px!important}
+  html[data-akses-teks="130"] body .sambutan-kades-label{font-size:11px!important}
+  /* Statistik: angka mengecil, boleh membungkus (6 RW / 24 RT tidak terpotong) */
+  html[data-akses-teks="115"] .grid-angka-desa,html[data-akses-teks="130"] .grid-angka-desa{gap:10px!important}
+  html[data-akses-teks="130"] .kartu-angka-desa{padding:12px!important}
+  html[data-akses-teks="115"] .angka-desa{font-size:21px!important;white-space:normal!important}
+  html[data-akses-teks="130"] .angka-desa{font-size:19px!important;white-space:normal!important}
+  html[data-akses-teks="130"] .grid-pilihan-statistik{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  html[data-akses-teks="130"] .kartu-pilihan-statistik{padding:12px!important}
+  /* Tab agenda membungkus rapi, tidak terpotong */
+  html[data-akses-teks="115"] .agenda-kegiatan .nav-tabs,
+  html[data-akses-teks="130"] .agenda-kegiatan .nav-tabs{flex-wrap:wrap}
+  html[data-akses-teks="130"] .agenda-kegiatan .nav-tabs>li>a{padding:6px 11px!important;font-size:12.5px!important;white-space:nowrap}
+  /* UMKM + jadwal sholat */
+  html[data-akses-teks="130"] .umkm-kartu{flex-basis:88%!important}
+  html[data-akses-teks="130"] .daftar-sholat{grid-template-columns:repeat(3,1fr)!important}
+  /* Halaman dalam: isi selebar layar, tidak menyempit di tengah */
+  html[data-akses-teks="115"] body.tanpa-hero .tata-utama>[class*="col-"],
+  html[data-akses-teks="130"] body.tanpa-hero .tata-utama>[class*="col-"]{width:100%!important;max-width:100%!important;flex:0 0 100%!important;float:none!important}
+  /* Tabel arsip/DataTables + tabel artikel: geser menyamping dalam kotaknya */
+  html[data-akses-teks="115"] .table-responsive,html[data-akses-teks="130"] .table-responsive{overflow-x:auto!important}
+  html[data-akses-teks="115"] #arsip-artikel,html[data-akses-teks="130"] #arsip-artikel{width:620px!important;min-width:620px;table-layout:auto!important}
+  html[data-akses-teks="130"] .dataTables_length,html[data-akses-teks="130"] .dataTables_filter{float:none!important;text-align:left!important;margin-bottom:8px}
+  html[data-akses-teks="130"] .dataTables_filter input{max-width:170px}
+  html[data-akses-teks="130"] .isi-artikel table{display:block!important;overflow-x:auto!important}
+  /* Footer: ruang bawah agar Login Admin tidak tertutup tombol melayang */
+  html[data-akses-teks="115"] footer,html[data-akses-teks="130"] footer{padding-bottom:84px}
+  html[data-akses-teks="130"] .footer_bottom,html[data-akses-teks="130"] .footer_bottom_left,
+  html[data-akses-teks="130"] .footer_bottom_right{display:block!important;text-align:center!important}
+  html[data-akses-teks="130"] .tombol-login-admin{display:inline-block;margin:10px auto 0}
+}
+@media (min-width:992px){
+  html[data-akses-teks="115"] .hero-foto h1{font-size:44px!important}
+  html[data-akses-teks="130"] .hero-foto h1{font-size:40px!important}
+  html[data-akses-teks="130"] .grid-angka-desa{grid-template-columns:repeat(2,1fr)!important}
+  html[data-akses-teks="130"] .angka-desa{white-space:normal!important}
 }
