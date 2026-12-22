@@ -21,6 +21,7 @@
     if (!daftar || daftar.children.length < 2) return;
     // Gandakan kartu sekali agar loop menyamping mulus tanpa lompatan.
     var asli = Array.prototype.slice.call(daftar.children);
+    var salinanPertama = null;
     asli.forEach(function (li) {
         var salinan = li.cloneNode(true);
         salinan.setAttribute('aria-hidden', 'true');
@@ -31,12 +32,16 @@
             img.classList.remove('yall_lazy');
             img.alt = '';
         }
+        if (!salinanPertama) salinanPertama = salinan;
         daftar.appendChild(salinan);
     });
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var berhenti = false, terlihat = true, sentuhSampai = 0, terakhir = null;
+    /* Akumulator pecahan: tambahan <1px per frame hilang bila langsung
+       ditambahkan ke scrollLeft yang dibulatkan browser. */
+    var posisi = daftar.scrollLeft;
     function jeda() { berhenti = true; }
-    function jalan() { berhenti = false; terakhir = null; }
+    function jalan() { berhenti = false; terakhir = null; posisi = daftar.scrollLeft; }
     daftar.addEventListener('mouseenter', jeda);
     daftar.addEventListener('mouseleave', jalan);
     daftar.addEventListener('focusin', jeda);
@@ -45,6 +50,9 @@
     daftar.addEventListener('touchend', function () { sentuhSampai = Date.now() + 1800; }, { passive: true });
     daftar.addEventListener('pointerdown', function () { sentuhSampai = Infinity; });
     daftar.addEventListener('pointerup', function () { sentuhSampai = Date.now() + 1800; });
+    daftar.addEventListener('scroll', function () {
+        if (berhenti || Date.now() < sentuhSampai) posisi = daftar.scrollLeft;
+    }, { passive: true });
     if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (entri) {
             terlihat = entri[0].isIntersecting;
@@ -57,9 +65,10 @@
         if (terakhir === null) { terakhir = waktu; return; }
         var dt = Math.min(waktu - terakhir, 100);
         terakhir = waktu;
-        daftar.scrollLeft += dt * 0.028; // pelan: sekitar 28px per detik
-        var separuh = daftar.scrollWidth / 2;
-        if (separuh > 0 && daftar.scrollLeft >= separuh) daftar.scrollLeft -= separuh;
+        posisi += dt * 0.028; // pelan: sekitar 28px per detik
+        var jarakLoop = salinanPertama ? salinanPertama.offsetLeft - asli[0].offsetLeft : 0;
+        if (jarakLoop > 0 && posisi >= jarakLoop) posisi -= jarakLoop;
+        daftar.scrollLeft = posisi;
     }
     requestAnimationFrame(langkah);
 })();
