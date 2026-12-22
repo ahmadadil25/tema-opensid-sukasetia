@@ -1539,3 +1539,40 @@ body .statistik-desa .hitung-angka {
         font-variant-numeric: tabular-nums;
     }
 }
+
+/* ---------- Struktur Organisasi & Lapak desktop dengan sidebar kanan ----------
+   Sejak sidebar kanan tampil di semua halaman desktop, kolom isi menyempit
+   (~764px). Grid 3 kolom lama membuat kartu SOTK/produk sempit, nama
+   terpotong, dan tombol produk meluber keluar kartu. Khusus >=992px:
+   SOTK 2 kolom + kewilayahan melebar penuh 3 kolom, produk Lapak 2 kolom
+   sama tinggi. Mobile tidak diubah. */
+@media (min-width: 992px) {
+    body .sotk-judul { font-size: 34px !important; }
+    body .sotk-kolom-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    body .sotk-kolom-lebar { grid-column: 1 / -1; }
+    body .sotk-kolom:nth-child(2)::before { right: 50%; }
+    body .sotk-kolom-lebar::before { display: none; }
+    body .sotk-isi.sotk-dua { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body .sotk-kartu { min-width: 0; }
+    body .sotk-teks { overflow-wrap: break-word; }
+    body .sotk-kolom header h3 { font-size: 16.5px; }
+
+    body #form-cari .col-sm-12 { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    body #form-cari .form-control { margin: 0; }
+    body #form-cari #id_kategori { flex: 0 1 230px; }
+    body #form-cari #search { flex: 1 1 220px; max-width: 320px; }
+    body #produk-list::before, body #produk-list::after { display: none; content: none; }
+    body #produk-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0 20px 4px; }
+    body #produk-list > div { float: none; width: auto; margin: 0 !important; padding: 0; }
+    body #produk-list .card { display: flex; flex-direction: column; height: 100%; }
+    body #produk-list .slick_slider { flex: none; height: 160px; margin-bottom: 0 !important; }
+    body #produk-list .slick_slider .slick-list,
+    body #produk-list .slick_slider .slick-track,
+    body #produk-list .slick_slider .slick-slide,
+    body #produk-list .slick_slider .single_item { height: 100%; }
+    body #produk-list .slick_slider img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    body #produk-list .card-body { display: flex; flex-direction: column; flex: 1; }
+    body #produk-list .card-text { flex: 1; }
+    body #produk-list .d-flex { flex-wrap: wrap; }
+    body #produk-list .btn-group { flex-wrap: wrap; }
+}
