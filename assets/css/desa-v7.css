@@ -171,3 +171,26 @@ body .beranda-utama { padding-top: 88px; }
     body:not(.tanpa-hero) .bar-atas .navbar-nav > li.menu-statistik { display: none; }
 }
 
+
+/* 22 Des 2026: gelap di sekeliling tombol hero tema terang berasal dari
+   gradien overlay hero (kiri .9, bawah .55), bukan shadow tombol
+   (computed box-shadow/filter tombol sudah none). Overlay diringankan
+   khusus tema terang agar area tombol polos; teks putih tetap terbaca
+   di atas foto. Tombol hero dipastikan flat tanpa shadow/filter/geser
+   di semua keadaan, termasuk hover sentuh yang menempel. */
+html[data-tema="terang"] body .hero-foto {
+    background: linear-gradient(to bottom, rgba(14, 19, 16, .45), rgba(14, 19, 16, 0)) top / 100% 190px no-repeat,
+        linear-gradient(to top, rgba(14, 19, 16, .28), rgba(14, 19, 16, 0) 38%) 0 0 / 100% 100% no-repeat,
+        linear-gradient(90deg, rgba(14, 19, 16, .68) 0, rgba(14, 19, 16, .58) 30%, rgba(14, 19, 16, .18) 62%, rgba(14, 19, 16, 0) 100%) 0 0 / 100% 100% no-repeat,
+        var(--hero-foto, linear-gradient(135deg, #0b3d2c, #1b6e52)) center right / cover no-repeat !important;
+}
+body .hero-tombol .btn-aksen,
+body .hero-tombol .btn-aksen:hover,
+body .hero-tombol .btn-aksen:focus,
+body .hero-tombol .btn-aksen:active {
+    background-image: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+    transform: none !important;
+    text-shadow: none !important;
+}
