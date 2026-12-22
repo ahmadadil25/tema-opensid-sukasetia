@@ -357,3 +357,8 @@ body .lihat-semua-berita a:hover, body .lihat-semua-berita a:focus {
 @media (max-width: 767px) {
     body .lihat-semua-berita a { padding: 0 14px; font-size: 13px; }
 }
+
+/* Penempatan tombol Baca Selengkapnya: sejajar di bawah kartu berita. */
+body #berita .ringkas-beranda .artikel-item { align-items: stretch; }
+body #berita .ringkas-beranda .artikel-item .isi { display: flex; flex-direction: column; align-items: flex-start; height: 100%; }
+body #berita .ringkas-beranda .artikel-item .lanjut { margin-top: auto; align-self: flex-start; }
