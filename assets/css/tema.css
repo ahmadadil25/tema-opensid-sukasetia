@@ -1228,3 +1228,27 @@ a.kartu-pilihan-aktif:focus-visible { outline: 2px solid var(--aksen-teks, var(-
 }
 
 /* Dua tombol Aparatur berdampingan sama lebar (22 Des 2026). */
+
+/* Kartu Sholat & Cuaca dirapikan (22 Des 2026): tidak menumpuk, tanpa kotak-dalam-kotak. */
+.kartu-sholat .kartu-atas, .kartu-cuaca .kartu-atas { flex-wrap: nowrap; align-items: center; }
+.tanggal-sholat { white-space: nowrap; text-align: right; }
+.sholat-berikutnya { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 12px; text-align: left; }
+.berikutnya-kiri { min-width: 0; }
+.berikutnya-kiri > span { display: block; color: var(--redup); font-size: 13px; }
+.berikutnya-kiri strong { display: block; font-size: 34px; line-height: 1.1; }
+.sholat-berikutnya #hitung-mundur { margin-top: 0; white-space: nowrap; flex: none; }
+.daftar-sholat { background: transparent !important; border: 0 !important; padding: 0 !important; }
+.kartu-sholat .catatan-kartu, .kartu-cuaca .catatan-kartu { margin: 10px 0 0; }
+.lokasi-cuaca { margin: 2px 0 0; }
+.cuaca-utama { flex-wrap: nowrap; margin-top: 10px; }
+.cuaca-utama #kondisi-cuaca { min-width: 0; }
+.chip-cuaca { margin: 0 0 0 auto; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
+.strip-cuaca { background: transparent !important; border: 0 !important; padding: 0 0 6px !important; margin-top: 12px; }
+.batang-hujan { display: none !important; }
+.ringkasan-cuaca { display: block; margin: 10px 0 0; color: var(--redup); font-size: 12.5px; }
+@media (max-width: 400px) {
+    .cuaca-utama { gap: 8px; }
+    .cuaca-utama strong { font-size: 34px !important; }
+    .cuaca-utama span { font-size: 14px !important; }
+    .chip-cuaca span { font-size: 11px; padding: 3px 8px; }
+}
