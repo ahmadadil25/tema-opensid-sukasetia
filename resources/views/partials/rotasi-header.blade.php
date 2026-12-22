@@ -84,7 +84,10 @@
                 if (!berikut && waktu > kini) berikut = { nama: item[0], jam: jam };
             });
             if (!berikut) berikut = { nama: 'Subuh besok', jam: String(daftar[0][1]).slice(0, 5) };
-            return { ikon: 'fa-moon-o', atas: 'Sholat berikutnya', bawah: berikut.nama + ' ' + berikut.jam.replace(':', '.') };
+            /* Susunan meniru slide jam (nama di baris kecil, jam besar
+               + WIB) agar "Sholat Subuh besok" tidak terpotong dan
+               jamnya tidak hilang di ruang widget yang sempit. */
+            return { ikon: 'fa-moon-o', atas: 'Sholat ' + berikut.nama, bawah: berikut.jam.replace(':', '.') + ' WIB' };
         }
         function muatSholat() {
             var kini = sekarangJakarta();
@@ -114,9 +117,22 @@
             if (/cerah/i.test(kondisi)) return 'fa-sun-o';
             return 'fa-cloud';
         }
+        /* Keterangan BMKG dipendekkan agar muat di widget sempit tanpa
+           terpotong; suhu selalu tampil, keterangan lengkapnya tetap
+           ada di kartu cuaca beranda. */
+        function kondisiSingkat(kondisi) {
+            var k = String(kondisi).toLowerCase();
+            if (k.indexOf('petir') >= 0) return 'Petir';
+            if (k.indexOf('hujan') >= 0) return 'Hujan';
+            if (k.indexOf('cerah') >= 0) return 'Cerah';
+            if (k.indexOf('berawan') >= 0) return 'Berawan';
+            if (k.indexOf('kabut') >= 0 || k.indexOf('kabur') >= 0) return 'Kabut';
+            if (k.indexOf('asap') >= 0) return 'Asap';
+            return kondisi;
+        }
         function pakaiCuaca(suhu, kondisi) {
             if (suhu === null || suhu === undefined || !kondisi) return;
-            var s = { ikon: ikonCuaca(kondisi), atas: 'Cuaca Sukasetia', bawah: suhu + '° ' + kondisi };
+            var s = { ikon: ikonCuaca(kondisi), atas: 'Cuaca Sukasetia', bawah: suhu + '° ' + kondisiSingkat(kondisi) };
             var ada = -1;
             slide.forEach(function (item, i) { if (item.atas === 'Cuaca Sukasetia') ada = i; });
             if (ada >= 0) slide[ada] = s; else slide.push(s);

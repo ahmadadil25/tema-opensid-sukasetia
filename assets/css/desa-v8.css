@@ -753,10 +753,15 @@ html.akses-tautan .bar-bawah-item{outline:2px solid var(--aksen-teks,var(--color
     box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
   }
   .rotasi-header:focus-visible{outline:3px solid var(--aksen-teks,var(--color-accent,#0f7a58));outline-offset:2px}
-  .rotasi-ikon{flex:none;font-size:16px;line-height:1;color:#0b7a5c}
+  /* Ikon lebar tetap rata tengah + ikut memudar bersama teks, agar
+     teks tidak bergeser antar slide dan ikon tidak tampil sendirian
+     saat transisi. */
+  .rotasi-ikon{flex:0 0 18px;width:18px;text-align:center;font-size:16px;line-height:1;color:#0b7a5c;
+    transition:opacity .22s ease,transform .22s ease}
   .rotasi-isi{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;
     transition:opacity .22s ease,transform .22s ease}
-  .rotasi-header.rotasi-ganti .rotasi-isi{opacity:0;transform:translateY(4px)}
+  .rotasi-header.rotasi-ganti .rotasi-isi,
+  .rotasi-header.rotasi-ganti .rotasi-ikon{opacity:0;transform:translateY(4px)}
   .rotasi-atas{display:block;font-size:10px;letter-spacing:-.02em;font-weight:600;line-height:1.3;color:#4c665b;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rotasi-bawah{display:block;font-size:13.5px;font-weight:800;line-height:1.3;
@@ -792,21 +797,36 @@ html.akses-tautan .bar-bawah-item{outline:2px solid var(--aksen-teks,var(--color
   html.akses-tautan .rotasi-header{outline:2px solid var(--aksen-teks,var(--color-accent,#0f7a58));outline-offset:2px}
 }
 @media (max-width:767px){
-  /* Teks diperbesar: widget mengecil agar tetap sebaris dengan brand */
-  html[data-akses-teks="115"] .rotasi-header{flex-basis:134px}
-  html[data-akses-teks="130"] .rotasi-header{flex-basis:124px;padding:4px 8px;gap:6px}
-  html[data-akses-teks="130"] .bar-atas .brand-nama{font-size:13.5px!important}
+  /* Teks diperbesar: lebar widget TIDAK menyusut (menyusut membuat
+     "Sholat Subuh besok" terpotong); header boleh membungkus seperti
+     aturan teks besar lainnya, huruf widget sedikit dikecilkan. */
+  html[data-akses-teks="115"] .rotasi-header{flex-basis:138px;padding:4px 6px;gap:4px}
+  html[data-akses-teks="130"] .rotasi-header{flex-basis:138px;padding:4px 6px;gap:4px}
+  html[data-akses-teks="115"] .bar-atas .brand-nama{font-size:12.5px!important}
+  html[data-akses-teks="130"] .bar-atas .brand-nama{font-size:11.5px!important}
+  html[data-akses-teks="130"] .bar-atas .brand-link img{width:32px;height:32px}
   html[data-akses-teks="130"] .rotasi-atas{font-size:9.5px}
   html[data-akses-teks="130"] .rotasi-bawah{font-size:12.5px}
 }
 @media (max-width:374px){
-  .rotasi-header{flex-basis:128px;padding:4px 8px;gap:6px}
+  /* Layar sempit: padding/gap dirapatkan agar ruang teks tetap lega */
+  .rotasi-header{flex-basis:128px;padding:4px 6px;gap:4px}
   .rotasi-ikon{font-size:15px}
   .rotasi-atas{font-size:9.5px}
   .rotasi-bawah{font-size:12.5px}
 }
+@media (max-width:374px){
+  /* Layar sempit + teks besar: widget dan brand sama-sama dirapatkan
+     agar nama desa tidak terpotong dan teks widget tetap muat */
+  html[data-akses-teks="115"] .rotasi-header,
+  html[data-akses-teks="130"] .rotasi-header{flex-basis:128px}
+  html[data-akses-teks="130"] .rotasi-atas{font-size:9px}
+  html[data-akses-teks="130"] .bar-atas .brand-nama{font-size:10.5px!important}
+  html[data-akses-teks="130"] .bar-atas .brand-link{gap:6px}
+  html[data-akses-teks="130"] .bar-atas .brand-link img{width:28px;height:28px}
+}
 @media (prefers-reduced-motion:reduce){
-  .rotasi-isi{transition:none}
+  .rotasi-isi,.rotasi-ikon{transition:none}
 }
 
 /* ==========================================================================
