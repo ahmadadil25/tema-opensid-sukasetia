@@ -1569,5 +1569,5 @@ body .statistik-desa .hitung-angka {
     /* Isi sidebar beranda: email Lokasi Kantor Desa tidak membungkus
        di tengah kata ("...gmail.co m"). */
     body .beranda-kanan .lokasi-kantor .info-desa td:first-child { width: 76px; }
-    body .beranda-kanan .lokasi-kantor .info-desa td:last-child { font-size: 11.5px; letter-spacing: -.02em; white-space: nowrap; }
+    body .beranda-kanan .lokasi-kantor .info-desa td:last-child { font-size: 11.5px; letter-spacing: -.02em; white-space: nowrap; padding-left: 8px !important; }
 }
