@@ -579,3 +579,46 @@ html[data-tema="gelap"].akses-kontras body .helpdesk .helpdesk-panel{background:
   html[data-akses-teks="130"] .grid-angka-desa{grid-template-columns:repeat(2,1fr)!important}
   html[data-akses-teks="130"] .angka-desa{white-space:normal!important}
 }
+
+/* ==========================================================================
+   Bar menu bawah khusus mobile (keputusan Ahmad 22 Des 2026): Beranda,
+   Berita, Layanan, Pengaduan, Menu selalu terjangkau jempol. Hanya tampil
+   di lebar yang sama dengan munculnya hamburger (<=767px); desktop dan
+   tablet tidak berubah. Kartu akses cepat disembunyikan di mobile karena
+   dobel dengan bar (tujuannya tetap ada: Layanan+Pengaduan di bar,
+   Profil Desa+Galeri di panel Menu). Tombol kursi roda dan Bantuan naik
+   duduk di atas bar, kembali ke atas di atas Bantuan. Label bar ukuran
+   tetap: bar dikembalikan ke zoom normal saat teks diperbesar, sama
+   seperti tombol melayang.
+   ========================================================================== */
+.bar-bawah{display:none}
+@media (max-width:767px){
+  .bar-bawah{position:fixed;left:0;right:0;bottom:0;z-index:1003;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:calc(64px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:var(--color-surface,#ffffff);border-top:1px solid var(--color-border,#e5e8eb);box-shadow:0 -6px 20px rgba(0,0,0,.10);font-family:inherit}
+  .bar-bawah-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;padding:6px 2px;border:0;background:transparent;color:var(--color-text-muted,#5b6672)!important;font-size:11px;font-weight:600;line-height:1.1;text-align:center;text-decoration:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .bar-bawah-item i{font-size:20px;line-height:1}
+  .bar-bawah-item span{white-space:nowrap}
+  .bar-bawah-item.aktif{color:var(--color-accent,#1b5e4b)!important}
+  .bar-bawah-item.aktif::before{content:"";position:absolute;top:0;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:0 0 3px 3px;background:var(--color-accent,#1b5e4b)}
+  .bar-bawah-item:focus-visible{outline:3px solid var(--aksen-teks,var(--color-accent,#1b5e4b))!important;outline-offset:-3px}
+  /* Kartu akses cepat dobel dengan bar di mobile */
+  .akses-cepat{display:none!important}
+  /* Tombol melayang naik di atas bar */
+  .aksesibilitas{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .helpdesk{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  body .scrollToTop{bottom:calc(140px + env(safe-area-inset-bottom,0px))!important}
+  /* Panel aksesibilitas terbuka di atas tombolnya, tidak tertutup bar */
+  .akses-panel{bottom:calc(140px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 164px)}
+  /* Panel menu hamburger: item terakhir bisa digulir lepas dari bar */
+  .bar-atas .navbar-collapse{padding-bottom:88px}
+  /* Isi + footer tidak tertutup bar (Login Admin tetap terjangkau) */
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+}
+/* Ukuran teks diperbesar: bar tetap ukuran normal, label tidak membungkus */
+html[data-akses-teks="115"] .bar-bawah{zoom:.8696}
+html[data-akses-teks="130"] .bar-bawah{zoom:.7692}
+/* Kontras tinggi: garis atas tegas, warna aktif mengikuti token kontras */
+html.akses-kontras .bar-bawah{border-top-width:2px}
+/* Teks lega + sorot tautan: bar tetap ringkas, penanda di dalam sel */
+html.akses-lega .bar-bawah,html.akses-lega .bar-bawah *{letter-spacing:normal;word-spacing:normal;line-height:1.1}
+html.akses-tautan .bar-bawah-item{outline:2px solid var(--aksen-teks,var(--color-accent,#1b5e4b));outline-offset:-2px}

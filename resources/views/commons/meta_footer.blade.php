@@ -2,7 +2,7 @@
 
 <script defer src="{{ theme_asset('js/wow.min.js') }}"></script>
 <script defer src="{{ theme_asset('js/slick.min.js') }}"></script>
-<script defer src="{{ theme_asset('js/custom.js') }}&amp;r=20261222p73"></script>
+<script defer src="{{ theme_asset('js/custom.js') }}&amp;r=20261222p74"></script>
 <script>
     if (window.jQuery && $.fn.dataTable) {
         $.extend($.fn.dataTable.defaults, {
@@ -180,3 +180,5 @@
 </script>
 
 @include('theme::partials.aksesibilitas')
+
+@include('theme::partials.bar-bawah')
