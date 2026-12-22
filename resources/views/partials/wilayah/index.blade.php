@@ -53,7 +53,7 @@
             }
 
             function persen(jumlah, total) {
-                return total > 0 ? (jumlah / total * 100).toFixed(1).replace('.', ',') + '%' : '0%';
+                if (total <= 0) return '0%'; var nilai = jumlah / total * 100; return (Number.isInteger(nilai) ? nilai : nilai.toFixed(1).replace('.', ',')) + '%';
             }
 
             function barisWilayah(no, nama, a, tingkat, totalJiwa) {
