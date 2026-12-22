@@ -252,8 +252,10 @@ body .sambutan-kades-penuh > :last-child { margin-bottom: 0; }
 body .sambutan-kades-penuh p { margin: 0 0 12px; }
 body .sambutan-kades-penuh img { max-width: 100%; height: auto; }
 @media (max-width: 767px) {
-    body .sambutan-kades { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; margin-bottom: 22px; }
-    body .sambutan-kades-foto { width: min(160px, 52vw); }
+    body .sambutan-kades { display: block; padding: 16px; margin-bottom: 22px; }
+    body .sambutan-kades::after { content: ""; display: block; clear: both; }
+    body .sambutan-kades-foto { float: left; width: 118px; margin: 0 16px 12px 0; }
+    body .sambutan-kades-label { padding-top: 4px; }
     body .sambutan-kades-isi h2 { font-size: 21px; }
     body .sambutan-kades-penuh { font-size: 14.5px; line-height: 1.65; }
 }
