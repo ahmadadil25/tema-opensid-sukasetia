@@ -1198,11 +1198,20 @@ a.kartu-pilihan-aktif:focus-visible { outline: 2px solid var(--aksen-teks, var(-
 .tombol-daftar-mandiri { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 8px; font-size: 14.5px; font-weight: 600; line-height: 1.35; text-align: center; }
 .tombol-daftar-nonaktif { background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); color: var(--judul); cursor: not-allowed; }
 .catatan-daftar-mandiri { color: var(--redup); font-size: 13.5px; line-height: 1.6; margin: 14px 0 0; }
+.grid-persiapan-alur-mandiri { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 760px; margin-top: 16px; align-items: start; }
+.grid-persiapan-alur-mandiri .kartu-pendaftaran-mandiri { max-width: none; }
+.pengantar-persiapan-mandiri { color: var(--redup); font-size: 14px; line-height: 1.55; margin: 0 0 10px; }
+.daftar-persiapan-mandiri, .daftar-alur-mandiri { margin: 0; padding-left: 20px; color: var(--teks); font-size: 14.5px; line-height: 1.6; }
+.daftar-persiapan-mandiri li, .daftar-alur-mandiri li { padding: 5px 0; }
+.daftar-persiapan-mandiri li::marker { color: var(--aksen-teks, var(--color-accent)); }
+.daftar-alur-mandiri li::marker { color: var(--aksen-teks, var(--color-accent)); font-weight: 700; }
+.daftar-persiapan-mandiri strong, .daftar-alur-mandiri strong { color: var(--judul); }
 @media (max-width: 575px) {
     .pendaftaran-mandiri { margin-top: 36px; }
     .pendaftaran-mandiri > h2 { font-size: 23px; }
     .kartu-pendaftaran-mandiri { padding: 16px; }
     .tombol-daftar-mandiri { display: flex; width: 100%; }
+    .grid-persiapan-alur-mandiri { grid-template-columns: 1fr; }
 }
 
 /* Tombol Login Admin di footer bawah (permintaan Ahmad 19 Des 2026):
