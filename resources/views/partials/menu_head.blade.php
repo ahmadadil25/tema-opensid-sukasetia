@@ -36,14 +36,9 @@
                 <div class="col-xs-6 visible-xs">
                     <img src="{{ gambar_desa($desa['logo']) }}" class="cardz hidden-lg hidden-md" width="30" style="margin-top: 11px;" alt="{{ $desa['nama_desa'] }}" />
                 </div>
-                <div class="col-xs-6 visible-xs">
-                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-                        <span class="sr-only">Toggle navigation</span>
-                        <span class="icon-bar"></span>
-                        <span class="icon-bar"></span>
-                        <span class="icon-bar"></span>
-                    </button>
-                </div>
+                {{-- Hamburger navbar atas dihilangkan (22 Des 2026): menu
+                     dibuka dari tombol Menu bar bawah, pojok kanan atas
+                     diisi rotasi tanggal/sholat/cuaca. --}}
             </div>
         </div>
         <div id="navbar" class="navbar-collapse collapse">

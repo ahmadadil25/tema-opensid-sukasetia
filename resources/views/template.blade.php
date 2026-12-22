@@ -45,6 +45,7 @@
             <div class="bar-menu">
                 @include('theme::partials.menu_head')
             </div>
+            @include('theme::partials.rotasi-header')
             @include('theme::partials.bar_alat')
         </div>
     </header>

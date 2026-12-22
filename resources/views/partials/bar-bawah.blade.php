@@ -5,7 +5,9 @@
      desktop tidak berubah. Tujuan mengikuti menu/kartu yang sudah ada:
      Berita = menu Berita Desa, Layanan = Layanan Mandiri (kartu akses
      cepat + menu Layanan), Pengaduan = halaman pengaduan. Menu membuka
-     panel hamburger yang sama (#navbar), bukan menu kedua. --}}
+     panel menu yang sama (#navbar) langsung sebagai pemicu collapse
+     Bootstrap, bukan menu kedua; hamburger navbar atas sudah dihilangkan
+     (22 Des 2026, diganti rotasi tanggal/sholat/cuaca). --}}
 @php
     $jalur_bar = trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/');
     $segmen_bar = $jalur_bar === '' ? '' : explode('/', $jalur_bar)[0];
@@ -32,30 +34,30 @@
     <a class="bar-bawah-item{{ $bar_aktif['pengaduan'] ? ' aktif' : '' }}" href="{{ site_url('pengaduan') }}" @if ($bar_aktif['pengaduan']) aria-current="page" @endif>
         <i class="fa fa-comment-o" aria-hidden="true"></i><span>Pengaduan</span>
     </a>
-    <button type="button" class="bar-bawah-item bar-bawah-menu" id="bar-bawah-menu" aria-expanded="false" aria-controls="navbar">
+    <button type="button" class="bar-bawah-item bar-bawah-menu collapsed" id="bar-bawah-menu" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
         <i class="fa fa-bars" aria-hidden="true"></i><span>Menu</span>
     </button>
 </nav>
 <script>
     (function () {
         var tombolMenu = document.getElementById('bar-bawah-menu');
-        var hamburger = document.querySelector('.navbar-toggle');
         var panel = document.getElementById('navbar');
-        if (!tombolMenu || !hamburger || !panel) return;
+        if (!tombolMenu || !panel) return;
+        /* Tombol Menu adalah pemicu collapse Bootstrap langsung
+           (data-toggle di markup); aria-expanded diurus Bootstrap,
+           di sini hanya menyinkronkan warna aktifnya. */
         function sinkron() {
-            var buka = hamburger.getAttribute('aria-expanded') === 'true'
+            var buka = tombolMenu.getAttribute('aria-expanded') === 'true'
                 || panel.classList.contains('in');
-            tombolMenu.setAttribute('aria-expanded', buka ? 'true' : 'false');
             tombolMenu.classList.toggle('aktif', buka);
         }
         tombolMenu.addEventListener('click', function () {
-            hamburger.click();
             setTimeout(sinkron, 60);
             setTimeout(sinkron, 400);
         });
         if ('MutationObserver' in window) {
             var pengamat = new MutationObserver(sinkron);
-            pengamat.observe(hamburger, { attributes: true, attributeFilter: ['aria-expanded', 'class'] });
+            pengamat.observe(tombolMenu, { attributes: true, attributeFilter: ['aria-expanded', 'class'] });
             pengamat.observe(panel, { attributes: true, attributeFilter: ['class'] });
         }
         sinkron();
