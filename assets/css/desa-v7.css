@@ -411,7 +411,7 @@ body .beranda-kanan .widget-aparatur .daftar-aparatur:focus-visible {
     outline: 2px solid var(--v7-teks-hijau); outline-offset: 2px; border-radius: 14px;
 }
 body .beranda-kanan .daftar-aparatur li {
-    flex: 0 0 150px; flex-direction: column; align-items: center; text-align: center;
+    display: flex; flex: 0 0 150px; flex-direction: column; align-items: center; text-align: center;
     gap: 10px; margin: 0; padding: 16px 12px !important;
 }
 body .beranda-kanan .daftar-aparatur img {

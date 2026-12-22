@@ -509,8 +509,7 @@ a:hover, a:focus { color: var(--judul); }
 .agenda-kegiatan #isi-meta-agenda { color: var(--teks) !important; }
 .agenda-kegiatan .tab-pane { background: transparent; }
 
-/* Aparatur: tampil 3 saja, tautan ke daftar lengkap */
-.beranda-kanan .daftar-aparatur li:nth-child(n+4) { display: none; }
+/* Aparatur: semua perangkat tampil dalam deret berjalan; tautan ke daftar lengkap. */
 .beranda-kanan .widget-aparatur .lihat-semua { background: transparent; border: 1px solid var(--garis-kuat); color: var(--aksen-teks); border-radius: 10px; }
 .beranda-kanan .widget-aparatur .lihat-semua:hover { background: var(--aksen-latar); color: var(--aksen-teks); }
 .beranda-kanan .daftar-aparatur li { border-color: var(--garis); }
