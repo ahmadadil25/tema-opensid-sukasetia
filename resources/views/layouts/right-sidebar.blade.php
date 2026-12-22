@@ -8,11 +8,11 @@
                     <div class="beranda-grid">
                         <div class="beranda-kiri">
                             @yield('content')
+                        </div>
+                        <aside class="beranda-kanan" aria-label="Informasi harian desa">
                             <section class="agenda-kegiatan" aria-label="Agenda dan kegiatan terdekat">
                                 @includeIf('theme::widgets.agenda', ['judul_widget' => 'Agenda & Kegiatan Terdekat'])
                             </section>
-                        </div>
-                        <aside class="beranda-kanan" aria-label="Informasi harian desa">
                             @includeIf('theme::widgets.aparatur_desa', ['judul_widget' => 'Aparatur Desa'])
                             @include('theme::partials.hari-ini')
                         </aside>

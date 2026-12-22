@@ -1391,3 +1391,17 @@ body .sambutan-kades-penuh .sisa-sambutan-tunggu.sisa-sambutan-muncul {
 body .statistik-desa .hitung-angka {
     font-variant-numeric: tabular-nums;
 }
+
+/* Agenda di atas Aparatur Desa khusus desktop (keputusan Ahmad 22 Des 2026):
+   agenda pindah ke kolom kanan sebelum aparatur. Di mobile urutannya tetap
+   berita -> agenda -> aparatur, jarak agenda ke aparatur dipertahankan. */
+@media (min-width: 992px) {
+    body .beranda-kanan .agenda-kegiatan .single_bottom_rightbar > h2 { font-size: 20px !important; margin: 0 0 14px; }
+    body .beranda-kanan .agenda-kegiatan .agenda-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    body .beranda-kanan .agenda-kegiatan .agenda-card { padding: 12px; gap: 12px; }
+    body .beranda-kanan .agenda-kegiatan .agenda-card .agenda-body h4 { font-size: 14px !important; }
+    body .beranda-kanan .agenda-kegiatan .nav-tabs { flex-wrap: wrap; }
+}
+@media (max-width: 991px) {
+    body .beranda-kanan .agenda-kegiatan { margin-bottom: 20px; }
+}
