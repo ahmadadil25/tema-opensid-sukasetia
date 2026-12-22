@@ -1342,3 +1342,23 @@ body .akses-cepat .container > a:focus-visible {
         transform: none !important;
     }
 }
+
+/* Kursor animasi menulis kalimat pembuka Sambutan Kepala Desa (22 Des 2026).
+   Hanya muncul selama mengetik; reduced-motion tidak pernah memunculkannya
+   karena skripnya berhenti sebelum mengubah teks. */
+body .sambutan-kades-penuh .kursor-ketik-sambutan {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 3px;
+    vertical-align: -0.12em;
+    background: var(--color-accent, #2bbf80);
+    animation: kursor-ketik-kedip 0.9s steps(1) infinite;
+}
+@keyframes kursor-ketik-kedip {
+    0%, 55% { opacity: 1; }
+    56%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body .sambutan-kades-penuh .kursor-ketik-sambutan { animation: none; }
+}

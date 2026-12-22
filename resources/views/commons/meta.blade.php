@@ -124,7 +124,7 @@
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-400-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-600-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 {{-- Bundel generate dari modern+minimal+tema+redesign+redesign-menu+redesign-font+layout-v2+desa-v7+desa-v8 (urutan sama); sumber tetap di file aslinya, regenerate bundel + naikkan r= bila sumber berubah. --}}
-<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p66">
+<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p67">
 @if ($segmen === '')
 <script>
     /* Refresh beranda harus kembali ke atas, bukan memulihkan posisi scroll
@@ -180,6 +180,66 @@
                     target.forEach(function (el) { el.classList.add('anim-selesai'); });
                 }, 900);
             }, 60000);
+        });
+    })();
+</script>
+<script>
+    /* Animasi menulis Sambutan Kepala Desa (keputusan Ahmad 22 Des 2026):
+       kalimat pembuka saja diketik huruf per huruf sekali saat masuk layar,
+       sisa sambutan langsung tampil. Ketukan pada bagian sambutan langsung
+       menampilkan penuh. Reduced-motion / tanpa IntersectionObserver /
+       paragraf pembuka berformat HTML -> teks tampil langsung seperti biasa.
+       Tinggi paragraf dikunci selama mengetik agar tidak ada layout shift. */
+    (function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!('IntersectionObserver' in window)) return;
+        document.addEventListener('DOMContentLoaded', function () {
+            var bagian = document.querySelector('.sambutan-kades');
+            var awal = document.querySelector('.sambutan-kades-penuh > p:first-child');
+            if (!bagian || !awal || awal.children.length) return;
+            var teks = (awal.textContent || '').replace(/\s+/g, ' ').trim();
+            if (teks.length < 10 || teks.length > 120) return;
+            var asli = awal.innerHTML;
+            var selesai = false, timer = null, i = 0;
+            /* Kunci tinggi persis seperti tampilan penuh sebelum dikosongkan. */
+            awal.style.minHeight = awal.getBoundingClientRect().height + 'px';
+            awal.setAttribute('aria-label', teks);
+            var ketik = document.createElement('span');
+            ketik.setAttribute('aria-hidden', 'true');
+            var kursor = document.createElement('span');
+            kursor.className = 'kursor-ketik-sambutan';
+            kursor.setAttribute('aria-hidden', 'true');
+            awal.textContent = '';
+            awal.appendChild(ketik);
+            awal.appendChild(kursor);
+            function tuntaskan() {
+                if (selesai) return;
+                selesai = true;
+                if (timer) clearTimeout(timer);
+                awal.innerHTML = asli;
+                awal.style.minHeight = '';
+                awal.removeAttribute('aria-label');
+            }
+            function langkah() {
+                if (selesai) return;
+                i++;
+                ketik.textContent = teks.slice(0, i);
+                if (i >= teks.length) { tuntaskan(); return; }
+                var jeda = /[.,!?]/.test(teks.charAt(i - 1)) ? 180 : 42;
+                timer = setTimeout(langkah, jeda);
+            }
+            bagian.addEventListener('pointerdown', tuntaskan, { once: true });
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting || selesai) return;
+                    io.disconnect();
+                    timer = setTimeout(langkah, 250);
+                });
+            }, { threshold: 0.35 });
+            io.observe(bagian);
+            /* Pengaman: bila tidak pernah masuk layar, kembalikan teks penuh
+               agar tidak tertahan kosong (mis. JS lain mengganggu observer). */
+            setTimeout(function () { io.disconnect(); tuntaskan(); }, 60000);
         });
     })();
 </script>
