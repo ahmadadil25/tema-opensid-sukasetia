@@ -96,6 +96,7 @@
             var DURASI = 260;
             var animasiSampai = 0;
             var animasiId = 0;
+            var tujuanAnimasi = null;
             function perbaruiTop(panel, kepala) {
                 if (panel && kepala) panel.style.top = window.innerWidth <= 991 ? kepala.getBoundingClientRect().bottom + 'px' : '';
             }
@@ -126,6 +127,7 @@
                 // (terutama panel tertutup, saat yang terlihat hanya konten
                 // di bawah header). Kelas dilepas begitu animasi selesai.
                 document.documentElement.classList.add('alat-animasi');
+                tujuanAnimasi = pindah;
                 var idSaya = ++animasiId;
                 var panelTerbuka = panel.classList.contains('in') || panel.classList.contains('collapsing');
                 var menu = panel.querySelector('.navbar-nav');
@@ -138,12 +140,25 @@
                 var rMenu0 = panelTerbuka && menu ? menu.getBoundingClientRect() : null;
                 var tinggi0 = dalam.getBoundingClientRect().height;
                 var topPanel0 = panel.getBoundingClientRect().top;
+                // Opasitas awal apa adanya, agar pembalikan arah di tengah
+                // pudar tidak meloncat kembali ke 0 atau 1.
+                var op0 = parseFloat(window.getComputedStyle(alat).opacity);
+                if (isNaN(op0)) op0 = 1;
                 alat.classList.remove('alat-masuk');
                 alat.style.transform = '';
                 alat.style.opacity = '';
                 if (menu) menu.style.transform = '';
+                // Panel tertutup dan alat menutup ke panel: alat jangan
+                // langsung dipindah DOM, karena ia hilang seketika sementara
+                // header sticky menyusut menarik konten ke atas melawan
+                // momentum scroll, itu getaran arah menutup di HP. Alat
+                // ditahan di header, memudar+naik selama header menyusut,
+                // DOM baru dipindah di akhir animasi. Tinggi akhir diukur
+                // dengan memindah sesaat lalu mengembalikan.
+                var pudarKeluar = !panelTerbuka && pindah;
                 pindahDom(pindah, panel);
                 var tinggi1 = dalam.getBoundingClientRect().height;
+                if (pudarKeluar) pindahDom(false, panel);
                 dalam.style.height = tinggi0 + 'px';
                 perbaruiTop(panel, kepala);
                 // Dasar header akhir = dasar sekarang digeser selisih tinggi
@@ -179,8 +194,14 @@
                     var e = 1 - Math.pow(1 - t, 3);
                     dalam.style.height = (tinggi0 + (tinggi1 - tinggi0) * e) + 'px';
                     if (pudarMasuk) {
-                        alat.style.opacity = String(e);
-                        alat.style.transform = 'translate3d(0,' + (-8 * (1 - e)) + 'px,0)';
+                        var opMasuk = op0 + (1 - op0) * e;
+                        alat.style.opacity = String(opMasuk);
+                        alat.style.transform = 'translate3d(0,' + (-8 * (1 - opMasuk)) + 'px,0)';
+                    }
+                    if (pudarKeluar) {
+                        var opKeluar = op0 * (1 - e);
+                        alat.style.opacity = String(opKeluar);
+                        alat.style.transform = 'translate3d(0,' + (-8 * (1 - opKeluar)) + 'px,0)';
                     }
                     var topPanel = topPanel0 + (topPanel1 - topPanel0) * e;
                     panel.style.top = topPanel + 'px';
@@ -201,6 +222,10 @@
                         dalam.style.height = '';
                         alat.style.opacity = '';
                         alat.style.transform = '';
+                        // Pudar keluar selesai: baru sekarang alat benar-benar
+                        // pindah ke panel, sudah tidak terlihat.
+                        if (pudarKeluar) pindahDom(true, panel);
+                        tujuanAnimasi = null;
                         gerak.forEach(function (g) {
                             g[0].style.transition = '';
                             g[0].style.transform = '';
@@ -223,7 +248,14 @@
                 document.body.classList.toggle('tergulir', pindah);
                 var kepala = document.querySelector('.bar-atas');
                 var perluPindah = panel && ((pindah && alat.parentNode !== panel) || (!pindah && alat.parentNode !== dalam));
-                if (perluPindah && !kurangiGerak && window.innerWidth <= 991) {
+                // Selama pudar keluar alat masih di header: scroll turun
+                // berikutnya jangan memulai ulang animasi yang sama, dan
+                // scroll balik ke atas harus membalikkan pudarnya walau DOM
+                // belum pindah.
+                var sedangKeTujuanSama = tujuanAnimasi === pindah && Date.now() < animasiSampai;
+                var balikDiTengahPudar = !pindah && tujuanAnimasi === true && Date.now() < animasiSampai;
+                if (balikDiTengahPudar) perluPindah = true;
+                if (perluPindah && !sedangKeTujuanSama && !kurangiGerak && window.innerWidth <= 991) {
                     // Boleh menginterupsi animasi yang sedang jalan: loop
                     // lama berhenti lewat animasiId dan yang baru mulai dari
                     // posisi layar saat ini, tanpa lompatan seketika.

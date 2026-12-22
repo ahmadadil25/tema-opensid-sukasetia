@@ -946,6 +946,10 @@ html.alat-animasi, html.alat-animasi body { overflow-anchor: none; }
 /* Selama animasi tinggi header berjalan tiap frame, bayangan header/panel
    dimatikan agar repaint per frame lebih ringan di HP; kembali sesudahnya. */
 html.alat-animasi .bar-atas, html.alat-animasi .bar-atas .navbar-collapse { box-shadow: none !important; }
+/* Blur kaca header juga dimatikan selama animasi: backdrop-filter di atas
+   konten yang sedang momentum scroll di-repaint tiap frame dan terasa
+   geter terutama saat header menyusut (arah menutup, panel tertutup). */
+html.alat-animasi .bar-atas { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 @media (prefers-reduced-motion: reduce) {
     .bar-alat.alat-masuk { animation: none; }
 }
