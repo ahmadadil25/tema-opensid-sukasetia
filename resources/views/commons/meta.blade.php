@@ -124,7 +124,7 @@
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-400-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-600-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 {{-- Bundel generate dari modern+minimal+tema+redesign+redesign-menu+redesign-font+layout-v2+desa-v7+desa-v8 (urutan sama); sumber tetap di file aslinya, regenerate bundel + naikkan r= bila sumber berubah. --}}
-<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p67">
+<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p68">
 @if ($segmen === '')
 <script>
     /* Refresh beranda harus kembali ke atas, bukan memulihkan posisi scroll
@@ -185,50 +185,89 @@
 </script>
 <script>
     /* Animasi menulis Sambutan Kepala Desa (keputusan Ahmad 22 Des 2026):
-       kalimat pembuka saja diketik huruf per huruf sekali saat masuk layar,
-       sisa sambutan langsung tampil. Ketukan pada bagian sambutan langsung
-       menampilkan penuh. Reduced-motion / tanpa IntersectionObserver /
-       paragraf pembuka berformat HTML -> teks tampil langsung seperti biasa.
-       Tinggi paragraf dikunci selama mengetik agar tidak ada layout shift. */
+       teks diketik huruf per huruf sekali saat masuk layar, dari salam
+       pembuka sampai kata "Kabupaten Tasikmalaya", sisa sambutan langsung
+       tampil. Animasi tetap berjalan walaupun ditekan. Reduced-motion /
+       tanpa IntersectionObserver / paragraf berformat HTML / frasa penanda
+       tidak ditemukan -> teks tampil langsung seperti biasa. Tinggi tiap
+       paragraf dikunci selama mengetik agar tidak ada layout shift. */
     (function () {
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if (!('IntersectionObserver' in window)) return;
         document.addEventListener('DOMContentLoaded', function () {
             var bagian = document.querySelector('.sambutan-kades');
-            var awal = document.querySelector('.sambutan-kades-penuh > p:first-child');
-            if (!bagian || !awal || awal.children.length) return;
-            var teks = (awal.textContent || '').replace(/\s+/g, ' ').trim();
-            if (teks.length < 10 || teks.length > 120) return;
-            var asli = awal.innerHTML;
-            var selesai = false, timer = null, i = 0;
-            /* Kunci tinggi persis seperti tampilan penuh sebelum dikosongkan. */
-            awal.style.minHeight = awal.getBoundingClientRect().height + 'px';
-            awal.setAttribute('aria-label', teks);
-            var ketik = document.createElement('span');
-            ketik.setAttribute('aria-hidden', 'true');
-            var kursor = document.createElement('span');
-            kursor.className = 'kursor-ketik-sambutan';
-            kursor.setAttribute('aria-hidden', 'true');
-            awal.textContent = '';
-            awal.appendChild(ketik);
-            awal.appendChild(kursor);
+            var wadah = document.querySelector('.sambutan-kades-penuh');
+            if (!bagian || !wadah) return;
+            var semua = wadah.querySelectorAll(':scope > p');
+            var penanda = 'Kabupaten Tasikmalaya';
+            var antre = [], ketemu = false;
+            for (var n = 0; n < semua.length && n < 4; n++) {
+                var el = semua[n];
+                if (el.children.length) return;
+                var teks = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                if (!teks) continue;
+                var batas = teks.indexOf(penanda);
+                if (batas >= 0) {
+                    batas += penanda.length;
+                    if (teks.charAt(batas) === '.') batas++;
+                    antre.push({ el: el, teks: teks.slice(0, batas), sisa: teks.slice(batas), asli: el.innerHTML });
+                    ketemu = true;
+                    break;
+                }
+                antre.push({ el: el, teks: teks, sisa: '', asli: el.innerHTML });
+            }
+            if (!ketemu || !antre.length) return;
+            var total = antre.reduce(function (a, b) { return a + b.teks.length; }, 0);
+            if (total < 10 || total > 320) return;
+            var selesai = false, timer = null, idx = 0, i = 0, ketik = null, kursor = null;
+            antre.forEach(function (item) {
+                item.el.style.minHeight = item.el.getBoundingClientRect().height + 'px';
+                item.el.setAttribute('aria-label', item.teks + item.sisa);
+                item.el.textContent = '';
+            });
+            function pasang() {
+                var item = antre[idx];
+                ketik = document.createElement('span');
+                ketik.setAttribute('aria-hidden', 'true');
+                kursor = document.createElement('span');
+                kursor.className = 'kursor-ketik-sambutan';
+                kursor.setAttribute('aria-hidden', 'true');
+                item.el.appendChild(ketik);
+                item.el.appendChild(kursor);
+                if (item.sisa) {
+                    var sisaEl = document.createElement('span');
+                    sisaEl.setAttribute('aria-hidden', 'true');
+                    sisaEl.style.visibility = 'hidden';
+                    sisaEl.textContent = item.sisa;
+                    item.el.appendChild(sisaEl);
+                }
+            }
             function tuntaskan() {
                 if (selesai) return;
                 selesai = true;
                 if (timer) clearTimeout(timer);
-                awal.innerHTML = asli;
-                awal.style.minHeight = '';
-                awal.removeAttribute('aria-label');
+                antre.forEach(function (item) {
+                    item.el.innerHTML = item.asli;
+                    item.el.style.minHeight = '';
+                    item.el.removeAttribute('aria-label');
+                });
             }
             function langkah() {
                 if (selesai) return;
+                var item = antre[idx];
                 i++;
-                ketik.textContent = teks.slice(0, i);
-                if (i >= teks.length) { tuntaskan(); return; }
-                var jeda = /[.,!?]/.test(teks.charAt(i - 1)) ? 180 : 42;
+                ketik.textContent = item.teks.slice(0, i);
+                if (i >= item.teks.length) {
+                    if (idx + 1 >= antre.length) { tuntaskan(); return; }
+                    if (kursor) kursor.remove();
+                    idx++; i = 0; pasang();
+                    timer = setTimeout(langkah, 220);
+                    return;
+                }
+                var jeda = /[.,!?]/.test(item.teks.charAt(i - 1)) ? 160 : 32;
                 timer = setTimeout(langkah, jeda);
             }
-            bagian.addEventListener('pointerdown', tuntaskan, { once: true });
+            pasang();
             var io = new IntersectionObserver(function (entries) {
                 entries.forEach(function (e) {
                     if (!e.isIntersecting || selesai) return;
