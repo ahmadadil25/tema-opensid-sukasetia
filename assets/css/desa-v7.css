@@ -30,7 +30,7 @@ body .hero-foto h1 { max-width: 660px; margin: 0 0 20px; font-size: clamp(34px, 
 body .hero-foto h1 span { display: block; color: #2fe0a3 !important; font-weight: 800; }
 body .hero-sub { max-width: 560px; margin: 0; font-size: 18px; line-height: 1.65; color: rgba(255, 255, 255, .84) !important; }
 body .hero-tombol { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-body .hero-tombol .btn-aksen { height: 52px; padding: 0 26px; font-size: 15px; }
+body .hero-tombol .btn-aksen { height: 52px; padding: 0 26px; font-size: 15px; box-shadow: none !important; }
 body .hero-tombol .tautan-hero { display: inline-flex; align-items: center; height: 52px; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; color: #fff !important; font-weight: 600; font-size: 15px; opacity: .95; }
 body .hero-tombol .tautan-hero:hover { opacity: 1; text-decoration: underline; }
 body .hero-tombol .tautan-kaca { padding: 0 22px !important; border-radius: 12px; background: rgba(255, 255, 255, .12) !important; border: 1px solid rgba(255, 255, 255, .28) !important; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
