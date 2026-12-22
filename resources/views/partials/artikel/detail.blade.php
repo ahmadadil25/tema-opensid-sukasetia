@@ -24,6 +24,7 @@
                     'nomor-darurat',
                     'kebijakan-privasi',
                     'pendaftaran-layanan-mandiri',
+                    'faq-bantuan-website',
                 ];
                 $halaman_statis = ($single_artikel['tipe'] ?? '') === 'statis'
                     || in_array($single_artikel['slug'] ?? '', $slug_statis, true);
