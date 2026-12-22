@@ -6,6 +6,7 @@
         <div class="box-body">
             <div class="table-responsive">
                 <table class="table table-striped table-bordered" id="tabelData">
+                    <colgroup><col class="kol-no"><col><col class="kol-angka"><col class="kol-angka"><col class="kol-angka"><col class="kol-angka"><col class="kol-angka"></colgroup>
                     <thead>
                         <tr>
                             <th class="kol-no">No</th>
