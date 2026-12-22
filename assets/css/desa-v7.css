@@ -389,3 +389,11 @@ body #berita .ringkas-beranda .artikel-item .ringkas {
 body #berita .ringkas-beranda .artikel-item .lanjut {
     order: 4; margin-top: auto; align-self: flex-start;
 }
+
+/* Kartu berita beranda tanpa ringkasan: gambar atas, tanggal/pembuat,
+   judul, tombol Baca Selengkapnya di kanan bawah kartu. */
+body #berita .ringkas-beranda .artikel-item .ringkas { display: none !important; }
+body #berita .ringkas-beranda .artikel-item h3 { margin-bottom: 14px; }
+body #berita .ringkas-beranda .artikel-item .lanjut {
+    order: 3; margin-top: auto; align-self: flex-end;
+}
