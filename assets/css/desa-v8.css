@@ -348,3 +348,8 @@ body .halaman-wilayah { max-width: none; }
   .halaman-wilayah #tabelData col.kol-no { width: 0; }
   .halaman-wilayah #tabelData th, .halaman-wilayah #tabelData td { font-size: 12.5px; padding: 8px 5px; }
 }
+@media (max-width: 767px) {
+  .halaman-wilayah #tabelData th, .halaman-wilayah #tabelData td { white-space: normal !important; }
+  .halaman-wilayah #tabelData .angka { white-space: nowrap !important; }
+  .halaman-wilayah #tabelData td.nama-wilayah { overflow-wrap: break-word; }
+}
