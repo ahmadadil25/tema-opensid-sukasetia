@@ -212,6 +212,7 @@ body .scrollToTop{bottom:calc(70px + env(safe-area-inset-bottom,0px))!important}
 .helpdesk-faq{border-top:1px solid var(--garis,rgba(0,0,0,.1));padding:10px 0}
 .helpdesk-faq summary{cursor:pointer;font-weight:650}
 .helpdesk-faq p{margin:8px 0 0;opacity:.9}
+.helpdesk-faq-jawaban{margin:8px 0 0;opacity:.9}.helpdesk-faq-jawaban p{margin:0 0 8px}.helpdesk-faq-jawaban p:last-child{margin-bottom:0}
 html[data-tema="gelap"] .helpdesk-panel{background:#17251f;color:#e8eeea;border-color:rgba(255,255,255,.16)}
 @media (max-width:767px){.helpdesk{right:10px}.helpdesk-panel{width:calc(100vw - 20px)}}
 

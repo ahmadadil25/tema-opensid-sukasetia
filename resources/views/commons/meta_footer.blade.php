@@ -37,22 +37,45 @@
                                     <a class="helpdesk-tombol" href="{{ site_url('layanan-mandiri') }}"><i class="fa fa-file-text-o" aria-hidden="true"></i> Layanan Mandiri</a>
                             </div>
             <h3 class="helpdesk-sub">Pertanyaan umum</h3>
+            @php
+                // FAQ dinamis (22 Des 2026): operator mengedit artikel statis
+                // slug faq-bantuan-website di panel admin. Format: Heading 2/3
+                // = pertanyaan, paragraf di bawahnya = jawaban. Artikel
+                // kosong/tidak ada/gagal dibaca -> FAQ cadangan di bawah ini.
+                $faq_bantuan = [];
+                try {
+                    $artikel_faq = \App\Models\Artikel::where('slug', 'faq-bantuan-website')
+                        ->where('enabled', 1)->first();
+                    if ($artikel_faq && trim((string) $artikel_faq->isi) !== '') {
+                        if (preg_match_all('/<h[23][^>]*>(.*?)<\/h[23]>\s*(.*?)(?=<h[23][^>]*>|\z)/is', $artikel_faq->isi, $cocok, PREG_SET_ORDER)) {
+                            foreach (array_slice($cocok, 0, 12) as $item) {
+                                $tanya = trim(html_entity_decode(strip_tags($item[1]), ENT_QUOTES, 'UTF-8'));
+                                $jawab = trim(strip_tags($item[2], '<p><br><b><strong><i><em><ul><ol><li>'));
+                                $jawab = preg_replace('/<(p|b|strong|i|em|ul|ol|li)\s[^>]*>/i', '<$1>', $jawab);
+                                if ($tanya !== '' && trim(strip_tags($jawab)) !== '') {
+                                    $faq_bantuan[] = ['tanya' => $tanya, 'jawab' => $jawab];
+                                }
+                            }
+                        }
+                    }
+                } catch (\Throwable $e) {
+                    $faq_bantuan = [];
+                }
+                if (empty($faq_bantuan)) {
+                    $faq_bantuan = [
+                        ['tanya' => 'Bagaimana cara mengurus surat?', 'jawab' => '<p>Masuk ke <b>Layanan Mandiri</b> dengan akun Anda, lalu pilih surat yang dibutuhkan. Belum punya akun? Pilih <b>Daftar Akun Baru</b> di halaman Layanan Mandiri.</p>'],
+                        ['tanya' => 'Bagaimana menyampaikan keluhan atau saran?', 'jawab' => '<p>Gunakan <b>Formulir Pengaduan</b> di atas. Tulis keluhan, aspirasi, atau saran Anda dan kirim. Mohon jangan menulis NIK atau data pribadi sensitif di kolom pesan.</p>'],
+                        ['tanya' => 'Di mana alamat kantor desa?', 'jawab' => '<p>Desa Sukasetia, Kec. Cisayong, Kab. Tasikmalaya. Lihat peta dan alamat lengkap di halaman beranda bagian Lokasi Kantor.</p>'],
+                        ['tanya' => 'Kapan kantor desa buka?', 'jawab' => '<p>Informasi jam layanan akan diperbarui. Untuk saat ini, sampaikan keperluan Anda lewat Formulir Pengaduan atau hubungi Pemerintah Desa Sukasetia.</p>'],
+                    ];
+                }
+            @endphp
+            @foreach ($faq_bantuan as $faq)
             <details class="helpdesk-faq">
-                <summary>Bagaimana cara mengurus surat?</summary>
-                <p>Masuk ke <b>Layanan Mandiri</b> dengan akun Anda, lalu pilih surat yang dibutuhkan. Belum punya akun? Pilih <b>Daftar Akun Baru</b> di halaman Layanan Mandiri.</p>
+                <summary>{{ $faq['tanya'] }}</summary>
+                <div class="helpdesk-faq-jawaban">{!! $faq['jawab'] !!}</div>
             </details>
-            <details class="helpdesk-faq">
-                <summary>Bagaimana menyampaikan keluhan atau saran?</summary>
-                <p>Gunakan <b>Formulir Pengaduan</b> di atas. Tulis keluhan, aspirasi, atau saran Anda dan kirim. Mohon jangan menulis NIK atau data pribadi sensitif di kolom pesan.</p>
-            </details>
-            <details class="helpdesk-faq">
-                <summary>Di mana alamat kantor desa?</summary>
-                <p>Desa Sukasetia, Kec. Cisayong, Kab. Tasikmalaya. Lihat peta dan alamat lengkap di halaman beranda bagian Lokasi Kantor.</p>
-            </details>
-            <details class="helpdesk-faq">
-                <summary>Kapan kantor desa buka?</summary>
-                <p>Informasi jam layanan akan diperbarui. Untuk saat ini, sampaikan keperluan Anda lewat Formulir Pengaduan atau hubungi Pemerintah Desa Sukasetia.</p>
-            </details>
+            @endforeach
         </div>
     </section>
     <button type="button" class="helpdesk-pemicu" id="helpdesk-pemicu" aria-expanded="false" aria-controls="helpdesk-panel" aria-label="Bantuan">
