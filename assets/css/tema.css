@@ -1362,3 +1362,26 @@ body .sambutan-kades-penuh .kursor-ketik-sambutan {
 @media (prefers-reduced-motion: reduce) {
     body .sambutan-kades-penuh .kursor-ketik-sambutan { animation: none; }
 }
+
+/* Sisa Sambutan Kepala Desa menunggu animasi menulis selesai (22 Des 2026).
+   Ruang tetap dicadangkan (hanya opacity/transform) agar tidak ada layout
+   shift; sesudah mengetik selesai sisa teks memudar masuk berurutan. */
+body .sambutan-kades-penuh .sisa-sambutan-tunggu {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+body .sambutan-kades-penuh span.sisa-sambutan-tunggu {
+    transform: none;
+}
+body .sambutan-kades-penuh .sisa-sambutan-tunggu.sisa-sambutan-muncul {
+    opacity: 1;
+    transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    body .sambutan-kades-penuh .sisa-sambutan-tunggu {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
