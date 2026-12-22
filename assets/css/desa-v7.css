@@ -339,3 +339,21 @@ body #berita .ringkas-beranda .artikel-item .lanjut:focus {
 @media (max-width: 767px) {
     body #berita .ringkas-beranda .artikel-item .lanjut { padding: 0 14px; font-size: 13px; }
 }
+
+/* Tombol Lihat semua berita: gaya sama btn-aksen. */
+body .lihat-semua-berita a {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 40px; padding: 0 18px; border-radius: 8px;
+    background: var(--aksen) !important; border: 1px solid var(--aksen) !important;
+    color: var(--color-on-accent) !important;
+    font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap;
+    box-shadow: none !important; transform: none !important;
+    transition: background-color .15s, border-color .15s, color .15s;
+}
+body .lihat-semua-berita a:hover, body .lihat-semua-berita a:focus {
+    background: var(--aksen-tua) !important; border-color: var(--aksen-tua) !important;
+    color: var(--color-on-accent) !important; text-decoration: none;
+}
+@media (max-width: 767px) {
+    body .lihat-semua-berita a { padding: 0 14px; font-size: 13px; }
+}
