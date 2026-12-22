@@ -362,3 +362,30 @@ body .lihat-semua-berita a:hover, body .lihat-semua-berita a:focus {
 body #berita .ringkas-beranda .artikel-item { align-items: stretch; }
 body #berita .ringkas-beranda .artikel-item .isi { display: flex; flex-direction: column; align-items: flex-start; height: 100%; }
 body #berita .ringkas-beranda .artikel-item .lanjut { margin-top: auto; align-self: flex-start; }
+
+/* Susunan kartu berita beranda: gambar di atas, tanggal/pembuat, judul,
+   ringkasan, tombol Baca Selengkapnya paling bawah sejajar. */
+body #berita .ringkas-beranda .artikel-item {
+    display: flex !important; flex-direction: column; gap: 14px;
+}
+body #berita .ringkas-beranda .artikel-item .foto {
+    display: block; width: 100%; aspect-ratio: 16 / 9;
+    border-radius: 12px; overflow: hidden; flex: none;
+}
+body #berita .ringkas-beranda .artikel-item .foto img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+}
+body #berita .ringkas-beranda .artikel-item .isi {
+    display: flex; flex-direction: column; align-items: flex-start;
+    width: 100%; min-width: 0; flex: 1;
+}
+body #berita .ringkas-beranda .artikel-item .meta { order: 1; }
+body #berita .ringkas-beranda .artikel-item h3 { order: 2; }
+body #berita .ringkas-beranda .artikel-item .ringkas {
+    order: 3; display: -webkit-box !important;
+    -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    margin: 0 0 14px;
+}
+body #berita .ringkas-beranda .artikel-item .lanjut {
+    order: 4; margin-top: auto; align-self: flex-start;
+}
