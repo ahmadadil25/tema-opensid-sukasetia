@@ -124,8 +124,28 @@
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-400-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-600-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 {{-- Bundel generate dari modern+minimal+tema+redesign+redesign-menu+redesign-font+layout-v2+desa-v7+desa-v8 (urutan sama); sumber tetap di file aslinya, regenerate bundel + naikkan r= bila sumber berubah. --}}
-<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p48">
+<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p49">
 @if ($segmen === '')
+<script>
+    /* Refresh beranda harus kembali ke atas, bukan memulihkan posisi scroll
+       terakhir (mis. Aparatur Desa). Anchor eksplisit (#statistik-desa dll)
+       tetap dihormati. */
+    (function () {
+        if ('scrollRestoration' in window.history) {
+            window.history.scrollRestoration = 'manual';
+        }
+        var nav = (window.performance && performance.getEntriesByType)
+            ? performance.getEntriesByType('navigation')[0] : null;
+        var reload = nav ? nav.type === 'reload'
+            : !!(window.performance && performance.navigation && performance.navigation.type === 1);
+        if (!reload || window.location.hash) return;
+        window.scrollTo(0, 0);
+        document.addEventListener('DOMContentLoaded', function () {
+            window.scrollTo(0, 0);
+            window.requestAnimationFrame(function () { window.scrollTo(0, 0); });
+        });
+    })();
+</script>
 <script>
     /* Animasi masuk beranda sekali saja. Tanpa JS / reduced-motion isi tampil biasa.
        Pengaman: kelas anim-beranda dicabut paksa sesudah 4 detik agar isi tidak
