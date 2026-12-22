@@ -32,6 +32,22 @@
         document.documentElement.setAttribute('data-tema', t);
     })();
 </script>
+<script>
+    /* Aksesibilitas: pilihan warga dibaca sebelum CSS/animasi halaman
+       berjalan, agar ukuran teks, kontras, dan pengurangan animasi
+       langsung berlaku tanpa kedip. Panelnya di partials/aksesibilitas. */
+    (function () {
+        var root = document.documentElement;
+        var a = {};
+        try { a = JSON.parse(localStorage.getItem('aksesibilitas-sukasetia') || '{}'); } catch (e) {}
+        root.setAttribute('data-akses-teks', [100, 115, 130].indexOf(a.teks) >= 0 ? String(a.teks) : '100');
+        if (a.kontras === true) root.classList.add('akses-kontras');
+        if (a.animasi === true) root.classList.add('akses-animasi');
+        if (a.tautan === true) root.classList.add('akses-tautan');
+        if (a.lega === true) root.classList.add('akses-lega');
+        window.__aksesKurangiAnimasi = a.animasi === true;
+    })();
+</script>
 <meta http-equiv="encoding" content="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name='viewport' content='width=device-width, initial-scale=1' />
@@ -124,7 +140,7 @@
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-400-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-600-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 {{-- Bundel generate dari modern+minimal+tema+redesign+redesign-menu+redesign-font+layout-v2+desa-v7+desa-v8 (urutan sama); sumber tetap di file aslinya, regenerate bundel + naikkan r= bila sumber berubah. --}}
-<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p71">
+<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p72">
 @if ($segmen === '')
 <script>
     /* Refresh beranda harus kembali ke atas, bukan memulihkan posisi scroll
@@ -151,12 +167,13 @@
        Pengaman: kelas anim-beranda dicabut paksa sesudah 4 detik agar isi tidak
        pernah tertahan tersembunyi bila observer gagal. */
     (function () {
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (window.__aksesKurangiAnimasi || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
         if (!('IntersectionObserver' in window)) return;
         var root = document.documentElement;
         root.classList.add('anim-beranda');
         var pengaman = setTimeout(function () { root.classList.remove('anim-beranda'); }, 4000);
         document.addEventListener('DOMContentLoaded', function () {
+            if (window.__aksesKurangiAnimasi) return;
             var target = document.querySelectorAll('.hero-isi,.akses-cepat .container > a,.sambutan-kades,#berita .judul-berita,.agenda-kegiatan,.widget-aparatur,.hari-ini-grid,.umkm-beranda,.statistik-desa,.lokasi-kantor');
             if (!target.length) { clearTimeout(pengaman); root.classList.remove('anim-beranda'); return; }
             var urutan = 0;
@@ -171,6 +188,13 @@
                 });
             }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
             target.forEach(function (el) { io.observe(el); });
+            /* Sakelar Kurangi animasi dinyalakan di tengah halaman:
+               tampilkan semua bagian seketika tanpa animasi masuk. */
+            document.addEventListener('akses-animasi', function () {
+                io.disconnect();
+                target.forEach(function (el) { el.classList.add('anim-tampil', 'anim-selesai'); el.style.transitionDelay = ''; });
+                root.classList.remove('anim-beranda');
+            });
             /* Sesudah semua tampil, cabut pengaman; elemen di bawah layar tetap
                menunggu giliran scroll-nya (kelas html dipertahankan). */
             clearTimeout(pengaman);
@@ -194,9 +218,10 @@
        tidak ditemukan -> teks tampil langsung seperti biasa. Tinggi tiap
        paragraf dikunci selama mengetik agar tidak ada layout shift. */
     (function () {
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (window.__aksesKurangiAnimasi || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
         if (!('IntersectionObserver' in window)) return;
         document.addEventListener('DOMContentLoaded', function () {
+            if (window.__aksesKurangiAnimasi) return;
             var bagian = document.querySelector('.sambutan-kades');
             var wadah = document.querySelector('.sambutan-kades-penuh');
             if (!bagian || !wadah) return;
@@ -286,7 +311,7 @@
                         el.removeAttribute('aria-hidden');
                     });
                 });
-                setTimeout(bersihkan, 900 + sisaEls.length * 90);
+                setTimeout(bersihkan, document.documentElement.classList.contains('akses-animasi') ? 0 : 900 + sisaEls.length * 90);
             }
             function langkah() {
                 if (selesai) return;
@@ -304,6 +329,9 @@
                 timer = setTimeout(langkah, jeda);
             }
             pasang();
+            /* Sakelar Kurangi animasi: teks sambutan penuh + sisanya
+               langsung tampil, mengetik berhenti di tempat. */
+            document.addEventListener('akses-animasi', function () { io.disconnect(); tuntaskan(); });
             var io = new IntersectionObserver(function (entries) {
                 entries.forEach(function (e) {
                     if (!e.isIntersecting || selesai) return;
@@ -328,9 +356,10 @@
        Nilai diambil dari teks yang dirender server (dinamis dari data),
        format ribuan Indonesia (titik). */
     (function () {
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (window.__aksesKurangiAnimasi || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
         if (!('IntersectionObserver' in window)) return;
         document.addEventListener('DOMContentLoaded', function () {
+            if (window.__aksesKurangiAnimasi) return;
             var bagian = document.querySelector('.statistik-desa');
             if (!bagian) return;
             var kartu = bagian.querySelectorAll('.grid-angka-desa .kartu-angka-desa');
@@ -396,6 +425,8 @@
                 });
             }, { threshold: 0.35 });
             io.observe(bagian);
+            /* Sakelar Kurangi animasi: angka akhir langsung tampil. */
+            document.addEventListener('akses-animasi', function () { io.disconnect(); tuntaskan(); });
             /* Pengaman: angka tidak boleh tertahan 0 bila observer gagal. */
             setTimeout(function () { io.disconnect(); tuntaskan(); }, 60000);
         });
@@ -409,12 +440,13 @@
        dan bisa digeser warga seperti biasa. Reduced-motion / tanpa
        IntersectionObserver -> peta langsung di titik akhir. */
     (function () {
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (window.__aksesKurangiAnimasi || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
         if (!('IntersectionObserver' in window)) return;
         document.addEventListener('DOMContentLoaded', function () {
             /* Widget peta menyetel ulang tampilannya 300ms sesudah dimuat;
                tunggu lewat dulu agar setelan jauh ini tidak tertimpa. */
             setTimeout(function () {
+                if (window.__aksesKurangiAnimasi) return;
                 var wadah = document.getElementById('map_canvas');
                 var peta = window.lokasi_kantor;
                 if (!wadah || !peta || typeof peta.flyTo !== 'function') return;
@@ -434,6 +466,14 @@
                     });
                 }, { threshold: 0.35 });
                 io.observe(wadah);
+                /* Sakelar Kurangi animasi: peta langsung ke titik akhir,
+                   zoom jatuh yang sedang berjalan dihentikan. */
+                document.addEventListener('akses-animasi', function () {
+                    sudah = true;
+                    io.disconnect();
+                    try { peta.stop(); } catch (e) {}
+                    peta.setView(tujuan, zoomAkhir, { animate: false });
+                });
                 /* Pengaman: peta tidak boleh tertahan jauh bila observer gagal. */
                 setTimeout(function () {
                     if (sudah) return;

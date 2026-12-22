@@ -357,3 +357,153 @@ body .halaman-wilayah { max-width: none; }
   .halaman-wilayah #tabelData col.kol-angka { width: 40px; }
   .halaman-wilayah #tabelData td.nama-wilayah { font-size: 12px; }
 }
+
+/* ==========================================================================
+   Aksesibilitas (keputusan Ahmad 22 Des 2026): panel ringkas buatan
+   sendiri di kiri bawah (kanan bawah sudah Bantuan + kembali ke atas).
+   Keadaan disimpan localStorage, dibaca di head (commons/meta) sebagai
+   data-akses-teks + kelas akses-kontras/akses-animasi/akses-tautan/
+   akses-lega di <html>. Panel di partials/aksesibilitas.blade.php.
+   ========================================================================== */
+.aksesibilitas{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:1002;font-family:inherit}
+.akses-pemicu{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#0b5c43;color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.akses-pemicu:hover,.akses-pemicu:focus-visible{filter:brightness(1.12);outline:3px solid #0b5c43;outline-offset:2px}
+.akses-ikon{flex:none}
+.akses-panel{position:absolute;left:0;bottom:60px;width:min(340px,calc(100vw - 28px));max-height:min(76vh,600px);overflow-y:auto;background:#ffffff;color:#17332a;border:1px solid rgba(0,0,0,.16);border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.30);opacity:1}
+.akses-panel[hidden]{display:none!important}
+html[data-tema="gelap"] .akses-panel{background:#17251f;color:#e8eeea;border-color:rgba(255,255,255,.20)}
+.akses-kepala{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(0,0,0,.10)}
+html[data-tema="gelap"] .akses-kepala{border-bottom-color:rgba(255,255,255,.14)}
+.akses-judul{font-weight:800;font-size:16px}
+.akses-tutup{border:0;background:transparent;color:inherit;font-size:17px;cursor:pointer;min-width:44px;min-height:44px;border-radius:10px}
+.akses-tutup:focus-visible,.akses-pilihan:focus-visible,.akses-sakelar:focus-visible,.akses-atur-ulang:focus-visible{outline:3px solid var(--aksen,#0f7a58);outline-offset:2px}
+.akses-isi{padding:14px 16px 16px;font-size:14px;line-height:1.5}
+.akses-sapa{margin:0 0 14px;opacity:.92}
+.akses-grup{margin:0 0 10px}
+.akses-label{display:block;font-weight:800;font-size:15px;margin:0 0 8px}
+.akses-segmen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.akses-pilihan{min-height:48px;border:2px solid rgba(0,0,0,.22);border-radius:12px;background:transparent;color:inherit;font-size:15px;font-weight:700;cursor:pointer}
+html[data-tema="gelap"] .akses-pilihan{border-color:rgba(255,255,255,.30)}
+.akses-pilihan[aria-pressed="true"]{background:#0b5c43;border-color:#0b5c43;color:#fff}
+.akses-sakelar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;margin:0 0 10px;padding:10px 12px;border:2px solid rgba(0,0,0,.22);border-radius:12px;background:transparent;color:inherit;text-align:left;cursor:pointer}
+html[data-tema="gelap"] .akses-sakelar{border-color:rgba(255,255,255,.30)}
+.akses-sakelar-teks{display:flex;flex-direction:column;gap:2px}
+.akses-sakelar-teks b{font-size:15px}
+.akses-sakelar-teks small{font-size:12.5px;opacity:.85;line-height:1.4}
+.akses-status{flex:none;min-width:58px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.10);font-size:12.5px;font-weight:800;text-align:center}
+html[data-tema="gelap"] .akses-status{background:rgba(255,255,255,.14)}
+.akses-sakelar[aria-pressed="true"]{border-color:#0b5c43}
+.akses-sakelar[aria-pressed="true"] .akses-status{background:#0b5c43;color:#fff}
+.akses-atur-ulang{width:100%;min-height:48px;border:2px solid rgba(0,0,0,.30);border-radius:12px;background:transparent;color:inherit;font-size:15px;font-weight:700;cursor:pointer}
+html[data-tema="gelap"] .akses-atur-ulang{border-color:rgba(255,255,255,.36)}
+@media (max-width:767px){
+  .aksesibilitas{left:10px}
+  .akses-panel{position:fixed;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:auto;max-height:calc(100dvh - 96px)}
+}
+
+/* Perbesar teks: zoom isi halaman; tombol melayang dikembalikan ke
+   ukuran normal agar panel tetap mudah ditekan dan tidak menutupi isi. */
+html[data-akses-teks="115"] body{zoom:1.15}
+html[data-akses-teks="130"] body{zoom:1.3}
+html[data-akses-teks="115"] .aksesibilitas,html[data-akses-teks="115"] .helpdesk{zoom:.8696}
+html[data-akses-teks="130"] .aksesibilitas,html[data-akses-teks="130"] .helpdesk{zoom:.7692}
+
+/* Kontras tinggi: token warna ditegaskan di kedua tema, foto tidak
+   diubah (bukan filter invert). */
+html[data-tema="terang"].akses-kontras{
+  --color-bg:#ffffff;--color-surface:#ffffff;--color-bg-subtle:#ffffff;
+  --color-border:#3d4a43;--color-text:#000000;--color-text-muted:#1f2a24;
+  --color-accent:#004d33;--color-accent-hover:#003824;--color-accent-soft:#e2f0e8;
+  --bg:#ffffff;--perm:#ffffff;--perm-2:#ffffff;--garis:#3d4a43;--garis-kuat:#1f2a24;
+  --teks:#000000;--judul:#000000;--redup:#1f2a24;--aksen:#004d33;--aksen-tua:#003824;
+  --aksen-latar:#e2f0e8;--aksen-teks:#004d33;--v7-teks-hijau:#004d33;
+}
+html[data-tema="gelap"].akses-kontras{
+  --color-bg:#000000;--color-surface:#0a0f0c;--color-bg-subtle:#000000;
+  --color-border:#c9d6ce;--color-text:#ffffff;--color-text-muted:#eef4f0;
+  --color-accent:#5cffb1;--color-accent-hover:#8dffc6;--color-accent-soft:#06351f;
+  --bg:#000000;--perm:#0a0f0c;--perm-2:#000000;--garis:#c9d6ce;--garis-kuat:#ffffff;
+  --teks:#ffffff;--judul:#ffffff;--redup:#eef4f0;--aksen:#5cffb1;--aksen-tua:#8dffc6;
+  --aksen-latar:#06351f;--aksen-teks:#5cffb1;--v7-teks-hijau:#5cffb1;
+}
+html.akses-kontras body{background:var(--color-bg)!important}
+html.akses-kontras .helpdesk-panel,html.akses-kontras .akses-panel{border-width:2px}
+html.akses-kontras a{color:var(--aksen-teks,var(--color-accent))}
+html.akses-kontras .akses-pemicu{background:#004d33}
+html[data-tema="gelap"].akses-kontras .akses-pemicu{background:#06351f;outline:2px solid #5cffb1}
+
+/* Kurangi animasi: semua animasi/transisi CSS mati, teks berjalan diam
+   terbaca penuh, isi beranda tampil seketika. Animasi JS (menulis
+   sambutan, menghitung statistik, zoom peta, aparatur berjalan)
+   dimatikan lewat window.__aksesKurangiAnimasi + event akses-animasi. */
+html.akses-animasi:focus-within{scroll-behavior:auto}
+html.akses-animasi *,html.akses-animasi *::before,html.akses-animasi *::after{animation:none!important;transition:none!important}
+html.akses-animasi #layer-intro{display:none!important}
+html.akses-animasi .teks-berjalan{white-space:normal;overflow:visible}
+html.akses-animasi .teks-berjalan-rel{display:block;animation:none!important}
+html.akses-animasi .teks-berjalan-isi{padding-right:0}
+html.akses-animasi .teks-berjalan-isi[aria-hidden="true"]{display:none}
+html.akses-animasi.anim-beranda .hero-isi,
+html.akses-animasi.anim-beranda .akses-cepat .container > a,
+html.akses-animasi.anim-beranda .sambutan-kades,
+html.akses-animasi.anim-beranda #berita .judul-berita,
+html.akses-animasi.anim-beranda .agenda-kegiatan,
+html.akses-animasi.anim-beranda .widget-aparatur,
+html.akses-animasi.anim-beranda .hari-ini-grid,
+html.akses-animasi.anim-beranda .umkm-beranda,
+html.akses-animasi.anim-beranda .statistik-desa,
+html.akses-animasi.anim-beranda .lokasi-kantor{opacity:1!important;transform:none!important}
+html.akses-animasi .sisa-sambutan-tunggu{opacity:1!important;transform:none!important}
+html.akses-animasi .umkm-beranda-grid,html.akses-animasi .daftar-aparatur{scroll-behavior:auto!important}
+
+/* Sorot tautan: semua yang bisa ditekan berpenanda jelas. */
+html.akses-tautan a{text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:2px}
+html.akses-tautan a,html.akses-tautan button,html.akses-tautan summary,
+html.akses-tautan input,html.akses-tautan select,html.akses-tautan textarea,
+html.akses-tautan [role="button"]{outline:2px solid var(--aksen-teks,var(--color-accent,#0f7a58));outline-offset:2px}
+html.akses-tautan .aksesibilitas a,html.akses-tautan .aksesibilitas button{outline-offset:2px}
+
+/* Teks lega: jarak baris/huruf/kata dilebarkan; ikon dan panel tetap. */
+html.akses-lega body{line-height:1.9;letter-spacing:.02em;word-spacing:.08em}
+html.akses-lega p,html.akses-lega li,html.akses-lega td,html.akses-lega th,
+html.akses-lega dd,html.akses-lega blockquote{line-height:1.9}
+html.akses-lega h1,html.akses-lega h2,html.akses-lega h3,html.akses-lega h4{line-height:1.35;letter-spacing:.01em}
+html.akses-lega .fa,html.akses-lega .aksesibilitas,html.akses-lega .aksesibilitas *,
+html.akses-lega .helpdesk,html.akses-lega .helpdesk *{letter-spacing:normal;word-spacing:normal}
+html.akses-lega .akses-isi,html.akses-lega .helpdesk-isi{line-height:1.5}
+
+/* Fokus keyboard jelas di semua keadaan. */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--aksen-teks,var(--color-accent,#0f7a58))!important;outline-offset:2px}
+
+/* Panel aksesibilitas solid kedua tema: panel berupa <section>, aturan
+   gelap umum section transparan !important harus dikalahkan khusus panel
+   (sama seperti panel helpdesk). Kontras tinggi: panel hitam/putih pekat. */
+body .aksesibilitas .akses-panel{background:#ffffff!important;color:#17332a!important;opacity:1!important}
+html[data-tema="gelap"] body .aksesibilitas .akses-panel{background:#17251f!important;color:#e8eeea!important;border-color:rgba(255,255,255,.20)!important}
+html[data-tema="terang"].akses-kontras body .aksesibilitas .akses-panel,
+html[data-tema="terang"].akses-kontras body .helpdesk .helpdesk-panel{background:#ffffff!important;color:#000000!important;border-color:#000000!important}
+html[data-tema="gelap"].akses-kontras body .aksesibilitas .akses-panel,
+html[data-tema="gelap"].akses-kontras body .helpdesk .helpdesk-panel{background:#000000!important;color:#ffffff!important;border-color:#ffffff!important}
+
+/* Teks diperbesar di desktop sempit: kolom cari header disembunyikan
+   agar menu, tombol tema, dan Layanan Mandiri tidak bertumpuk. */
+@media (max-width:1400px){
+  html[data-akses-teks="115"] .bar-atas .bar-alat .cari-form,
+  html[data-akses-teks="130"] .bar-atas .bar-alat .cari-form{display:none!important}
+}
+@media (max-width:1400px){
+  html[data-akses-teks="115"] .bar-atas .navbar-nav > li > a,
+  html[data-akses-teks="130"] .bar-atas .navbar-nav > li > a{padding-left:10px!important;padding-right:10px!important;font-size:13.5px!important}
+  html[data-akses-teks="130"] .bar-atas .brand-nama{font-size:18px!important}
+  html[data-akses-teks="130"] .bar-atas .bar-alat .btn-aksen{padding:0 14px!important;font-size:13px!important;white-space:nowrap}
+}
+@media (min-width:992px) and (max-width:1500px){
+  html[data-akses-teks="115"] body .bar-atas .bar-dalam,
+  html[data-akses-teks="130"] body .bar-atas .bar-dalam{flex-wrap:wrap!important;row-gap:8px!important;padding-top:10px!important;padding-bottom:10px!important}
+  html[data-akses-teks="115"] body .bar-atas .bar-menu,
+  html[data-akses-teks="130"] body .bar-atas .bar-menu{order:3;flex:1 1 100%!important;justify-content:center}
+  html[data-akses-teks="115"] body .bar-atas .bar-alat,
+  html[data-akses-teks="130"] body .bar-atas .bar-alat{margin-left:auto}
+}
