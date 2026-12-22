@@ -1260,3 +1260,22 @@ body .hero-tombol .tautan-kaca { -webkit-tap-highlight-color: transparent; }
 body .hero-tombol .tautan-kaca:active,
 body .hero-tombol .tautan-kaca:focus:not(:focus-visible) { background-color: transparent !important; box-shadow: none !important; outline: none !important; }
 body .hero-tombol .tautan-kaca:focus-visible { outline: 2px solid var(--aksen) !important; outline-offset: 3px; border-radius: 6px; }
+
+/* Kotak putih Daftar Akun Baru, penyebab sebenarnya (22 Des 2026):
+   garis bawah tautan ini gradien latar setinggi 1px, tetapi aturan lama
+   .tautan-kaca:hover { background: 0 0 !important } adalah shorthand
+   berlatar !important dengan spesifisitas lebih tinggi, sehingga
+   background-size/position/repeat tereset ke auto/0/repeat dan gradien
+   putih hover/fokus mengisi seluruh kotak. Tegaskan lagi semua longhand
+   latar di hover/fokus/aktif dengan spesifisitas lebih tinggi. */
+html body .hero-tombol a.tautan-hero.tautan-kaca:hover,
+html body .hero-tombol a.tautan-hero.tautan-kaca:focus,
+html body .hero-tombol a.tautan-hero.tautan-kaca:active {
+    background-color: transparent !important;
+    background-image: linear-gradient(#fff, #fff) !important;
+    background-size: calc(100% - 8px) 1px !important;
+    background-position: 4px calc(50% + 15px) !important;
+    background-repeat: no-repeat !important;
+    color: #fff !important;
+    box-shadow: none !important;
+}
