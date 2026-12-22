@@ -259,3 +259,43 @@ body .sambutan-kades-penuh img { max-width: 100%; height: auto; }
     body .sambutan-kades-isi h2 { font-size: 21px; }
     body .sambutan-kades-penuh { font-size: 14.5px; line-height: 1.65; }
 }
+
+/* Animasi masuk beranda: sekali saja, ringan, hanya bila JS menambahkan
+   kelas anim-beranda di <html> (tanpa JS isi tetap tampil apa adanya). */
+html.anim-beranda .hero-isi,
+html.anim-beranda .akses-cepat .container > a,
+html.anim-beranda .sambutan-kades,
+html.anim-beranda #berita .judul-berita,
+html.anim-beranda #berita .artikel-item,
+html.anim-beranda .agenda-kegiatan,
+html.anim-beranda .widget-aparatur,
+html.anim-beranda .hari-ini,
+html.anim-beranda .umkm-beranda,
+html.anim-beranda .statistik-desa,
+html.anim-beranda .lokasi-kantor {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .55s ease, transform .55s ease;
+    will-change: opacity, transform;
+}
+html.anim-beranda .anim-tampil {
+    opacity: 1 !important;
+    transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    html.anim-beranda .hero-isi,
+    html.anim-beranda .akses-cepat .container > a,
+    html.anim-beranda .sambutan-kades,
+    html.anim-beranda #berita .judul-berita,
+    html.anim-beranda #berita .artikel-item,
+    html.anim-beranda .agenda-kegiatan,
+    html.anim-beranda .widget-aparatur,
+    html.anim-beranda .hari-ini,
+    html.anim-beranda .umkm-beranda,
+    html.anim-beranda .statistik-desa,
+    html.anim-beranda .lokasi-kantor {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
