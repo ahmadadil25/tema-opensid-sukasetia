@@ -12,10 +12,10 @@
         $segmen = explode('/', trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/'))[1] ?? '';
     }
     $widget_peta = collect($widgetAktif ?? [])->contains(fn ($w) => in_array($w['isi'] ?? '', ['peta_lokasi_kantor', 'peta_wilayah_desa'], true));
-    /* Sidebar kanan (termasuk widget Lokasi Kantor Desa) tampil di semua
-       halaman khusus desktop (keputusan Ahmad 22 Des 2026), jadi asset
-       Leaflet dimuat di semua halaman tema. */
-    $butuh_peta = true;
+    /* Sidebar kanan hanya di beranda (keputusan Ahmad 22 Des 2026 malam),
+       jadi asset peta hanya untuk beranda (widget Lokasi Kantor) dan
+       halaman yang petanya sendiri: peta, lapak, pembangunan. */
+    $butuh_peta = in_array($segmen, ['peta', 'lapak', 'pembangunan'], true) || ($segmen === '' && $widget_peta);
     $butuh_mapbox = $butuh_peta && trim((string) setting('mapbox_key')) !== '';
     $tanpa_datatables = ['', 'artikel', 'pemerintah', 'galeri', 'pengaduan', 'sotk', 'peta', 'lapak', 'pembangunan', 'sdgs', 'idm', 'kesehatan', 'wilayah', 'dpt'];
     $butuh_datatables = !in_array($segmen, $tanpa_datatables, true);
@@ -140,7 +140,7 @@
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-400-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-600-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 {{-- Bundel generate dari modern+minimal+tema+redesign+redesign-menu+redesign-font+layout-v2+desa-v7+desa-v8 (urutan sama); sumber tetap di file aslinya, regenerate bundel + naikkan r= bila sumber berubah. --}}
-<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p85">
+<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p86">
 @if ($segmen === '')
 <script>
     /* Refresh beranda harus kembali ke atas, bukan memulihkan posisi scroll
@@ -162,9 +162,8 @@
         });
     })();
 </script>
-@endif
 <script>
-    /* Animasi masuk sekali saja (beranda + sidebar kanan semua halaman). Tanpa JS / reduced-motion isi tampil biasa.
+    /* Animasi masuk beranda sekali saja. Tanpa JS / reduced-motion isi tampil biasa.
        Pengaman: kelas anim-beranda dicabut paksa sesudah 4 detik agar isi tidak
        pernah tertahan tersembunyi bila observer gagal. */
     (function () {
@@ -486,6 +485,7 @@
         });
     })();
 </script>
+@endif
 @if (theme_config('jam', true))
     <script type="text/javascript">
         window.setTimeout("renderDate()", 1);
