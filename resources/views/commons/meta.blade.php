@@ -124,7 +124,7 @@
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-400-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 <link href="/theme_asset/sukasetia-glass?file=fonts%2Finter-latin-600-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
 {{-- Bundel generate dari modern+minimal+tema+redesign+redesign-menu+redesign-font+layout-v2+desa-v7+desa-v8 (urutan sama); sumber tetap di file aslinya, regenerate bundel + naikkan r= bila sumber berubah. --}}
-<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p68">
+<link rel="stylesheet" href="{{ theme_asset('css/bundle-sukasetia.min.css') }}&amp;r=20261222p69">
 @if ($segmen === '')
 <script>
     /* Refresh beranda harus kembali ke atas, bukan memulihkan posisi scroll
@@ -186,8 +186,10 @@
 <script>
     /* Animasi menulis Sambutan Kepala Desa (keputusan Ahmad 22 Des 2026):
        teks diketik huruf per huruf sekali saat masuk layar, dari salam
-       pembuka sampai kata "Kabupaten Tasikmalaya", sisa sambutan langsung
-       tampil. Animasi tetap berjalan walaupun ditekan. Reduced-motion /
+       pembuka sampai kata "Kabupaten Tasikmalaya". Sisa sambutan baru
+       muncul halus sesudah animasi menulis selesai; ruangnya tetap
+       dicadangkan selama menunggu agar tidak ada layout shift. Animasi
+       tetap berjalan walaupun ditekan. Reduced-motion /
        tanpa IntersectionObserver / paragraf berformat HTML / frasa penanda
        tidak ditemukan -> teks tampil langsung seperti biasa. Tinggi tiap
        paragraf dikunci selama mengetik agar tidak ada layout shift. */
@@ -219,7 +221,20 @@
             if (!ketemu || !antre.length) return;
             var total = antre.reduce(function (a, b) { return a + b.teks.length; }, 0);
             if (total < 10 || total > 320) return;
-            var selesai = false, timer = null, idx = 0, i = 0, ketik = null, kursor = null;
+            var selesai = false, mulai = false, timer = null, idx = 0, i = 0, ketik = null, kursor = null, sisaSpan = null;
+            /* Sisa sambutan: semua elemen sesudah paragraf penanda. Ditahan
+               transparan di ruang aslinya (opacity saja, layout tidak
+               bergeser) lalu dimunculkan halus sesudah mengetik selesai. */
+            var sisaEls = [], lewati = true;
+            for (var c = 0; c < wadah.children.length; c++) {
+                if (lewati) { if (wadah.children[c] === antre[antre.length - 1].el) lewati = false; continue; }
+                sisaEls.push(wadah.children[c]);
+            }
+            sisaEls.forEach(function (el, urut) {
+                el.classList.add('sisa-sambutan-tunggu');
+                el.style.transitionDelay = (urut * 90) + 'ms';
+                el.setAttribute('aria-hidden', 'true');
+            });
             antre.forEach(function (item) {
                 item.el.style.minHeight = item.el.getBoundingClientRect().height + 'px';
                 item.el.setAttribute('aria-label', item.teks + item.sisa);
@@ -235,22 +250,43 @@
                 item.el.appendChild(ketik);
                 item.el.appendChild(kursor);
                 if (item.sisa) {
-                    var sisaEl = document.createElement('span');
-                    sisaEl.setAttribute('aria-hidden', 'true');
-                    sisaEl.style.visibility = 'hidden';
-                    sisaEl.textContent = item.sisa;
-                    item.el.appendChild(sisaEl);
+                    sisaSpan = document.createElement('span');
+                    sisaSpan.className = 'sisa-sambutan-tunggu';
+                    sisaSpan.setAttribute('aria-hidden', 'true');
+                    sisaSpan.textContent = item.sisa;
+                    item.el.appendChild(sisaSpan);
                 }
             }
             function tuntaskan() {
                 if (selesai) return;
                 selesai = true;
                 if (timer) clearTimeout(timer);
-                antre.forEach(function (item) {
-                    item.el.innerHTML = item.asli;
-                    item.el.style.minHeight = '';
-                    item.el.removeAttribute('aria-label');
+                function bersihkan() {
+                    antre.forEach(function (item) {
+                        item.el.innerHTML = item.asli;
+                        item.el.style.minHeight = '';
+                        item.el.removeAttribute('aria-label');
+                    });
+                    sisaEls.forEach(function (el) {
+                        el.classList.remove('sisa-sambutan-tunggu', 'sisa-sambutan-muncul');
+                        el.style.transitionDelay = '';
+                        el.removeAttribute('aria-hidden');
+                    });
+                }
+                if (!mulai) { bersihkan(); return; }
+                /* Mengetik selesai: tampilkan teks ketik penuh, cabut kursor,
+                   lalu sisa sambutan memudar masuk berurutan. */
+                var terakhir = antre[antre.length - 1];
+                if (ketik) ketik.textContent = terakhir.teks;
+                if (kursor) kursor.remove();
+                requestAnimationFrame(function () {
+                    if (sisaSpan) sisaSpan.classList.add('sisa-sambutan-muncul');
+                    sisaEls.forEach(function (el) {
+                        el.classList.add('sisa-sambutan-muncul');
+                        el.removeAttribute('aria-hidden');
+                    });
                 });
+                setTimeout(bersihkan, 900 + sisaEls.length * 90);
             }
             function langkah() {
                 if (selesai) return;
@@ -272,6 +308,7 @@
                 entries.forEach(function (e) {
                     if (!e.isIntersecting || selesai) return;
                     io.disconnect();
+                    mulai = true;
                     timer = setTimeout(langkah, 250);
                 });
             }, { threshold: 0.35 });
