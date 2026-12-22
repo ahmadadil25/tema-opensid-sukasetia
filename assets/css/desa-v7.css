@@ -199,3 +199,8 @@ body .hero-tombol .btn-aksen:active {
     transform: none !important;
     text-shadow: none !important;
 }
+
+/* 22 Des 2026: ikon external kiri tombol hero dipindah ke Daftar Akun Baru */
+body .hero-tombol .btn-aksen::before { content: none !important; }
+body .hero-tombol .tautan-kaca { gap: 8px; }
+body .hero-tombol .tautan-kaca::before { content: "\f08e"; font-family: FontAwesome; font-weight: normal; font-size: 14px; line-height: 1; }
