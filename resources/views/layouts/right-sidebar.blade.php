@@ -56,6 +56,36 @@
                             else if (mq.addListener) mq.addListener(atur);
                         })();
                     </script>
+                    <script>
+                        /* Agenda & Kegiatan di atas Berita khusus mobile
+                           (keputusan Ahmad 22 Des 2026): node agenda yang
+                           sama dipindah ke kolom kiri tepat sebelum judul
+                           Berita pada <=767px (lebar bar menu bawah), dan
+                           dikembalikan ke kolom kanan bila jendela melebar.
+                           Desktop/tablet urutannya tetap seperti semula;
+                           sambutan dan teks berjalan tidak berpindah. */
+                        (function () {
+                            var agenda = document.querySelector('.beranda-kanan > .agenda-kegiatan');
+                            var judulBerita = document.querySelector('#berita .judul-berita');
+                            if (!agenda || !judulBerita || !window.matchMedia) return;
+                            var asal = agenda.parentNode;
+                            var penanda = document.createComment('agenda-kegiatan-asal');
+                            asal.insertBefore(penanda, agenda);
+                            var mq = window.matchMedia('(max-width: 767px)');
+                            function atur() {
+                                if (mq.matches) {
+                                    if (agenda.parentNode !== judulBerita.parentNode) {
+                                        judulBerita.parentNode.insertBefore(agenda, judulBerita);
+                                    }
+                                } else if (agenda.parentNode !== asal) {
+                                    asal.insertBefore(agenda, penanda.nextSibling);
+                                }
+                            }
+                            atur();
+                            if (mq.addEventListener) mq.addEventListener('change', atur);
+                            else if (mq.addListener) mq.addListener(atur);
+                        })();
+                    </script>
                 </div>
             @else
                 {{-- Sidebar kanan hanya di beranda (keputusan Ahmad 22 Des 2026 malam, membatalkan sidebar semua halaman):
