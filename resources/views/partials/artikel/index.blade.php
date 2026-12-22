@@ -186,7 +186,12 @@
             </div>
             @if ($beranda)
                 </div>
-                @if (collect($daftar_artikel)->count() > 4)
+                {{-- Petunjuk geser tampil sejak awal bila berita > 1 dan
+                     area bisa digulir (skrip di bawah menyembunyikannya
+                     begitu digeser / bila tidak bisa digulir). Syarat
+                     lama > 4 membuat petunjuk hilang saat berita hanya 3
+                     padahal kartu kedua belum terlihat (22 Des 2026). --}}
+                @if (collect($daftar_artikel)->count() > 1)
                     <span class="petunjuk-gulir-berita" aria-hidden="true"><i class="fa fa-angle-down"></i> Geser untuk berita lainnya</span>
                 @endif
             </div>
@@ -199,6 +204,11 @@
                     var diUjung = gulir.scrollTop + gulir.clientHeight >= gulir.scrollHeight - 8;
                     var bisaGulir = gulir.scrollHeight > gulir.clientHeight + 8;
                     bungkus.classList.toggle('gulir-berita-ujung', diUjung || !bisaGulir);
+                    // Petunjuk geser hilang begitu kotak digeser (keputusan
+                    // Ahmad 22 Des 2026) dan tidak muncul lagi di halaman ini.
+                    if (gulir.scrollTop > 8) {
+                        bungkus.classList.add('gulir-berita-digeser');
+                    }
                 }
                 gulir.addEventListener('scroll', perbarui, { passive: true });
                 window.addEventListener('resize', perbarui);
