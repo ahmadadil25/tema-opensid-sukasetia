@@ -213,6 +213,53 @@
                 gulir.addEventListener('scroll', perbarui, { passive: true });
                 window.addEventListener('resize', perbarui);
                 perbarui();
+                /* Bawah Berita sejajar sidebar kanan desktop (keputusan
+                   Dil 22 Des 2026): tinggi area gulir disesuaikan agar
+                   tepi bawah kolom Berita (tombol Lihat semua berita)
+                   sejajar tepi bawah isi sidebar kanan, tanpa ruang
+                   kosong di bawahnya. Dihitung dari ukuran nyata dan
+                   diulang saat sidebar berubah tinggi (agenda/aparatur/
+                   sholat/cuaca/lokasi), jadi tidak dikunci angka tetap.
+                   Batas bawah 716px seperti sebelumnya; mobile tidak
+                   diubah (tinggi inline dibersihkan). */
+                /* Sidebar kanan ada sesudah kolom ini di DOM, jadi dicari
+                   saat fungsi dipanggil, bukan saat skrip pertama jalan. */
+                var kanan = null;
+                var kananDiamati = false;
+                var mqDesktop = window.matchMedia('(min-width: 992px)');
+                function sejajarkan() {
+                    if (!kanan) kanan = document.querySelector('.beranda-kanan');
+                    if (kanan && !kananDiamati && window.ResizeObserver) {
+                        new ResizeObserver(sejajarkan).observe(kanan);
+                        kananDiamati = true;
+                    }
+                    if (!kanan || !mqDesktop.matches) {
+                        gulir.style.height = '';
+                        gulir.style.maxHeight = '';
+                        perbarui();
+                        return;
+                    }
+                    var lihat = document.querySelector('.lihat-semua-berita');
+                    if (!lihat) return;
+                    var bawahKanan = kanan.getBoundingClientRect().bottom;
+                    var anak = kanan.children;
+                    for (var i = 0; i < anak.length; i++) {
+                        var r = anak[i].getBoundingClientRect();
+                        if (r.height > 0 && r.bottom > bawahKanan) bawahKanan = r.bottom;
+                    }
+                    var selisih = bawahKanan - lihat.getBoundingClientRect().bottom;
+                    if (Math.abs(selisih) < 1) { perbarui(); return; }
+                    var tinggi = Math.max(716, gulir.clientHeight + selisih);
+                    gulir.style.height = tinggi + 'px';
+                    gulir.style.maxHeight = tinggi + 'px';
+                    perbarui();
+                }
+                window.addEventListener('resize', sejajarkan);
+                window.addEventListener('load', sejajarkan);
+                if (mqDesktop.addEventListener) mqDesktop.addEventListener('change', sejajarkan);
+                else if (mqDesktop.addListener) mqDesktop.addListener(sejajarkan);
+                sejajarkan();
+                setTimeout(sejajarkan, 600);
             })();
             </script>
             @endif
