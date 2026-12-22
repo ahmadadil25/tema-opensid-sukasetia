@@ -297,3 +297,45 @@ html.anim-beranda .anim-tampil {
         transition: none;
     }
 }
+
+/* Judul kartu berita beranda: Inter, tebal sedang, maks 2 baris ellipsis,
+   tinggi judul diseragamkan 2 baris agar kartu sama tinggi. */
+body #berita .ringkas-beranda .artikel-item h3 {
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 19px !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
+    letter-spacing: -0.01em;
+    min-height: calc(2 * 1.45em);
+    margin: 6px 0 8px;
+}
+body #berita .ringkas-beranda .artikel-item h3 a {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: break-word;
+}
+@media (max-width: 767px) {
+    body #berita .ringkas-beranda .artikel-item h3 { font-size: 16.5px !important; }
+}
+
+/* Tombol Baca Selengkapnya kartu berita: gaya sama tombol Sambutan (btn-aksen). */
+body #berita .ringkas-beranda .artikel-item .lanjut {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 40px; padding: 0 18px; border-radius: 8px;
+    background: var(--aksen) !important; border: 1px solid var(--aksen) !important;
+    color: var(--color-on-accent) !important;
+    font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap;
+    box-shadow: none !important; transform: none !important;
+    transition: background-color .15s, border-color .15s, color .15s;
+}
+body #berita .ringkas-beranda .artikel-item .lanjut:hover,
+body #berita .ringkas-beranda .artikel-item .lanjut:focus {
+    background: var(--aksen-tua) !important; border-color: var(--aksen-tua) !important;
+    color: var(--color-on-accent) !important; text-decoration: none;
+}
+@media (max-width: 767px) {
+    body #berita .ringkas-beranda .artikel-item .lanjut { padding: 0 14px; font-size: 13px; }
+}
