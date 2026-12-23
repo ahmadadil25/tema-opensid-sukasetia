@@ -371,6 +371,7 @@ body .halaman-wilayah { max-width: none; }
 @media (hover:hover){.akses-pemicu:hover{filter:brightness(1.12)}}
 .akses-pemicu:focus-visible{outline:3px solid #0b5c43;outline-offset:2px}
 .akses-pemicu:focus:not(:focus-visible),.akses-pemicu.akses-tanpa-cincin:focus{outline:none!important}
+.akses-pemicu[aria-expanded="true"]{box-shadow:0 0 0 3px #ffffff,0 0 0 6px #ffb300,0 6px 18px rgba(0,0,0,.28)}
 .akses-ikon{flex:none;width:30px;height:30px}
 /* Lencana jumlah fitur aksesibilitas yang menyala di pojok tombol */
 .akses-penanda{box-sizing:border-box;position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border:2px solid #ffffff;border-radius:999px;background:#ffb300;color:#231600;font-size:12px;font-weight:900;line-height:16px;text-align:center;box-shadow:0 2px 7px rgba(0,0,0,.35);pointer-events:none}
