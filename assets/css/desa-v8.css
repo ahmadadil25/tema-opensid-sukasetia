@@ -948,18 +948,18 @@ body .bungkus-gulir-berita.gulir-berita-digeser .petunjuk-gulir-berita{
 body .bungkus-gulir-agenda{position:relative}
 body .gulir-agenda{
   max-height:464px;overflow-y:auto;overflow-x:hidden;
-  padding:2px 10px 2px 2px;scrollbar-width:thin;
-  scrollbar-color:rgba(15,157,118,.45) transparent;
+  padding:2px;scrollbar-width:none;
   overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;
   scroll-behavior:smooth}
-body .gulir-agenda::-webkit-scrollbar{width:6px}
-body .gulir-agenda::-webkit-scrollbar-track{background:transparent}
-body .gulir-agenda::-webkit-scrollbar-thumb{
-  background:rgba(15,157,118,.45);border-radius:999px}
+/* Scrollbar disembunyikan di semua tab (keputusan Dil 23 Des 2026):
+   tab yang isinya pas tidak punya scrollbar sedangkan tab yang lebih
+   8px memunculkannya, jadi tampilannya beda antar tab. Daftar tetap
+   bisa digeser sentuh/roda/keyboard dan petunjuk geser tetap ada. */
+body .gulir-agenda::-webkit-scrollbar{display:none}
 body .gulir-agenda:focus-visible{
   outline:2px solid var(--color-accent);outline-offset:2px;border-radius:14px}
 body .bungkus-gulir-agenda::after{
-  content:"";position:absolute;left:0;right:10px;bottom:0;height:48px;
+  content:"";position:absolute;left:0;right:0;bottom:0;height:48px;
   background:linear-gradient(180deg,transparent,var(--color-bg));
   pointer-events:none;opacity:0;transition:opacity .25s}
 body .bungkus-gulir-agenda.gulir-agenda-bisa:not(.gulir-agenda-ujung)::after{
