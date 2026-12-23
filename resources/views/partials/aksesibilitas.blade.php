@@ -112,8 +112,23 @@
             pemicu.setAttribute('aria-expanded', tampil ? 'true' : 'false');
             if (tampil) tutup.focus();
         }
-        pemicu.addEventListener('click', function () { buka(panel.hidden); });
-        tutup.addEventListener('click', function () { buka(false); pemicu.focus(); });
+        /* Klik/ketuk tidak boleh menyisakan cincin fokus di pinggir
+           tombol sesudah panel ditutup; fokus keyboard tetap bercincin. */
+        pemicu.addEventListener('click', function () {
+            pemicu.classList.add('akses-tanpa-cincin');
+            buka(panel.hidden);
+        });
+        pemicu.addEventListener('blur', function () {
+            pemicu.classList.remove('akses-tanpa-cincin');
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Tab') pemicu.classList.remove('akses-tanpa-cincin');
+        });
+        tutup.addEventListener('click', function () {
+            buka(false);
+            pemicu.classList.add('akses-tanpa-cincin');
+            pemicu.focus();
+        });
         kotak.querySelectorAll('[data-akses-teks]').forEach(function (tombol) {
             tombol.addEventListener('click', function () {
                 keadaan.teks = Number(tombol.getAttribute('data-akses-teks'));
@@ -132,10 +147,17 @@
             terapkan(true);
         });
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && !panel.hidden) { buka(false); pemicu.focus(); }
+            if (e.key === 'Escape' && !panel.hidden) {
+                buka(false);
+                pemicu.classList.remove('akses-tanpa-cincin');
+                pemicu.focus();
+            }
         });
         document.addEventListener('click', function (e) {
-            if (!panel.hidden && !kotak.contains(e.target)) buka(false);
+            if (!panel.hidden && !kotak.contains(e.target)) {
+                buka(false);
+                pemicu.classList.add('akses-tanpa-cincin');
+            }
         });
         terapkan(false);
     })();
