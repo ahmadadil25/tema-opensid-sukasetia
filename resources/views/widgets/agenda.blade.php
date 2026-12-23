@@ -26,7 +26,7 @@
             <ul class="nav nav-tabs" role="tablist">
                 @foreach ($kelompok_agenda as $id => $kelompok)
                     <li class="{{ $id === $tab_aktif ? 'active' : '' }}" role="presentation">
-                        <a data-toggle="tab" href="#{{ $id }}" role="tab">{{ $kelompok['label'] }}</a>
+                        <a data-toggle="tab" href="#{{ $id }}" role="tab" aria-selected="{{ $id === $tab_aktif ? 'true' : 'false' }}">{{ $kelompok['label'] }}</a>
                     </li>
                 @endforeach
             </ul>
@@ -140,8 +140,10 @@
                     return kartu;
                 }
 
+                var tokenAnimasiKartu = 0;
                 function jalankanAnimasi(kartu) {
                     if (!kartu.length) return;
+                    var token = ++tokenAnimasiKartu;
                     /* Paksa reflow agar keadaan awal terdaftar sebelum
                        transisi masuk dimulai. */
                     void kartu[0].offsetHeight;
@@ -149,6 +151,7 @@
                         kartu.forEach(function (k) { k.classList.add('agenda-animasi-masuk'); });
                     });
                     setTimeout(function () {
+                        if (token !== tokenAnimasiKartu) return;
                         kartu.forEach(function (k) {
                             k.classList.remove('agenda-siap-animasi', 'agenda-animasi-masuk');
                             k.style.removeProperty('--agenda-tunda');
@@ -161,6 +164,7 @@
                    kartu agenda langsung tampil, animasi dibatalkan. */
                 document.addEventListener('akses-animasi', function () {
                     kurangiAnimasi = true;
+                    if (typeof hentikanOtomatis === 'function') hentikanOtomatis();
                     document.querySelectorAll('#agenda .agenda-card').forEach(function (k) {
                         k.classList.remove('agenda-siap-animasi', 'agenda-animasi-masuk');
                         k.style.removeProperty('--agenda-tunda');
@@ -275,14 +279,118 @@
                     }
                 });
 
+                /* Tab Agenda berganti otomatis (keputusan Dil 23 Des
+                   2026): tiap 5 detik pindah berurutan di antara tab
+                   yang tampil/berisi, hanya saat bagian Agenda
+                   terlihat dan tab browser aktif. Berhenti sementara
+                   saat disentuh/diarahkan kursor/fokus/digeser, dan
+                   berhenti sampai halaman dimuat ulang sesudah
+                   pengguna mengetuk tab sendiri agar tidak melawan
+                   pilihannya. Tab yang sudah aktif diketuk berkali-
+                   kali tidak mengulang animasi, penanda diam, daftar
+                   tidak kembali ke atas. Kurangi animasi: tidak ada
+                   pergantian otomatis. Pergantian tidak mencuri fokus
+                   dan tidak diumumkan ke pembaca layar. */
+                var tautanTabAgenda = Array.prototype.slice.call(
+                    document.querySelectorAll('#agenda .nav-tabs a[data-toggle="tab"]'));
+                var timerOtomatis = null;
+                var timerKartuTab = null;
+                var otomatisDihentikanManual = false;
+                var agendaTerlihat = false;
+                var kursorDiAgenda = false;
+                var fokusDiAgenda = false;
+                var sentuhDiAgenda = false;
+                var pindahOtomatis = false;
+                var abaikanGulirSampai = 0;
+
+                function bolehOtomatis() {
+                    return !kurangiAnimasi && !otomatisDihentikanManual
+                        && tautanTabAgenda.length > 1 && agendaTerlihat
+                        && !document.hidden && !kursorDiAgenda
+                        && !fokusDiAgenda && !sentuhDiAgenda;
+                }
+                function hentikanOtomatis() {
+                    if (timerOtomatis) { clearTimeout(timerOtomatis); timerOtomatis = null; }
+                }
+                function jadwalkanOtomatis() {
+                    hentikanOtomatis();
+                    if (!bolehOtomatis()) return;
+                    timerOtomatis = setTimeout(function () {
+                        timerOtomatis = null;
+                        if (!bolehOtomatis()) return;
+                        var aktif = itemTabAktif();
+                        var urutan = aktif ? itemTabAgenda.indexOf(aktif) : -1;
+                        var berikut = tautanTabAgenda[(urutan + 1) % tautanTabAgenda.length];
+                        if (berikut) {
+                            pindahOtomatis = true;
+                            berikut.click();
+                            pindahOtomatis = false;
+                        }
+                        jadwalkanOtomatis();
+                    }, 5000);
+                }
+                /* Interaksi pengguna menggeser hitung mundur dari awal. */
+                function tundaOtomatis() {
+                    if (bolehOtomatis()) jadwalkanOtomatis();
+                    else hentikanOtomatis();
+                }
+
+                if (wadahAgenda) {
+                    wadahAgenda.addEventListener('mouseenter', function () { kursorDiAgenda = true; hentikanOtomatis(); });
+                    wadahAgenda.addEventListener('mouseleave', function () { kursorDiAgenda = false; jadwalkanOtomatis(); });
+                    wadahAgenda.addEventListener('focusin', function () { fokusDiAgenda = true; hentikanOtomatis(); });
+                    wadahAgenda.addEventListener('focusout', function (e) {
+                        if (!wadahAgenda.contains(e.relatedTarget)) { fokusDiAgenda = false; jadwalkanOtomatis(); }
+                    });
+                    wadahAgenda.addEventListener('touchstart', function () { sentuhDiAgenda = true; hentikanOtomatis(); }, { passive: true });
+                    wadahAgenda.addEventListener('touchend', function () { sentuhDiAgenda = false; jadwalkanOtomatis(); }, { passive: true });
+                    wadahAgenda.addEventListener('touchcancel', function () { sentuhDiAgenda = false; jadwalkanOtomatis(); }, { passive: true });
+                    if (window.IntersectionObserver) {
+                        new IntersectionObserver(function (entri) {
+                            agendaTerlihat = entri[0].isIntersecting;
+                            if (agendaTerlihat) jadwalkanOtomatis();
+                            else hentikanOtomatis();
+                        }, { threshold: 0.15 }).observe(wadahAgenda);
+                    } else {
+                        agendaTerlihat = true;
+                        jadwalkanOtomatis();
+                    }
+                }
+                document.addEventListener('visibilitychange', function () {
+                    if (document.hidden) hentikanOtomatis();
+                    else jadwalkanOtomatis();
+                });
+                /* Menggeser daftar kartu menunda pergantian berikutnya;
+                   reset daftar saat pindah tab tidak ikut menunda. */
+                bungkusDaftar.forEach(function (bungkus) {
+                    var gulir = bungkus.querySelector('.gulir-agenda');
+                    if (!gulir) return;
+                    gulir.addEventListener('scroll', function () {
+                        if (Date.now() < abaikanGulirSampai) return;
+                        tundaOtomatis();
+                    }, { passive: true });
+                });
+
                 /* Ganti tab: daftar tab itu kembali ke atas dan
                    petunjuknya dinilai ulang untuk tab tersebut. */
-                document.querySelectorAll('#agenda .nav-tabs a[data-toggle="tab"]').forEach(function (tautan) {
+                tautanTabAgenda.forEach(function (tautan) {
                     tautan.addEventListener('click', function () {
+                        /* Tab yang sudah aktif: jangan ulangi apa pun. */
+                        if (tautan.parentNode.classList.contains('active')) return;
+                        if (!pindahOtomatis) {
+                            /* Pilihan pengguna sendiri: otomatis berhenti
+                               sampai halaman dimuat ulang. */
+                            otomatisDihentikanManual = true;
+                            hentikanOtomatis();
+                        }
                         var pane = document.querySelector(tautan.getAttribute('href'));
                         if (!pane) return;
+                        tautanTabAgenda.forEach(function (t) {
+                            t.setAttribute('aria-selected', t === tautan ? 'true' : 'false');
+                        });
                         var bungkus = pane.querySelector('.bungkus-gulir-agenda');
                         var gulir = pane.querySelector('.gulir-agenda');
+                        abaikanGulirSampai = Date.now() + 150;
                         if (gulir) gulir.scrollTop = 0;
                         if (bungkus) bungkus.classList.remove('gulir-agenda-digeser');
                         /* Penanda aktif meluncur ke tab terpilih. */
@@ -290,8 +398,10 @@
                         var kartuTab = siapkanAnimasi(pane);
                         /* Tunggu pane tab benar-benar tampil (transisi tab
                            Bootstrap) agar animasi kartunya terlihat, bukan
-                           berjalan saat pane masih tersembunyi. */
-                        setTimeout(function () { jalankanAnimasi(kartuTab); }, 200);
+                           berjalan saat pane masih tersembunyi. Klik cepat
+                           membatalkan jadwal kartu sebelumnya. */
+                        if (timerKartuTab) clearTimeout(timerKartuTab);
+                        timerKartuTab = setTimeout(function () { jalankanAnimasi(kartuTab); }, 200);
                         setTimeout(aturSemua, 60);
                         setTimeout(aturSemua, 350);
                     });
