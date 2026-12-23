@@ -740,8 +740,22 @@ html.akses-tautan .bar-bawah-item{outline:2px solid var(--aksen-teks,var(--color
      kanan atas bekas hamburger, baris alat tetap baris kedua. */
   .bar-atas .navbar-header{display:none!important}
   .bar-atas .bar-dalam{column-gap:10px!important;padding-left:12px!important;padding-right:12px!important}
-  .bar-atas .brand-link{flex:1 1 0!important;min-width:0;gap:10px}
-  .bar-atas .brand-link img{width:38px;height:38px}
+  /* Skala brand dan posisi widget disamakan beranda vs halaman dalam
+     (keputusan Dil 23 Des 2026; latar navbar tetap beda: beranda putih
+     penuh, halaman dalam kartu hijau melayang margin 12px). Isi navbar
+     beranda digeser masuk 24px agar logo di kiri dan tepi kanan widget
+     sejajar persis dengan isi kartu hijau halaman dalam (margin 12px +
+     padding 12px), termasuk baris cari+tema di bawahnya. */
+  body:not(.tanpa-hero) .bar-atas .bar-dalam{padding-left:24px!important;padding-right:24px!important}
+  .bar-atas .brand-link{flex:1 1 0!important;min-width:0;gap:8px}
+  .bar-atas .brand-link img{width:36px;height:36px}
+  .bar-atas .brand-nama{font-size:14px!important}
+  /* Discroll: baris alat pindah ke panel, wadah menu kosong (lebar 0,
+     urutan sesudah widget) naik ke baris brand dan celah kolom 10px di
+     kirinya menggeser widget 10px menjauhi tepi kanan. Margin negatif
+     sebesar celahnya membatalkan geseran itu; keadaan awal tidak
+     berubah karena wadah menu masih di baris bawah. */
+  body.tergulir .bar-atas .bar-menu{margin-left:-10px}
   .bar-atas .bar-menu{order:4;flex:0 0 0;width:0;min-width:0}
   .bar-atas .bar-menu .navbar-default{width:0;min-width:0;padding:0;border:0}
   .rotasi-header{
@@ -776,11 +790,12 @@ html.akses-tautan .bar-bawah-item{outline:2px solid var(--aksen-teks,var(--color
     background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.38);color:#ffffff}
   body.tanpa-hero .rotasi-atas{color:rgba(255,255,255,.78)}
   body.tanpa-hero .rotasi-ikon{color:#a9d8c4}
-  /* Pita hijau halaman dalam lebih sempit: brand diringkas agar nama
-     desa tidak terpotong oleh widget */
+  /* Pita hijau halaman dalam: skala brand sama dengan beranda
+     (logo 36px, nama 14px, celah 8px); nama desa tetap utuh di
+     HP360 karena isi navbar kedua halaman sama lebarnya. */
   body.tanpa-hero .bar-atas .brand-link{gap:8px}
-  body.tanpa-hero .bar-atas .brand-link img{width:34px;height:34px}
-  body.tanpa-hero .bar-atas .brand-nama{font-size:13px!important}
+  body.tanpa-hero .bar-atas .brand-link img{width:36px;height:36px}
+  body.tanpa-hero .bar-atas .brand-nama{font-size:14px!important}
   /* Kontras tinggi: garis tegas, warna mengikuti token kontras */
   html.akses-kontras .rotasi-header{border-width:2px}
   html[data-tema="terang"].akses-kontras body:not(.tanpa-hero) .rotasi-header{
