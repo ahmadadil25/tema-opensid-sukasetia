@@ -524,12 +524,49 @@
                 $('#newpengaduan').modal('show');
             }
 
-            $('#btn-search').click(function() {
+            const cariPengaduan = function() {
                 pageNumber = 1
                 cari = $('input[name=cari-pengaduan]').val()
                 status = $('#caristatus').val()
                 loadPengaduan(pageNumber)
+            }
+            $('#btn-search').click(cariPengaduan)
+            $('#caristatus').change(cariPengaduan)
+            $('input[name=cari-pengaduan]').keydown(function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault()
+                    cariPengaduan()
+                }
             })
+
+            // Penanganan gagal muat daftar pengaduan (keputusan Dil
+            // 23 Des 2026, permanen di repo tema): endpoint daftar
+            // pengaduan di preview sengaja tertutup demi privasi pelapor,
+            // jadi kegagalan (403/jaringan/respons tak dikenal) harus
+            // menghentikan spinner dan menampilkan pesan privasi, bukan
+            // loading tanpa akhir. Pengaduan tetap lewat tombol Formulir
+            // Pengaduan. Bila endpoint berhasil dan datanya kosong,
+            // pesan kosong di displayPengaduan yang tampil.
+            const displayPengaduanGagal = function() {
+                const pengaduanList = document.getElementById('pengaduan-list');
+                pengaduanList.textContent = '';
+                const kotak = document.createElement('div');
+                kotak.className = 'keadaan-kosong';
+                kotak.setAttribute('role', 'status');
+                const ikon = document.createElement('i');
+                ikon.className = 'fa fa-lock';
+                ikon.setAttribute('aria-hidden', 'true');
+                const judul = document.createElement('p');
+                judul.textContent = 'Daftar pengaduan tidak ditampilkan ke publik demi privasi pelapor.';
+                const kecil = document.createElement('p');
+                kecil.className = 'kecil';
+                kecil.textContent = 'Pengaduan tetap dapat disampaikan melalui tombol Formulir Pengaduan di atas ini.';
+                kotak.appendChild(ikon);
+                kotak.appendChild(judul);
+                kotak.appendChild(kecil);
+                pengaduanList.appendChild(kotak);
+                $('#pagination-container').hide();
+            }
 
             const loadPengaduan = function(pageNumber) {
                 let _filter = []
@@ -537,7 +574,7 @@
                     _filter.push('filter[status]=' + status)
                 }
                 if (cari) {
-                    _filter.push('filter[search]=' + cari)
+                    _filter.push('filter[search]=' + encodeURIComponent(cari))
                 }
                 let _filterString = _filter.length ? _filter.join('&') : ''
                 $.ajax({
@@ -554,8 +591,15 @@
 
                     },
                     success: function(data) {
+                        if (!data || !Array.isArray(data.data)) {
+                            displayPengaduanGagal();
+                            return;
+                        }
                         displayPengaduan(data);
                         initPagination(data);
+                    },
+                    error: function() {
+                        displayPengaduanGagal();
                     }
                 });
             }
