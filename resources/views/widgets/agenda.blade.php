@@ -20,7 +20,7 @@
 
 <div class="single_bottom_rightbar">
     <h2><i class="fa fa-calendar"></i>&ensp;{{ $judul_widget }}</h2>
-    <p class="subjudul-bagian">Jadwal kegiatan pemerintahan desa dan kolaborasi KKN Kelompok 46 Unsil.</p>
+    <p class="subjudul-bagian">Jadwal kegiatan Pemerintah Desa Sukasetia untuk warga.</p>
     <div id="agenda" class="box-body">
         @if (count($kelompok_agenda) > 0)
             <ul class="nav nav-tabs" role="tablist">
