@@ -189,6 +189,17 @@ body .agenda-card .agenda-meta-row { display: flex; flex-direction: column; gap:
 body .agenda-card .agenda-meta-item { display: block; font-size: 12.5px; line-height: 1.4; color: var(--color-text-muted); overflow-wrap: anywhere; }
 body .agenda-card .agenda-meta-item i { width: 14px; margin-right: 4px; text-align: center; }
 
+/* Animasi kartu Agenda (keputusan Dil 23 Des 2026): kartu yang terlihat
+   muncul memudar + naik halus bergantian saat bagian Agenda pertama masuk
+   layar dan saat ganti tab. Kelasnya hanya ditambahkan skrip template
+   agenda, jadi tanpa JS kartu tetap terlihat; kurangi animasi
+   aksesibilitas membuat skrip tidak menambahkan kelas ini sama sekali. */
+body #agenda .agenda-card.agenda-siap-animasi { opacity: 0; transform: translateY(10px); }
+body #agenda .agenda-card.agenda-animasi-masuk { opacity: 1; transform: none; transition: opacity .38s ease, transform .38s ease, border-color .15s, background .15s; transition-delay: var(--agenda-tunda, 0ms), var(--agenda-tunda, 0ms), 0ms, 0ms; }
+@media (prefers-reduced-motion: reduce) {
+    body #agenda .agenda-card.agenda-siap-animasi, body #agenda .agenda-card.agenda-animasi-masuk { opacity: 1; transform: none; transition: none; }
+}
+
 body .agenda-kosong { margin: 0; padding: 18px; border: 1px dashed var(--l-garis); border-radius: var(--l-radius-kecil); font-size: 14px; line-height: 1.55; color: var(--color-text-muted); text-align: center; }
 
 /* Di beranda, bagian agenda lebar: boleh dua kolom */
