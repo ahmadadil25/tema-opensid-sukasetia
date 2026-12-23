@@ -370,7 +370,7 @@ body .halaman-wilayah { max-width: none; }
 .akses-pemicu{position:relative;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;min-height:54px;padding:0;border:0;border-radius:50%;background:#0b5c43;color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28)}
 @media (hover:hover){.akses-pemicu:hover{filter:brightness(1.12)}}
 .akses-pemicu:focus-visible{outline:3px solid #0b5c43;outline-offset:2px}
-.akses-pemicu:focus:not(:focus-visible),.akses-pemicu.akses-tanpa-cincin:focus{outline:none}
+.akses-pemicu:focus:not(:focus-visible),.akses-pemicu.akses-tanpa-cincin:focus{outline:none!important}
 .akses-ikon{flex:none;width:30px;height:30px}
 /* Lencana jumlah fitur aksesibilitas yang menyala di pojok tombol */
 .akses-penanda{box-sizing:border-box;position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border:2px solid #ffffff;border-radius:999px;background:#ffb300;color:#231600;font-size:12px;font-weight:900;line-height:16px;text-align:center;box-shadow:0 2px 7px rgba(0,0,0,.35);pointer-events:none}
@@ -440,7 +440,7 @@ html.akses-kontras .helpdesk-panel,html.akses-kontras .akses-panel{border-width:
 html.akses-kontras a{color:var(--aksen-teks,var(--color-accent))}
 html.akses-kontras .akses-pemicu{background:#004d33}
 html[data-tema="gelap"].akses-kontras .akses-pemicu{background:#06351f;outline:2px solid #5cffb1}
-html[data-tema="gelap"].akses-kontras .akses-pemicu.akses-tanpa-cincin:focus{outline:none}
+html[data-tema="gelap"].akses-kontras .akses-pemicu.akses-tanpa-cincin:focus{outline:none!important}
 
 /* Kurangi animasi: semua animasi/transisi CSS mati, teks berjalan diam
    terbaca penuh, isi beranda tampil seketika. Animasi JS (menulis
