@@ -39,9 +39,12 @@
         </div>
     </section>
     {{-- Tombol ikon saja simbol kursi roda (umpan balik Ahmad 22 Des 2026);
-         nama tetap terbaca pembaca layar lewat aria-label. --}}
+         nama tetap terbaca pembaca layar lewat aria-label. viewBox
+         digeser 1.9/0.8 agar gambar kursi roda tepat di tengah
+         lingkaran (kotak gambar aslinya tidak simetris). --}}
     <button type="button" class="akses-pemicu" id="akses-pemicu" aria-expanded="false" aria-controls="akses-panel" aria-label="Aksesibilitas" title="Aksesibilitas">
-        <svg class="akses-ikon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="14" cy="3.6" r="2" fill="currentColor"/><path d="M14 6.5v5.5h5l2.2 5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 9h4.2" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M16.9 13.4a5.9 5.9 0 1 0 1.2 5.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+        <span class="akses-penanda" id="akses-penanda" aria-hidden="true" hidden></span>
+        <svg class="akses-ikon" viewBox="1.9 0.8 24 24" aria-hidden="true" focusable="false"><circle cx="14" cy="3.6" r="2" fill="currentColor"/><path d="M14 6.5v5.5h5l2.2 5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 9h4.2" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M16.9 13.4a5.9 5.9 0 1 0 1.2 5.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
     </button>
 </div>
 <script>
@@ -51,6 +54,7 @@
         var pemicu = document.getElementById('akses-pemicu');
         var panel = document.getElementById('akses-panel');
         var tutup = document.getElementById('akses-tutup');
+        var penanda = document.getElementById('akses-penanda');
         var KUNCI = 'aksesibilitas-sukasetia';
         var bawaan = { teks: 100, kontras: false, animasi: false, tautan: false, lega: false };
         var keadaan = { teks: 100, kontras: false, animasi: false, tautan: false, lega: false };
@@ -77,6 +81,21 @@
                 var status = tombol.querySelector('.akses-status');
                 if (status) status.textContent = aktif ? 'Aktif' : 'Mati';
             });
+            /* Penanda aktif di ikon: jumlah fitur yang menyala, agar
+               warga tidak lupa ada pengaturan yang masih aktif. */
+            var jumlahAktif = (keadaan.teks !== 100 ? 1 : 0)
+                + (keadaan.kontras ? 1 : 0) + (keadaan.animasi ? 1 : 0)
+                + (keadaan.tautan ? 1 : 0) + (keadaan.lega ? 1 : 0);
+            if (penanda) {
+                penanda.textContent = String(jumlahAktif);
+                penanda.hidden = jumlahAktif === 0;
+            }
+            pemicu.classList.toggle('ada-aktif', jumlahAktif > 0);
+            var namaPemicu = jumlahAktif > 0
+                ? 'Aksesibilitas, ada ' + jumlahAktif + ' fitur aktif'
+                : 'Aksesibilitas';
+            pemicu.setAttribute('aria-label', namaPemicu);
+            pemicu.setAttribute('title', namaPemicu);
             if (simpan) {
                 try { localStorage.setItem(KUNCI, JSON.stringify(keadaan)); } catch (e) {}
             }
@@ -93,8 +112,23 @@
             pemicu.setAttribute('aria-expanded', tampil ? 'true' : 'false');
             if (tampil) tutup.focus();
         }
-        pemicu.addEventListener('click', function () { buka(panel.hidden); });
-        tutup.addEventListener('click', function () { buka(false); pemicu.focus(); });
+        /* Klik/ketuk tidak boleh menyisakan cincin fokus di pinggir
+           tombol sesudah panel ditutup; fokus keyboard tetap bercincin. */
+        pemicu.addEventListener('click', function () {
+            pemicu.classList.add('akses-tanpa-cincin');
+            buka(panel.hidden);
+        });
+        pemicu.addEventListener('blur', function () {
+            pemicu.classList.remove('akses-tanpa-cincin');
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Tab') pemicu.classList.remove('akses-tanpa-cincin');
+        });
+        tutup.addEventListener('click', function () {
+            buka(false);
+            pemicu.classList.add('akses-tanpa-cincin');
+            pemicu.focus();
+        });
         kotak.querySelectorAll('[data-akses-teks]').forEach(function (tombol) {
             tombol.addEventListener('click', function () {
                 keadaan.teks = Number(tombol.getAttribute('data-akses-teks'));
@@ -113,10 +147,17 @@
             terapkan(true);
         });
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && !panel.hidden) { buka(false); pemicu.focus(); }
+            if (e.key === 'Escape' && !panel.hidden) {
+                buka(false);
+                pemicu.classList.remove('akses-tanpa-cincin');
+                pemicu.focus();
+            }
         });
         document.addEventListener('click', function (e) {
-            if (!panel.hidden && !kotak.contains(e.target)) buka(false);
+            if (!panel.hidden && !kotak.contains(e.target)) {
+                buka(false);
+                pemicu.classList.add('akses-tanpa-cincin');
+            }
         });
         terapkan(false);
     })();
