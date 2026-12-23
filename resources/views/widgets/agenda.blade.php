@@ -117,8 +117,19 @@
                         + (parseFloat(gayaGulir.paddingBottom) || 0);
                     var tinggiKartu = [];
                     kartu.forEach(function (k) { tinggiKartu.push(k.offsetHeight); });
-                    var isi = tinggiKartu.reduce(function (a, b) { return a + b; }, 0)
-                        + celah * (tinggiKartu.length - 1) + bantalan;
+                    /* Ukur isi sebenarnya dari scrollHeight sesudah
+                       batas tinggi dilepas sesaat: hitungan manual
+                       kartu+celah+bantalan meleset sekitar 8px dari
+                       isi asli (margin daftar/kartu), membuat tab
+                       Mendatang bisa digulir 8px tidak berguna dan
+                       scrollbarnya muncul sendiri. */
+                    var tinggiLama = gulir.style.height;
+                    var maksLama = gulir.style.maxHeight;
+                    gulir.style.height = 'auto';
+                    gulir.style.maxHeight = 'none';
+                    var isi = gulir.scrollHeight;
+                    gulir.style.height = tinggiLama;
+                    gulir.style.maxHeight = maksLama;
                     var batas = isi;
                     if (tinggiKartu.length > 3) {
                         batas = tinggiKartu[0] + tinggiKartu[1] + tinggiKartu[2]
@@ -134,7 +145,7 @@
                 function perbaruiPetunjuk(bungkus) {
                     var gulir = bungkus.querySelector('.gulir-agenda');
                     if (!gulir) return;
-                    var bisaGulir = gulir.scrollHeight > gulir.clientHeight + 8;
+                    var bisaGulir = gulir.scrollHeight > gulir.clientHeight + 24;
                     var diUjung = gulir.scrollTop + gulir.clientHeight >= gulir.scrollHeight - 8;
                     bungkus.classList.toggle('gulir-agenda-bisa', bisaGulir);
                     bungkus.classList.toggle('gulir-agenda-ujung', diUjung || !bisaGulir);
@@ -148,13 +159,31 @@
                 }
 
                 var tinggiTetapAgenda = 0;
-                function aturSemua() {
+                var kunciTinggiAgenda = '';
+                function aturSemua(paksa) {
+                    /* Tinggi hanya dihitung ulang bila lebar wadah
+                       atau ukuran teks berubah, bukan tiap ganti tab:
+                       pengukuran pane tersembunyi kurang akurat dan
+                       hitungan ulang saat tab berganti membuat tinggi
+                       antar tab beda lagi (313 vs 290) sehingga isi
+                       di bawah Agenda tetap bergerak. */
+                    var wadah = document.getElementById('agenda');
+                    var kunci = (wadah ? wadah.clientWidth : 0) + '|'
+                        + (document.documentElement.getAttribute('data-akses-teks') || '');
+                    if (!paksa && kunci === kunciTinggiAgenda && tinggiTetapAgenda > 0) {
+                        bungkusDaftar.forEach(perbaruiPetunjuk);
+                        return;
+                    }
+                    kunciTinggiAgenda = kunci;
                     var target = 0;
                     document.querySelectorAll('#agenda .tab-pane').forEach(function (pane) {
                         target = Math.max(target, ukurPane(pane));
                     });
                     if (target > 0) {
-                        target = Math.round(target);
+                        /* Bantalan ekstra 12px: isi tab tertinggi pas
+                           di dalam wadah, tidak ada sisa gulir kecil
+                           yang tidak berguna. */
+                        target = Math.round(target) + 12;
                         if (target !== tinggiTetapAgenda) {
                             tinggiTetapAgenda = target;
                             bungkusDaftar.forEach(function (bungkus) {
@@ -329,8 +358,17 @@
                     if (window.ResizeObserver) {
                         /* Lebar wadah berubah (Agenda dipindah ke kolom
                            kiri di mobile, jendela diubah): hitung ulang
-                           tinggi tetapnya, sama untuk semua tab. */
-                        new ResizeObserver(function () { aturSemua(); }).observe(gulir);
+                           tinggi tetapnya, sama untuk semua tab. Hanya
+                           perubahan lebar, perubahan tinggi akibat
+                           penetapan target/pindah tab tidak memicu
+                           hitungan ulang. */
+                        var lebarTerakhir = gulir.clientWidth;
+                        new ResizeObserver(function () {
+                            if (Math.abs(gulir.clientWidth - lebarTerakhir) > 1) {
+                                lebarTerakhir = gulir.clientWidth;
+                                aturSemua();
+                            }
+                        }).observe(gulir);
                     }
                 });
 
@@ -457,8 +495,10 @@
                            membatalkan jadwal kartu sebelumnya. */
                         if (timerKartuTab) clearTimeout(timerKartuTab);
                         timerKartuTab = setTimeout(function () { jalankanAnimasi(kartuTab); }, 200);
-                        setTimeout(aturSemua, 60);
-                        setTimeout(aturSemua, 350);
+                        /* Tinggi tetap tidak dihitung ulang saat ganti
+                           tab, cukup petunjuk gesernya dinilai ulang
+                           sesudah pane tampil. */
+                        setTimeout(function () { bungkusDaftar.forEach(perbaruiPetunjuk); }, 350);
                     });
                 });
 
@@ -480,12 +520,12 @@
                         .observe(document.documentElement, { attributes: true, attributeFilter: ['data-akses-teks'] });
                 }
                 if (document.fonts && document.fonts.ready) {
-                    document.fonts.ready.then(function () { aturSemua(); pindahIndikator(itemTabAktif(), true); });
+                    document.fonts.ready.then(function () { aturSemua(true); pindahIndikator(itemTabAktif(), true); });
                 }
                 aturSemua();
                 setTimeout(aturSemua, 400);
                 setTimeout(aturSemua, 1200);
-                window.addEventListener('load', aturSemua);
+                window.addEventListener('load', function () { aturSemua(true); });
             })();
             </script>
         @else
