@@ -200,6 +200,27 @@ body #agenda .agenda-card.agenda-animasi-masuk { opacity: 1; transform: none; tr
     body #agenda .agenda-card.agenda-siap-animasi, body #agenda .agenda-card.agenda-animasi-masuk { opacity: 1; transform: none; transition: none; }
 }
 
+/* Animasi tab Agenda tampil satu persatu (keputusan Dil 23 Des 2026):
+   tombol tab Hari ini/Mendatang/Lama muncul memudar + naik berurutan
+   saat bagian Agenda pertama masuk layar, penanda aktifnya pil yang
+   meluncur mengikuti tab terpilih, lalu kartu menyusul bergantian.
+   Kelasnya hanya ditambahkan skrip template agenda, jadi tanpa JS tab
+   tetap terlihat dan berfungsi; kurangi animasi aksesibilitas membuat
+   skrip tidak menambahkan kelas ini sama sekali. */
+body #agenda .nav-tabs { position: relative; }
+body #agenda .nav-tabs > li { position: relative; z-index: 1; }
+body #agenda .nav-tabs > li > a { transition: color .25s ease, background-color .25s ease; }
+body #agenda .nav-tabs > li.tab-agenda-siap { opacity: 0; transform: translateY(8px) scale(.96); }
+body #agenda .nav-tabs > li.tab-agenda-masuk { opacity: 1; transform: none; transition: opacity .34s ease, transform .34s ease; transition-delay: var(--tab-agenda-tunda, 0ms), var(--tab-agenda-tunda, 0ms); }
+body #agenda .nav-tabs .indikator-tab-agenda { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 999px; background: var(--aksen-latar, var(--color-accent-soft)); opacity: 0; pointer-events: none; transition: transform .32s ease, width .32s ease, height .32s ease, opacity .3s ease; }
+body #agenda .nav-tabs.tab-indikator-aktif .indikator-tab-agenda { opacity: 1; }
+body #agenda .nav-tabs.tab-indikator-aktif > li.active > a, body #agenda .nav-tabs.tab-indikator-aktif > li.active > a:hover, body #agenda .nav-tabs.tab-indikator-aktif > li.active > a:focus { background: transparent !important; box-shadow: none !important; }
+body #agenda .nav-tabs.tab-indikator-diam .indikator-tab-agenda { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+    body #agenda .nav-tabs > li.tab-agenda-siap, body #agenda .nav-tabs > li.tab-agenda-masuk { opacity: 1; transform: none; transition: none; }
+    body #agenda .nav-tabs .indikator-tab-agenda { transition: none; }
+}
+
 body .agenda-kosong { margin: 0; padding: 18px; border: 1px dashed var(--l-garis); border-radius: var(--l-radius-kecil); font-size: 14px; line-height: 1.55; color: var(--color-text-muted); text-align: center; }
 
 /* Di beranda, bagian agenda lebar: boleh dua kolom */
