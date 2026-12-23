@@ -116,6 +116,74 @@
                     bungkusDaftar.forEach(aturSatu);
                 }
 
+
+                /* Animasi kartu Agenda (keputusan Dil 23 Des 2026):
+                   kartu yang terlihat muncul memudar + naik halus
+                   bergantian saat bagian Agenda pertama masuk layar
+                   dan saat ganti tab. Hanya 4 kartu pertama (3 utuh +
+                   intipan) yang dianimasikan agar kartu di bawah batas
+                   gulir tidak bergerak aneh saat digeser. Kurangi
+                   animasi aksesibilitas / prefers-reduced-motion:
+                   kartu langsung tampil tanpa kelas animasi. Tanpa JS
+                   kartu tetap terlihat karena kelasnya dari sini. */
+                var kurangiAnimasi = window.__aksesKurangiAnimasi
+                    || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+                function siapkanAnimasi(pane) {
+                    if (kurangiAnimasi || !pane) return [];
+                    var kartu = Array.prototype.slice.call(pane.querySelectorAll('.agenda-card'), 0, 4);
+                    kartu.forEach(function (k, i) {
+                        k.classList.remove('agenda-animasi-masuk');
+                        k.style.setProperty('--agenda-tunda', (i * 70) + 'ms');
+                        k.classList.add('agenda-siap-animasi');
+                    });
+                    return kartu;
+                }
+
+                function jalankanAnimasi(kartu) {
+                    if (!kartu.length) return;
+                    /* Paksa reflow agar keadaan awal terdaftar sebelum
+                       transisi masuk dimulai. */
+                    void kartu[0].offsetHeight;
+                    window.requestAnimationFrame(function () {
+                        kartu.forEach(function (k) { k.classList.add('agenda-animasi-masuk'); });
+                    });
+                    setTimeout(function () {
+                        kartu.forEach(function (k) {
+                            k.classList.remove('agenda-siap-animasi', 'agenda-animasi-masuk');
+                            k.style.removeProperty('--agenda-tunda');
+                        });
+                        aturSemua();
+                    }, 700);
+                }
+
+                /* Sakelar Kurangi animasi dinyalakan di tengah halaman:
+                   kartu agenda langsung tampil, animasi dibatalkan. */
+                document.addEventListener('akses-animasi', function () {
+                    kurangiAnimasi = true;
+                    document.querySelectorAll('#agenda .agenda-card').forEach(function (k) {
+                        k.classList.remove('agenda-siap-animasi', 'agenda-animasi-masuk');
+                        k.style.removeProperty('--agenda-tunda');
+                    });
+                });
+
+                var paneAktif = document.querySelector('#agenda .tab-pane.active');
+                var kartuAwal = siapkanAnimasi(paneAktif);
+                if (kartuAwal.length) {
+                    var wadahAgenda = document.getElementById('agenda');
+                    if (window.IntersectionObserver && wadahAgenda) {
+                        var pengamat = new IntersectionObserver(function (entri) {
+                            if (entri[0].isIntersecting) {
+                                pengamat.disconnect();
+                                jalankanAnimasi(kartuAwal);
+                            }
+                        }, { threshold: 0.15 });
+                        pengamat.observe(wadahAgenda);
+                    } else {
+                        jalankanAnimasi(kartuAwal);
+                    }
+                }
+
                 bungkusDaftar.forEach(function (bungkus) {
                     var gulir = bungkus.querySelector('.gulir-agenda');
                     if (!gulir) return;
@@ -135,6 +203,11 @@
                         var gulir = pane.querySelector('.gulir-agenda');
                         if (gulir) gulir.scrollTop = 0;
                         if (bungkus) bungkus.classList.remove('gulir-agenda-digeser');
+                        var kartuTab = siapkanAnimasi(pane);
+                        /* Tunggu pane tab benar-benar tampil (transisi tab
+                           Bootstrap) agar animasi kartunya terlihat, bukan
+                           berjalan saat pane masih tersembunyi. */
+                        setTimeout(function () { jalankanAnimasi(kartuTab); }, 200);
                         setTimeout(aturSemua, 60);
                         setTimeout(aturSemua, 350);
                     });
