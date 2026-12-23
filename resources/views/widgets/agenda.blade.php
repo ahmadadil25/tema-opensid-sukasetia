@@ -39,7 +39,11 @@
                              apa pun tidak menumpuk mendorong Berita/widget
                              sidebar. Tinggi persisnya dihitung skrip di
                              bawah dari 3 kartu pertama + intipan kartu
-                             berikutnya; isi sedikit tingginya menyesuaikan. --}}
+                             berikutnya. Tinggi wadahnya tetap sama untuk
+                             semua tab (keputusan Dil 23 Des 2026) agar isi
+                             di bawah Agenda tidak bergerak naik-turun saat
+                             tab berganti otomatis; tab berisi sedikit
+                             tidak menyusut. --}}
                         <div class="bungkus-gulir-agenda">
                         <div class="gulir-agenda" tabindex="0" aria-label="Daftar agenda {{ $kelompok['label'] }}, dapat digeser ke bawah">
                         <div class="agenda-list">
@@ -78,31 +82,58 @@
                 var bungkusDaftar = document.querySelectorAll('#agenda .bungkus-gulir-agenda');
                 if (!bungkusDaftar.length) return;
 
-                function aturSatu(bungkus) {
+                /* Tinggi wadah daftar tetap sama untuk semua tab
+                   (keputusan Dil 23 Des 2026): tab berganti otomatis
+                   tiap 5 detik, jadi tinggi yang beda antar tab membuat
+                   isi di bawah Agenda (Berita di mobile, widget sidebar
+                   di desktop) bergerak naik-turun terus. Targetnya
+                   tinggi tab tertinggi, dibatasi sekitar 3 kartu utuh +
+                   intipan kartu berikutnya; tab berisi banyak tetap
+                   gulir di dalam, tab berisi sedikit ruangnya sama
+                   tidak menyusut. Dihitung ulang saat lebar/teks
+                   berubah, sama antar tab pada keadaan yang sama. */
+                function ukurPane(pane) {
+                    var gulir = pane.querySelector('.gulir-agenda');
+                    var daftar = pane.querySelector('.agenda-list');
+                    var kartu = pane.querySelectorAll('.agenda-card');
+                    if (!gulir || !daftar || !kartu.length) return 0;
+                    /* Pane tab yang tidak aktif disembunyikan Bootstrap;
+                       ukur dengan menampilkannya sesaat tak terlihat
+                       selebar wadahnya, lalu kembalikan persis. */
+                    var tersembunyi = getComputedStyle(pane).display === 'none';
+                    var gayaLama = pane.getAttribute('style');
+                    if (tersembunyi) {
+                        var lebar = pane.parentNode ? pane.parentNode.clientWidth : 0;
+                        pane.style.display = 'block';
+                        pane.style.visibility = 'hidden';
+                        pane.style.position = 'absolute';
+                        pane.style.left = '-9999px';
+                        pane.style.top = '0';
+                        if (lebar) pane.style.width = lebar + 'px';
+                    }
+                    var celah = parseFloat(getComputedStyle(daftar).rowGap) || 0;
+                    var gayaGulir = getComputedStyle(gulir);
+                    var bantalan = (parseFloat(gayaGulir.paddingTop) || 0)
+                        + (parseFloat(gayaGulir.paddingBottom) || 0);
+                    var tinggiKartu = [];
+                    kartu.forEach(function (k) { tinggiKartu.push(k.offsetHeight); });
+                    var isi = tinggiKartu.reduce(function (a, b) { return a + b; }, 0)
+                        + celah * (tinggiKartu.length - 1) + bantalan;
+                    var batas = isi;
+                    if (tinggiKartu.length > 3) {
+                        batas = tinggiKartu[0] + tinggiKartu[1] + tinggiKartu[2]
+                            + celah * 2 + 36 + bantalan;
+                    }
+                    if (tersembunyi) {
+                        if (gayaLama === null) pane.removeAttribute('style');
+                        else pane.setAttribute('style', gayaLama);
+                    }
+                    return Math.min(isi, batas);
+                }
+
+                function perbaruiPetunjuk(bungkus) {
                     var gulir = bungkus.querySelector('.gulir-agenda');
                     if (!gulir) return;
-                    var kartu = gulir.querySelectorAll('.agenda-card');
-                    /* Batas sekitar 3 kartu utuh + intipan kartu
-                       berikutnya, dihitung dari ukuran nyata agar pas
-                       di mobile, sidebar desktop, dan teks diperbesar.
-                       Isi 3 ke bawah: tinggi menyesuaikan, tanpa gulir. */
-                    if (kartu.length > 3 && gulir.clientHeight > 0) {
-                        var awal = kartu[0].getBoundingClientRect().top;
-                        var akhir = kartu[2].getBoundingClientRect().bottom;
-                        /* Teks diperbesar memakai zoom pada body, jadi
-                           ukuran rect ikut membesar; bagi faktor zoom
-                           agar max-height CSS tidak ter-zoom dua kali. */
-                        var faktor = kartu[0].offsetHeight > 0
-                            ? kartu[0].getBoundingClientRect().height / kartu[0].offsetHeight
-                            : 1;
-                        if (!faktor || faktor < 0.5 || faktor > 2) faktor = 1;
-                        var batas = Math.round((akhir - awal) / faktor + 36) + 'px';
-                        if (gulir.style.maxHeight !== batas) {
-                            gulir.style.maxHeight = batas;
-                        }
-                    } else if (gulir.style.maxHeight) {
-                        gulir.style.maxHeight = '';
-                    }
                     var bisaGulir = gulir.scrollHeight > gulir.clientHeight + 8;
                     var diUjung = gulir.scrollTop + gulir.clientHeight >= gulir.scrollHeight - 8;
                     bungkus.classList.toggle('gulir-agenda-bisa', bisaGulir);
@@ -112,8 +143,29 @@
                     }
                 }
 
+                function aturSatu(bungkus) {
+                    perbaruiPetunjuk(bungkus);
+                }
+
+                var tinggiTetapAgenda = 0;
                 function aturSemua() {
-                    bungkusDaftar.forEach(aturSatu);
+                    var target = 0;
+                    document.querySelectorAll('#agenda .tab-pane').forEach(function (pane) {
+                        target = Math.max(target, ukurPane(pane));
+                    });
+                    if (target > 0) {
+                        target = Math.round(target);
+                        if (target !== tinggiTetapAgenda) {
+                            tinggiTetapAgenda = target;
+                            bungkusDaftar.forEach(function (bungkus) {
+                                var gulir = bungkus.querySelector('.gulir-agenda');
+                                if (!gulir) return;
+                                gulir.style.height = target + 'px';
+                                gulir.style.maxHeight = target + 'px';
+                            });
+                        }
+                    }
+                    bungkusDaftar.forEach(perbaruiPetunjuk);
                 }
 
 
@@ -275,7 +327,10 @@
                     if (!gulir) return;
                     gulir.addEventListener('scroll', function () { aturSatu(bungkus); }, { passive: true });
                     if (window.ResizeObserver) {
-                        new ResizeObserver(function () { aturSatu(bungkus); }).observe(gulir);
+                        /* Lebar wadah berubah (Agenda dipindah ke kolom
+                           kiri di mobile, jendela diubah): hitung ulang
+                           tinggi tetapnya, sama untuk semua tab. */
+                        new ResizeObserver(function () { aturSemua(); }).observe(gulir);
                     }
                 });
 
@@ -407,9 +462,17 @@
                     });
                 });
 
+                var timerUbahUkuran = null;
                 window.addEventListener('resize', function () {
                     aturSemua();
                     pindahIndikator(itemTabAktif(), true);
+                    /* Ukuran akhir sesudah jendela berhenti diubah /
+                       Agenda selesai dipindah antar kolom. */
+                    if (timerUbahUkuran) clearTimeout(timerUbahUkuran);
+                    timerUbahUkuran = setTimeout(function () {
+                        aturSemua();
+                        pindahIndikator(itemTabAktif(), true);
+                    }, 350);
                 });
                 /* Ukuran teks aksesibilitas berubah: hitung ulang batas. */
                 if (window.MutationObserver) {
@@ -421,6 +484,8 @@
                 }
                 aturSemua();
                 setTimeout(aturSemua, 400);
+                setTimeout(aturSemua, 1200);
+                window.addEventListener('load', aturSemua);
             })();
             </script>
         @else
