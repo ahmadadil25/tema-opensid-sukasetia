@@ -280,6 +280,67 @@
         })();
     </script>
     <script>
+        /* Bar navbar desktop mengikuti scroll (keputusan Dil 23 Des 2026):
+           sesudah scroll melewati header awal, elemen header yang sama
+           jadi bar ramping menempel (kelas bar-menempel, gaya di
+           desa-v8.css). Hanya >=992px; mobile tidak diubah. Halaman
+           dalam header-nya di dalam aliran, jadi ruang yang ditinggalkannya
+           diukur dulu dan diganti padding-top body agar isi tidak
+           melompat. Beranda header-nya absolute di atas hero, tidak
+           perlu kompensasi. */
+        (function () {
+            var kepala = document.querySelector('.bar-atas');
+            if (!kepala || !window.matchMedia) return;
+            var mq = window.matchMedia('(min-width: 992px)');
+            var menempel = false;
+            function ukurRuang() {
+                if (!document.body.classList.contains('tanpa-hero')) return;
+                var zoom = (parseInt(document.documentElement.getAttribute('data-akses-teks'), 10) || 100) / 100;
+                var tinggi = kepala.getBoundingClientRect().height / zoom;
+                var margin = parseFloat(window.getComputedStyle(kepala).marginTop) || 0;
+                document.body.style.setProperty('--ruang-header', (tinggi + margin) + 'px');
+            }
+            function atur() {
+                if (!mq.matches) {
+                    if (menempel) { menempel = false; document.body.classList.remove('bar-menempel'); }
+                    return;
+                }
+                var y = window.scrollY || window.pageYOffset || 0;
+                if (!menempel && y > 170) {
+                    ukurRuang();
+                    menempel = true;
+                    document.body.classList.add('bar-menempel');
+                } else if (menempel && y < 130) {
+                    menempel = false;
+                    document.body.classList.remove('bar-menempel');
+                }
+            }
+            var terjadwal = false;
+            function aturTerjadwal() {
+                if (terjadwal) return;
+                terjadwal = true;
+                requestAnimationFrame(function () { terjadwal = false; atur(); });
+            }
+            var ubahUkuran = null;
+            window.addEventListener('scroll', aturTerjadwal, { passive: true });
+            window.addEventListener('resize', function () {
+                aturTerjadwal();
+                /* Lebar berubah saat menempel: ruang header awal bisa
+                   berubah (menu baris kedua). Ukur ulang dengan melepas
+                   kelas sesaat dalam tugas yang sama, tanpa kedip. */
+                clearTimeout(ubahUkuran);
+                ubahUkuran = setTimeout(function () {
+                    if (!menempel || !mq.matches) return;
+                    document.body.classList.remove('bar-menempel');
+                    ukurRuang();
+                    document.body.classList.add('bar-menempel');
+                }, 150);
+            });
+            if (mq.addEventListener) mq.addEventListener('change', aturTerjadwal);
+            atur();
+        })();
+    </script>
+    <script>
         (function () {
             if (location.protocol !== 'https:') return;
             document.querySelectorAll('a[href^="http://' + location.host + '"]').forEach(function (a) {

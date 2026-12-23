@@ -981,3 +981,137 @@ body .bungkus-gulir-agenda.gulir-agenda-bisa:not(.gulir-agenda-digeser):not(.gul
   body .petunjuk-gulir-agenda i{animation:none}
   body .gulir-agenda{scroll-behavior:auto}
 }
+
+/* ==========================================================================
+   Bar navbar desktop mengikuti scroll (keputusan Dil 23 Des 2026):
+   sesudah scroll melewati header awal, elemen header yang sama berubah
+   jadi bar ramping menempel di atas layar (logo kecil + nama desa, pil
+   menu + submenu, pencarian, tombol tema, Layanan Mandiri). Header
+   besar keadaan awal tetap: beranda kaca di atas hero, halaman dalam
+   kartu hijau. Hanya desktop >=992px; mobile tidak berubah sama sekali
+   (navbar HP sudah menempel dan menyusut). Kelas bar-menempel di body
+   dipasang skrip template.blade.php; halaman dalam diberi padding-top
+   sebesar ruang header awal (--ruang-header diukur skrip) agar isi
+   tidak melompat saat header jadi fixed. Lebar 992-1199px dan teks
+   aksesibilitas 115/130% menu tetap turun baris kedua seperti header
+   awalnya, jadi barnya lebih tinggi di keadaan itu.
+   ========================================================================== */
+@media (min-width:992px){
+  html{scroll-padding-top:84px}
+  body.tanpa-hero.bar-menempel{padding-top:var(--ruang-header,100px)}
+  body.bar-menempel .bar-atas{
+    position:fixed!important;top:0;left:0;right:0;width:100%;max-width:none;
+    margin:0;border:0!important;border-bottom:1px solid var(--color-border)!important;
+    border-radius:0;z-index:1000;overflow:visible;
+    box-shadow:0 12px 32px -18px rgba(4,32,24,.35)!important;
+    backdrop-filter:blur(16px) saturate(1.4);
+    -webkit-backdrop-filter:blur(16px) saturate(1.4);
+    animation:bar-menempel-turun .28s ease}
+  html[data-tema="terang"] body.bar-menempel .bar-atas{background:rgba(255,255,255,.93)!important}
+  html[data-tema="gelap"] body.bar-menempel .bar-atas{background:rgba(21,29,25,.93)!important}
+  body.bar-menempel .bar-atas .bar-dalam{
+    min-height:68px;padding:0 24px!important;gap:18px;align-items:center}
+  body.bar-menempel .bar-atas .brand-link{flex:none;color:var(--color-text)!important}
+  body.bar-menempel .bar-atas .brand-link img{width:34px;height:37px}
+  body.bar-menempel .bar-atas .brand-nama{
+    font-size:14px!important;font-weight:800;letter-spacing:.03em;
+    color:var(--color-text)!important;max-width:none;white-space:nowrap}
+  body.bar-menempel .bar-atas .brand-sub{display:none!important}
+  body.bar-menempel .bar-atas .bar-menu{flex:1;display:flex;justify-content:center}
+  body.bar-menempel .bar-atas .navbar-default{
+    float:none;margin:0;min-height:0;padding:4px;border-radius:999px!important;
+    border:1px solid var(--color-border)!important;box-shadow:none!important;
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  html[data-tema="terang"] body.bar-menempel .bar-atas .navbar-default{background:rgba(15,60,45,.05)!important}
+  html[data-tema="gelap"] body.bar-menempel .bar-atas .navbar-default{background:rgba(255,255,255,.07)!important}
+  body.bar-menempel .bar-atas .navbar-default .navbar-nav>li>a{
+    margin:0!important;padding:8px 13px!important;border-radius:10px!important;
+    font-size:14px!important;font-weight:500;color:var(--color-text)!important;
+    background:transparent!important;border:1px solid transparent!important;white-space:nowrap}
+  body.bar-menempel .bar-atas .navbar-default .navbar-nav>li>a:hover,
+  body.bar-menempel .bar-atas .navbar-default .navbar-nav>li.active>a,
+  body.bar-menempel .bar-atas .navbar-default .navbar-nav>li.open>a{
+    background:var(--color-accent-soft)!important;
+    color:var(--v7-teks-hijau)!important;font-weight:600}
+  body.bar-menempel .bar-atas .dropdown:focus-within>.dropdown-menu{
+    display:block;visibility:visible;opacity:1;transition-delay:0s}
+  body.bar-menempel .bar-atas .dropdown-menu{top:calc(100% + 10px)}
+  body.bar-menempel .bar-atas .bar-alat{display:flex;align-items:center;gap:10px;flex:none}
+  body.bar-menempel .bar-atas .cari-form{
+    position:relative;width:38px!important;min-width:38px!important;max-width:38px!important;
+    height:38px!important;padding:0!important;overflow:hidden;border-radius:999px;
+    border:1px solid var(--color-border)!important;
+    background:var(--color-surface)!important;
+    backdrop-filter:none;-webkit-backdrop-filter:none;transition:width .25s}
+  body.bar-menempel .bar-atas .cari-form i{
+    position:absolute;left:0;top:0;width:38px;height:38px;display:grid;
+    place-items:center;color:var(--color-text);pointer-events:none;z-index:1}
+  body.bar-menempel .bar-atas .cari-form .form-control{
+    position:absolute;inset:0;width:100%;height:100%;min-width:0;
+    padding:0 14px 0 42px!important;border:0!important;background:transparent!important;
+    color:var(--color-text)!important;opacity:0;cursor:pointer;box-shadow:none!important}
+  body.bar-menempel .bar-atas .cari-form:focus-within .form-control{opacity:1;cursor:text}
+  body.bar-menempel .bar-atas .tombol-tema{
+    display:inline-flex;align-items:center;gap:8px;width:auto!important;min-width:68px;
+    height:38px!important;padding:0 10px 0 12px!important;border-radius:999px!important;
+    border:1px solid var(--color-border)!important;
+    background:var(--color-surface)!important;color:var(--color-text)!important;
+    backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none!important}
+  body.bar-menempel .bar-atas .btn-aksen{
+    height:38px;padding:0 16px!important;font-size:13.5px!important;white-space:nowrap}
+}
+/* Pencarian dari bar menempel 992-1535px: panel turun di bawah bar
+   kanan seperti header awal, brand dan menu tidak bergeser */
+@media (min-width:992px) and (max-width:1535px){
+  body.bar-menempel .bar-atas .bar-alat{position:relative}
+  body.bar-menempel .bar-atas .cari-form:focus-within{
+    position:absolute!important;right:0;top:calc(100% + 24px);z-index:90;
+    width:320px!important;min-width:320px!important;max-width:320px!important;
+    height:48px!important;background:rgba(255,255,255,.98)!important;
+    border:1px solid rgba(15,60,45,.14)!important;
+    box-shadow:0 24px 48px -18px rgba(4,32,24,.45)!important;
+    animation:panel-cari-turun .22s ease}
+  body.bar-menempel .bar-atas .cari-form:focus-within i{width:48px;height:48px;color:#17332a}
+  body.bar-menempel .bar-atas .cari-form:focus-within .form-control{
+    padding:0 16px 0 52px!important;color:#10261d!important}
+}
+/* Layar sangat lebar: kolom cari melebar di tempat seperti header awal */
+@media (min-width:1536px){
+  body.bar-menempel .bar-atas .cari-form:focus-within{
+    width:220px!important;max-width:220px!important}
+}
+/* Desktop sempit: menu baris kedua di tengah, bar lebih tinggi */
+@media (min-width:992px) and (max-width:1199px){
+  html{scroll-padding-top:120px}
+  body.bar-menempel .bar-atas .bar-dalam{
+    min-height:0;padding:8px 20px!important;row-gap:6px!important}
+}
+@media (min-width:992px) and (max-width:1500px){
+  html[data-akses-teks="115"] body.bar-menempel .bar-atas .bar-dalam,
+  html[data-akses-teks="130"] body.bar-menempel .bar-atas .bar-dalam{
+    min-height:0;padding:8px 20px!important;row-gap:6px!important}
+}
+@media (min-width:992px){
+  html[data-akses-teks="115"]{scroll-padding-top:132px}
+  html[data-akses-teks="130"]{scroll-padding-top:150px}
+  /* Kontras tinggi: latar pekat, garis tegas, tanpa kaca */
+  html.akses-kontras body.bar-menempel .bar-atas{
+    background:var(--color-surface)!important;
+    border-bottom:2px solid var(--color-border)!important;
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  html.akses-kontras body.bar-menempel .bar-atas .navbar-default{
+    background:transparent!important;border:2px solid var(--color-border)!important}
+  html.akses-kontras body.bar-menempel .bar-atas .navbar-default .navbar-nav>li>a{
+    color:var(--color-text)!important}
+  html.akses-kontras body.bar-menempel .bar-atas .navbar-default .navbar-nav>li>a:hover,
+  html.akses-kontras body.bar-menempel .bar-atas .navbar-default .navbar-nav>li.active>a,
+  html.akses-kontras body.bar-menempel .bar-atas .navbar-default .navbar-nav>li.open>a{
+    background:var(--color-accent-soft)!important;color:var(--color-accent)!important}
+  html.akses-kontras body.bar-menempel .bar-atas .cari-form,
+  html.akses-kontras body.bar-menempel .bar-atas .tombol-tema{
+    border:2px solid var(--color-border)!important}
+}
+@keyframes bar-menempel-turun{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){
+  body.bar-menempel .bar-atas{animation:none}
+}
