@@ -134,14 +134,21 @@
                     <p class="subjudul-bagian">Informasi resmi, program desa, dan dokumentasi kegiatan masyarakat Sukasetia.</p>
                 @endif
             </div>
-            @if (!empty($menu_kiri) && !$beranda)
+            @php
+                // Tab "Semua" (mengarah ke Arsip) dan "Berita Desa" dihapus
+                // atas keputusan Dil 23 Des 2026, permanen di repo tema agar
+                // tidak hilang tertimpa push berikutnya. Kategori lain bila
+                // nanti ditambah admin tetap tampil sebagai tab di sini;
+                // bila tidak ada kategori lain, wadah tab tidak dirender
+                // sama sekali (tidak menyisakan kotak kosong). Menu utama,
+                // footer, dan bar bawah "Berita Desa" tidak ikut dihapus.
+                $tab_kategori = collect($menu_kiri ?? [])
+                    ->reject(fn ($kat) => ($kat['slug'] ?? '') === 'berita-desa')
+                    ->take(4);
+            @endphp
+            @if (!$beranda && $tab_kategori->isNotEmpty())
                 <div class="tab-kategori">
-                    {{-- Semua = arsip semua artikel OpenSID, bukan beranda
-                         (laporan Ahmad 21 Des 2026: diketuk malah ke beranda).
-                         Rute daftar semua artikel khusus tidak ada: /artikel
-                         404, kategori/semua kosong; /arsip yang benar. --}}
-                    <a href="{{ site_url('arsip') }}">Semua</a>
-                    @foreach (collect($menu_kiri)->take(4) as $kat)
+                    @foreach ($tab_kategori as $kat)
                         <a href="{{ ci_route('artikel/kategori/' . $kat['slug']) }}" class="{{ (!empty($judul_kategori) && $title == $kat['kategori']) ? 'aktif' : '' }}">{{ $kat['kategori'] }}</a>
                     @endforeach
                 </div>
