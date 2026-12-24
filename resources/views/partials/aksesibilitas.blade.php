@@ -11,6 +11,13 @@
         </header>
         <div class="akses-isi">
             <p class="akses-sapa">Atur tampilan agar lebih nyaman dibaca. Pilihan tersimpan di perangkat ini.</p>
+            <div class="akses-grup" role="group" aria-labelledby="akses-label-tema">
+                <span class="akses-label" id="akses-label-tema">Tema tampilan</span>
+                <div class="akses-segmen akses-segmen-tema">
+                    <button type="button" class="akses-pilihan" data-akses-tema="terang" aria-pressed="true"><i class="fa fa-sun-o" aria-hidden="true"></i> Terang</button>
+                    <button type="button" class="akses-pilihan" data-akses-tema="gelap" aria-pressed="false"><i class="fa fa-moon-o" aria-hidden="true"></i> Gelap</button>
+                </div>
+            </div>
             <div class="akses-grup" role="group" aria-labelledby="akses-label-teks">
                 <span class="akses-label" id="akses-label-teks">Ukuran teks</span>
                 <div class="akses-segmen">
@@ -63,6 +70,22 @@
             if ([100, 115, 130].indexOf(tersimpan.teks) >= 0) keadaan.teks = tersimpan.teks;
             ['kontras', 'animasi', 'tautan', 'lega'].forEach(function (k) { keadaan[k] = tersimpan[k] === true; });
         } catch (e) {}
+        /* Tema terang/gelap memakai mekanisme yang sama dengan saklar
+           tema di header/panel menu: atribut data-tema di <html> dan
+           kunci localStorage 'tema-sukasetia' (dibaca lebih dulu di
+           commons/meta.blade.php, jadi tidak berkedip saat muat).
+           Pilihan di panel ini dan saklar lain disinkronkan dua arah;
+           tema bukan fitur aksesibilitas khusus, jadi tidak dihitung
+           di lencana angka dan tidak diubah Atur ulang. */
+        function sinkronTema() {
+            var tema = document.documentElement.getAttribute('data-tema') === 'gelap' ? 'gelap' : 'terang';
+            kotak.querySelectorAll('[data-akses-tema]').forEach(function (tombol) {
+                tombol.setAttribute('aria-pressed', tombol.getAttribute('data-akses-tema') === tema ? 'true' : 'false');
+            });
+            document.querySelectorAll('.tombol-tema').forEach(function (tombol) {
+                tombol.setAttribute('aria-pressed', tema === 'gelap' ? 'true' : 'false');
+            });
+        }
         function terapkan(simpan) {
             var root = document.documentElement;
             var animasiSebelum = root.classList.contains('akses-animasi');
@@ -142,6 +165,27 @@
                 terapkan(true);
             });
         });
+        kotak.querySelectorAll('[data-akses-tema]').forEach(function (tombol) {
+            tombol.addEventListener('click', function () {
+                var tema = tombol.getAttribute('data-akses-tema');
+                document.documentElement.setAttribute('data-tema', tema);
+                try { localStorage.setItem('tema-sukasetia', tema); } catch (e) {}
+                sinkronTema();
+            });
+        });
+        /* Saklar tema lain mengubah data-tema: panel ikut menyesuaikan. */
+        if (window.MutationObserver) {
+            new MutationObserver(sinkronTema).observe(document.documentElement, {
+                attributes: true, attributeFilter: ['data-tema']
+            });
+        }
+        /* Tab lain mengganti tema: terapkan juga di tab ini. */
+        window.addEventListener('storage', function (e) {
+            if (e.key === 'tema-sukasetia' && (e.newValue === 'terang' || e.newValue === 'gelap')) {
+                document.documentElement.setAttribute('data-tema', e.newValue);
+                sinkronTema();
+            }
+        });
         document.getElementById('akses-atur-ulang').addEventListener('click', function () {
             keadaan = { teks: bawaan.teks, kontras: false, animasi: false, tautan: false, lega: false };
             terapkan(true);
@@ -160,5 +204,6 @@
             }
         });
         terapkan(false);
+        sinkronTema();
     })();
 </script>

@@ -392,6 +392,8 @@ html[data-tema="gelap"] .akses-kepala{border-bottom-color:rgba(255,255,255,.14)}
 .akses-grup{margin:0 0 10px}
 .akses-label{display:block;font-weight:800;font-size:15px;margin:0 0 8px}
 .akses-segmen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.akses-segmen-tema{grid-template-columns:repeat(2,1fr)}
+.akses-segmen-tema .akses-pilihan i{margin-right:6px}
 .akses-pilihan{min-height:48px;border:2px solid rgba(0,0,0,.22);border-radius:12px;background:transparent;color:inherit;font-size:15px;font-weight:700;cursor:pointer}
 html[data-tema="gelap"] .akses-pilihan{border-color:rgba(255,255,255,.30)}
 .akses-pilihan[aria-pressed="true"]{background:#0b5c43;border-color:#0b5c43;color:#fff}
