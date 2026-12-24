@@ -50,7 +50,7 @@
             perbarui(); setInterval(perbarui, 1000);
         })
         .catch(function () { document.getElementById('nama-berikutnya').textContent = 'Jadwal sholat belum dapat dimuat'; });
-    function ikonCuaca(kondisi) { if (/petir/i.test(kondisi)) return 'fa-bolt'; if (/hujan/i.test(kondisi)) return 'fa-tint'; if (/cerah/i.test(kondisi)) return 'fa-sun-o'; return 'fa-cloud'; }
+    function ikonCuaca(kondisi) { if (/petir/i.test(kondisi)) return 'fa-bolt'; if (/hujan/i.test(kondisi)) return 'fa-umbrella'; if (/cerah/i.test(kondisi)) return 'fa-sun-o'; return 'fa-cloud'; }
     /* Ikon kondisi resmi BMKG dari field image slot yang sedang
        ditampilkan (varian siang/malam dipilihkan BMKG). Alamatnya
        dipakai langsung, tidak disalin ke aset tema; nama berkas bisa
@@ -62,7 +62,7 @@
         var cadangan = document.getElementById('ikon-cuaca');
         if (!img || !url || !/^https:\/\/api-apps\.bmkg\.go\.id\//.test(url)) {
             if (img) img.hidden = true;
-            if (cadangan) cadangan.hidden = false;
+            if (cadangan) { cadangan.hidden = false; cadangan.style.visibility = ''; }
             return;
         }
         var alamat = encodeURI(url);
@@ -70,8 +70,11 @@
         img.title = 'Cuaca ' + kondisi + ' · ikon resmi BMKG';
         if (img.dataset.alamat === alamat && !img.hidden) return;
         img.dataset.alamat = alamat;
-        img.onload = function () { img.hidden = false; if (cadangan) cadangan.hidden = true; };
-        img.onerror = function () { img.hidden = true; img.removeAttribute('src'); delete img.dataset.alamat; if (cadangan) cadangan.hidden = false; };
+        /* Cadangan bawaan tema ditahan (ruangnya tetap) selama ikon
+           BMKG dimuat, agar tidak berkedip; baru tampil bila gagal. */
+        if (cadangan) { cadangan.hidden = false; cadangan.style.visibility = 'hidden'; }
+        img.onload = function () { img.hidden = false; if (cadangan) { cadangan.hidden = true; cadangan.style.visibility = ''; } };
+        img.onerror = function () { img.hidden = true; img.removeAttribute('src'); delete img.dataset.alamat; if (cadangan) { cadangan.hidden = false; cadangan.style.visibility = ''; } };
         img.src = alamat;
     }
     var cuacaKartuTerakhir = 0;
@@ -120,8 +123,9 @@
                 ikon.alt = 'Ikon cuaca ' + slot.weather_desc + ' dari BMKG';
                 ikon.title = 'Cuaca ' + slot.weather_desc + ' · ikon resmi BMKG';
                 if (slot.image && /^https:\/\/api-apps\.bmkg\.go\.id\//.test(slot.image)) {
-                    ikon.onload = function () { ikon.hidden = false; cadangan.hidden = true; };
-                    ikon.onerror = function () { ikon.hidden = true; ikon.removeAttribute('src'); cadangan.hidden = false; };
+                    cadangan.style.visibility = 'hidden';
+                    ikon.onload = function () { ikon.hidden = false; cadangan.hidden = true; cadangan.style.visibility = ''; };
+                    ikon.onerror = function () { ikon.hidden = true; ikon.removeAttribute('src'); cadangan.hidden = false; cadangan.style.visibility = ''; };
                     ikon.src = encodeURI(slot.image);
                 }
                 var suhu = document.createElement('strong'); suhu.textContent = slot.t + '°';
