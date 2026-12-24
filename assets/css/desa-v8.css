@@ -1151,3 +1151,12 @@ body .bungkus-gulir-agenda.gulir-agenda-bisa:not(.gulir-agenda-digeser):not(.gul
 @media (prefers-reduced-motion:reduce){
   .rotasi-ikon-bmkg{transition:none}
 }
+
+@media (max-width:767px){
+  /* Teks 130% (zoom body 1,3): ikon kartu dikecilkan agar tulisan
+     kondisi (mis. Hujan Sedang) tidak terpotong chip lembap/angin. */
+  html[data-akses-teks="130"] .cuaca-utama img.ikon-bmkg-cuaca{width:36px;height:36px}
+  html[data-akses-teks="130"] .cuaca-utama #kondisi-cuaca{line-height:1.25}
+  html[data-akses-teks="130"] .cuaca-utama{flex-wrap:wrap}
+  html[data-akses-teks="130"] .chip-cuaca{flex-direction:row;margin-left:0}
+}
