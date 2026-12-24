@@ -54,8 +54,13 @@
         }
         function tampilkan(i, animasi) {
             indeks = ((i % slide.length) + slide.length) % slide.length;
+            var tujuan = indeks;
             var s = slide[indeks];
             function pasang() {
+                /* Slide jam selalu dihitung ulang tepat sebelum tampil,
+                   bukan memakai data tersimpan dari pembaruan terakhir,
+                   agar menitnya tidak pernah basi. */
+                if (tujuan === 0) { slide[0] = slideJam(); s = slide[0]; }
                 ikon.className = 'fa ' + s.ikon + ' rotasi-ikon';
                 atas.textContent = s.atas;
                 bawah.textContent = s.bawah;
@@ -68,9 +73,27 @@
                 pasang();
             }
         }
+        var tanggalTerakhir = null;
         function segarkanJam() {
             slide[0] = slideJam();
+            /* Lewat tengah malam tanggal ikut berganti dan jadwal
+               sholat hari baru dimuat ulang. */
+            var kini = sekarangJakarta();
+            var tanggal = kini.getFullYear() + '-' + dua(kini.getMonth() + 1) + '-' + dua(kini.getDate());
+            if (tanggalTerakhir && tanggalTerakhir !== tanggal && mulai) muatSholat();
+            tanggalTerakhir = tanggal;
             if (indeks === 0) tampilkan(0, false);
+        }
+        var timerJam = null;
+        function jadwalkanJam() {
+            if (timerJam) clearTimeout(timerJam);
+            /* Selaraskan ke pergantian menit berikutnya (detik/milidetik
+               sama di semua zona, WIB tanpa DST), bukan interval tetap
+               dari muat halaman yang membuat menit terlambat sampai
+               belasan detik. Bantalan kecil agar sudah masuk menit baru. */
+            var kini = new Date();
+            var sisa = 60000 - (kini.getSeconds() * 1000 + kini.getMilliseconds()) + 50;
+            timerJam = setTimeout(function () { segarkanJam(); jadwalkanJam(); }, sisa);
         }
         /* Sholat berikutnya: hitungan dan koordinat sama dengan kartu
            beranda (Aladhan metode 20 = Kemenag, Ashar Syafi'i). */
@@ -167,7 +190,7 @@
             segarkanJam();
             muatSholat();
             muatCuaca();
-            setInterval(segarkanJam, 20000);
+            jadwalkanJam();
             mulaiRotasi();
         }
         var timerRotasi = null;
@@ -183,6 +206,12 @@
             /* Ketukan mengulang hitungan 5 detik agar info yang baru
                dipilih tidak langsung berganti lagi. */
             if (mulai) mulaiRotasi();
+        });
+        /* Tab kembali terlihat sesudah lama di latar: jam langsung
+           disegarkan dan jadwal menit diselaraskan ulang, tidak
+           menunggu timer yang diperlambat browser. */
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden && mulai) { segarkanJam(); jadwalkanJam(); }
         });
         /* Sakelar Kurangi animasi dinyalakan: kembali diam di tanggal+jam. */
         document.addEventListener('akses-animasi', function () { tampilkan(0, false); });
