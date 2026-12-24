@@ -263,9 +263,9 @@
             });
         document.getElementById('ringkasan-cuaca').textContent = ringkasan.join(' · ');
         document.getElementById('diperbarui-cuaca').textContent =
-            (prakiraan ? 'Prakiraan mulai ' : 'Per 3 jam · slot ') +
-            pertama.local_datetime.slice(11, 16).replace(':', '.') +
-            ' · diperbarui ' + new Date(waktuAmbil || Date.now())
+            (prakiraan
+                ? 'Prakiraan mulai ' + pertama.local_datetime.slice(11, 16).replace(':', '.') + ' · diperbarui '
+                : 'Diperbarui ') + new Date(waktuAmbil || Date.now())
                 .toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' })
                 .replace(':', '.') + ' WIB';
     }
