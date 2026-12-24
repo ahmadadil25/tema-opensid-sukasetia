@@ -34,10 +34,24 @@
         if (!salinanPertama) salinanPertama = salinan;
         daftar.appendChild(salinan);
     });
-    if (window.__aksesKurangiAnimasi || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var gerakMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
     var berhenti = false, terlihat = true, sentuhSampai = 0, terakhir = null;
-    var aksesBerhenti = false;
-    document.addEventListener('akses-animasi', function () { aksesBerhenti = true; });
+    var aksesBerhenti = !!window.__aksesKurangiAnimasi || gerakMedia.matches;
+    /* Sakelar Kurangi animasi dua arah: dinyalakan berhenti, dimatikan
+       berjalan lagi tanpa muat ulang. prefers-reduced-motion sistem
+       tetap menang selama menyala. */
+    document.addEventListener('akses-animasi', function (e) {
+        aksesBerhenti = !!(e.detail && e.detail.aktif) || gerakMedia.matches;
+        terakhir = null;
+        posisi = daftar.scrollLeft;
+    });
+    if (gerakMedia.addEventListener) {
+        gerakMedia.addEventListener('change', function () {
+            aksesBerhenti = !!window.__aksesKurangiAnimasi || gerakMedia.matches;
+            terakhir = null;
+            posisi = daftar.scrollLeft;
+        });
+    }
     /* Akumulator pecahan: tambahan <1px per frame hilang bila langsung
        ditambahkan ke scrollLeft yang dibulatkan browser. */
     var posisi = daftar.scrollLeft;
