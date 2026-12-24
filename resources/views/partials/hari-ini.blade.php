@@ -8,7 +8,7 @@
         </article>
         <article class="kartu-cuaca">
             <div class="kartu-atas"><div><h3><i class="fa fa-cloud"></i> Cuaca Sukasetia</h3><p class="lokasi-cuaca">Desa Sukasetia, Kec. Cisayong</p></div><span class="lencana-bmkg">BMKG</span></div>
-            <div class="cuaca-utama"><i id="ikon-cuaca" class="fa fa-cloud"></i><strong id="suhu-cuaca">--°</strong><span id="kondisi-cuaca">Memuat cuaca…</span><div class="chip-cuaca"><span id="lembap-cuaca"></span><span id="angin-cuaca"></span></div></div>
+            <div class="cuaca-utama"><i id="ikon-cuaca" class="fa fa-cloud"></i><strong id="suhu-cuaca">--°</strong><span id="kondisi-cuaca">Memuat cuaca…</span><div class="chip-cuaca"><span id="chip-lembap" role="img" aria-label="Kelembapan udara" title="Kelembapan udara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 3-6.8 6-11z"/></svg><span id="lembap-cuaca"></span></span><span id="chip-angin" role="img" aria-label="Kecepatan angin" title="Kecepatan angin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.59 4.59A2 2 0 1 1 11 8H2"/><path d="M12.59 19.41A2 2 0 1 0 14 16H2"/><path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"/></svg><span id="angin-cuaca"></span></span></div></div>
             <div class="strip-cuaca" id="strip-cuaca"></div>
             <p class="ringkasan-cuaca" id="ringkasan-cuaca"></p>
             <p class="catatan-kartu"><span id="diperbarui-cuaca"></span> · Sumber: <a href="https://www.bmkg.go.id/" target="_blank" rel="noopener noreferrer">BMKG</a></p>
@@ -71,8 +71,14 @@
             document.getElementById('suhu-cuaca').textContent = pertama.t + '°';
             document.getElementById('kondisi-cuaca').textContent = pertama.weather_desc;
             document.getElementById('ikon-cuaca').className = 'fa ' + ikonCuaca(pertama.weather_desc);
-            document.getElementById('lembap-cuaca').textContent = 'Lembap ' + pertama.hu + '%';
-            document.getElementById('angin-cuaca').textContent = 'Angin ' + String(pertama.ws).replace('.', ',') + ' km/j';
+            document.getElementById('lembap-cuaca').textContent = pertama.hu + '%';
+            document.getElementById('angin-cuaca').textContent = String(pertama.ws).replace('.', ',') + ' km/j';
+            var chipLembap = document.getElementById('chip-lembap'), chipAngin = document.getElementById('chip-angin');
+            chipLembap.setAttribute('aria-label', 'Kelembapan udara ' + pertama.hu + ' persen');
+            chipLembap.title = 'Kelembapan udara ' + pertama.hu + '%';
+            chipAngin.setAttribute('aria-label', 'Kecepatan angin ' + String(pertama.ws).replace('.', ',') + ' km per jam');
+            chipAngin.title = 'Kecepatan angin ' + String(pertama.ws).replace('.', ',') + ' km/jam';
+            chipLembap.hidden = false; chipAngin.hidden = false;
             var strip = document.getElementById('strip-cuaca'); strip.textContent = '';
             tampil.forEach(function (slot, i) {
                 var item = document.createElement('div'); item.className = 'item-cuaca';

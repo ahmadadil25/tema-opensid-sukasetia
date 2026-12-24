@@ -1125,3 +1125,10 @@ body .bungkus-gulir-agenda.gulir-agenda-bisa:not(.gulir-agenda-digeser):not(.gul
 @media (prefers-reduced-motion:reduce){
   body.bar-menempel .bar-atas{animation:none}
 }
+
+/* Chip lembap/angin kartu cuaca: ikon SVG + nilai, label teks
+   diganti ikon (makna di title/aria-label chip). */
+.chip-cuaca>span{display:inline-flex;align-items:center;gap:5px}
+.chip-cuaca>span[hidden]{display:none!important}
+.chip-cuaca>span>span{background:none!important;padding:0!important;font-size:inherit}
+.chip-cuaca svg{width:14px;height:14px;flex:none;color:var(--color-accent,#15803d)}
