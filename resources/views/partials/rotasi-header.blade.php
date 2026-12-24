@@ -75,7 +75,13 @@
                 ikon.className = 'fa ' + s.ikon + ' rotasi-ikon';
                 /* Slide cuaca memakai ikon resmi BMKG bila sudah
                    termuat; selain itu ikon Font Awesome lama. */
-                if (s.jenis === 'cuaca' && s.gambarSiap && ikonBmkg) {
+                if (s.jenis === 'cuaca' && s.gambar && !s.gambarSiap && !s.gambarGagal) {
+                    /* Ikon BMKG masih dimuat: cadangan bawaan tema
+                       ditahan agar tidak berkedip, ruangnya tetap. */
+                    if (ikonBmkg) ikonBmkg.hidden = true;
+                    ikon.hidden = false;
+                    ikon.style.visibility = 'hidden';
+                } else if (s.jenis === 'cuaca' && s.gambarSiap && ikonBmkg) {
                     if (ikonBmkg.dataset.alamat !== s.gambar) {
                         ikonBmkg.dataset.alamat = s.gambar;
                         ikonBmkg.src = s.gambar;
@@ -84,9 +90,11 @@
                     ikonBmkg.title = 'Cuaca ' + s.kondisi + ' · ikon resmi BMKG';
                     ikonBmkg.hidden = false;
                     ikon.hidden = true;
+                    ikon.style.visibility = '';
                 } else {
                     if (ikonBmkg) ikonBmkg.hidden = true;
                     ikon.hidden = false;
+                    ikon.style.visibility = '';
                 }
                 atas.textContent = s.atas;
                 bawah.textContent = s.bawah;
@@ -171,7 +179,7 @@
         /* Cuaca: BMKG adm4 sama dengan kartu beranda, cache 30 menit. */
         function ikonCuaca(kondisi) {
             if (/petir/i.test(kondisi)) return 'fa-bolt';
-            if (/hujan/i.test(kondisi)) return 'fa-tint';
+            if (/hujan/i.test(kondisi)) return 'fa-umbrella';
             if (/cerah/i.test(kondisi)) return 'fa-sun-o';
             return 'fa-cloud';
         }
@@ -197,14 +205,18 @@
             if (!url || !/^https:\/\/api-apps\.bmkg\.go\.id\//.test(url)) return null;
             var alamat = encodeURI(url);
             if (!(alamat in gambarBmkgSiap)) {
-                gambarBmkgSiap[alamat] = false;
+                gambarBmkgSiap[alamat] = 'muat';
                 var muat = new Image();
                 muat.onload = function () {
                     gambarBmkgSiap[alamat] = true;
-                    slide.forEach(function (item) { if (item.jenis === 'cuaca' && item.gambar === alamat) item.gambarSiap = true; });
+                    slide.forEach(function (item) { if (item.jenis === 'cuaca' && item.gambar === alamat) { item.gambarSiap = true; item.gambarGagal = false; } });
                     if (slide[indeks] && slide[indeks].jenis === 'cuaca') tampilkan(indeks, false);
                 };
-                muat.onerror = function () { gambarBmkgSiap[alamat] = false; };
+                muat.onerror = function () {
+                    gambarBmkgSiap[alamat] = false;
+                    slide.forEach(function (item) { if (item.jenis === 'cuaca' && item.gambar === alamat) { item.gambarSiap = false; item.gambarGagal = true; } });
+                    if (slide[indeks] && slide[indeks].jenis === 'cuaca') tampilkan(indeks, false);
+                };
                 muat.src = alamat;
             }
             return alamat;
@@ -212,7 +224,7 @@
         function pakaiCuaca(suhu, kondisi, gambar) {
             if (suhu === null || suhu === undefined || !kondisi) return;
             var alamat = siapkanGambarBmkg(gambar);
-            var s = { jenis: 'cuaca', ikon: ikonCuaca(kondisi), kondisi: kondisi, gambar: alamat, gambarSiap: !!(alamat && gambarBmkgSiap[alamat]), atas: 'Cuaca Sukasetia', bawah: suhu + '° ' + kondisiSingkat(kondisi) };
+            var s = { jenis: 'cuaca', ikon: ikonCuaca(kondisi), kondisi: kondisi, gambar: alamat, gambarSiap: !!(alamat && gambarBmkgSiap[alamat] === true), gambarGagal: !!(alamat && gambarBmkgSiap[alamat] === false), atas: 'Cuaca Sukasetia', bawah: suhu + '° ' + kondisiSingkat(kondisi) };
             var ada = -1;
             slide.forEach(function (item, i) { if (item.atas === 'Cuaca Sukasetia') ada = i; });
             if (ada >= 0) slide[ada] = s; else slide.push(s);
