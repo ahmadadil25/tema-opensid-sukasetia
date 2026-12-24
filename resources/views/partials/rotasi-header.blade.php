@@ -205,7 +205,7 @@
            untuk slide cuaca, versi diam saat Kurangi animasi.
            Dimuat di latar dulu; slide baru memakainya sesudah
            termuat, gagal muat tetap ikon Font Awesome lama. */
-        var basisMeteocons = '{{ theme_asset('images/meteocons/clear-day.svg') }}'.replace('clear-day.svg', '');
+        var basisMeteocons = '{{ theme_asset('images/meteocons/clear-day.svg') }}'.replace(/clear-day\.svg.*$/, '');
         function namaMeteocons(kondisi, malam) {
             var k = String(kondisi || '').toLowerCase();
             var akhiran = malam ? '-night' : '-day';
