@@ -19,7 +19,7 @@
     aria-label="Info tanggal, jadwal sholat, dan cuaca. Ketuk untuk info berikutnya"
     title="Ketuk untuk info berikutnya">
     <i class="fa fa-calendar-o rotasi-ikon" id="rotasi-ikon" aria-hidden="true"></i>
-    <img class="rotasi-ikon-bmkg" id="rotasi-ikon-bmkg" alt="" hidden>
+    <img class="rotasi-ikon-cuaca" id="rotasi-ikon-cuaca" alt="" hidden>
     <span class="rotasi-isi" aria-hidden="true">
         <span class="rotasi-atas" id="rotasi-atas">{{ $rotasi_tanggal }}</span>
         <span class="rotasi-bawah" id="rotasi-bawah">{{ $rotasi_jam }}</span>
@@ -30,7 +30,7 @@
         var kotak = document.getElementById('rotasi-header');
         if (!kotak) return;
         var ikon = document.getElementById('rotasi-ikon');
-        var ikonBmkg = document.getElementById('rotasi-ikon-bmkg');
+        var ikonCuacaImg = document.getElementById('rotasi-ikon-cuaca');
         var atas = document.getElementById('rotasi-atas');
         var bawah = document.getElementById('rotasi-bawah');
         var zona = 'Asia/Jakarta';
@@ -73,26 +73,30 @@
                 if (s.jenis === 'sholat' && timingsSholat) { slide[tujuan] = slideSholat(timingsSholat); s = slide[tujuan]; }
                 if (s.jenis === 'cuaca') { segarkanSlideCuaca(); periksaCuaca(); s = slide[tujuan]; }
                 ikon.className = 'fa ' + s.ikon + ' rotasi-ikon';
-                /* Slide cuaca memakai ikon resmi BMKG bila sudah
-                   termuat; selain itu ikon Font Awesome lama. */
-                if (s.jenis === 'cuaca' && s.gambar && !s.gambarSiap && !s.gambarGagal) {
-                    /* Ikon BMKG masih dimuat: cadangan bawaan tema
-                       ditahan agar tidak berkedip, ruangnya tetap. */
-                    if (ikonBmkg) ikonBmkg.hidden = true;
+                /* Slide cuaca memakai ikon Meteocons beranimasi bila
+                   sudah termuat (versi diam saat Kurangi animasi);
+                   selain itu ikon Font Awesome lama. Data tetap BMKG. */
+                var alamatCuaca = s.jenis === 'cuaca' && s.nama
+                    ? alamatMeteocons(s.nama, kurangiGerak()) : null;
+                if (alamatCuaca && gambarCuacaSiap[alamatCuaca] !== true && gambarCuacaSiap[alamatCuaca] !== false) {
+                    /* Ikon masih dimuat: cadangan bawaan tema ditahan
+                       agar tidak berkedip, ruangnya tetap. */
+                    siapkanGambarCuaca(alamatCuaca);
+                    if (ikonCuacaImg) ikonCuacaImg.hidden = true;
                     ikon.hidden = false;
                     ikon.style.visibility = 'hidden';
-                } else if (s.jenis === 'cuaca' && s.gambarSiap && ikonBmkg) {
-                    if (ikonBmkg.dataset.alamat !== s.gambar) {
-                        ikonBmkg.dataset.alamat = s.gambar;
-                        ikonBmkg.src = s.gambar;
+                } else if (alamatCuaca && gambarCuacaSiap[alamatCuaca] === true && ikonCuacaImg) {
+                    if (ikonCuacaImg.dataset.alamat !== alamatCuaca) {
+                        ikonCuacaImg.dataset.alamat = alamatCuaca;
+                        ikonCuacaImg.src = alamatCuaca;
                     }
-                    ikonBmkg.alt = 'Ikon cuaca ' + s.kondisi + ' dari BMKG';
-                    ikonBmkg.title = 'Cuaca ' + s.kondisi + ' · ikon resmi BMKG';
-                    ikonBmkg.hidden = false;
+                    ikonCuacaImg.alt = 'Ikon cuaca ' + s.kondisi;
+                    ikonCuacaImg.title = 'Cuaca ' + s.kondisi + ' \u00b7 data BMKG, ikon Meteocons';
+                    ikonCuacaImg.hidden = false;
                     ikon.hidden = true;
                     ikon.style.visibility = '';
                 } else {
-                    if (ikonBmkg) ikonBmkg.hidden = true;
+                    if (ikonCuacaImg) ikonCuacaImg.hidden = true;
                     ikon.hidden = false;
                     ikon.style.visibility = '';
                 }
@@ -196,35 +200,53 @@
             if (k.indexOf('asap') >= 0) return 'Asap';
             return kondisi;
         }
-        /* Ikon resmi BMKG dari field image slot (alamat dipakai
-           langsung, nama berkas ber-spasi di-encodeURI). Dimuat di
-           latar dulu; slide baru memakainya sesudah termuat, gagal
-           muat tetap ikon Font Awesome lama tanpa gambar rusak. */
-        var gambarBmkgSiap = {};
-        function siapkanGambarBmkg(url) {
-            if (!url || !/^https:\/\/api-apps\.bmkg\.go\.id\//.test(url)) return null;
-            var alamat = encodeURI(url);
-            if (!(alamat in gambarBmkgSiap)) {
-                gambarBmkgSiap[alamat] = 'muat';
-                var muat = new Image();
-                muat.onload = function () {
-                    gambarBmkgSiap[alamat] = true;
-                    slide.forEach(function (item) { if (item.jenis === 'cuaca' && item.gambar === alamat) { item.gambarSiap = true; item.gambarGagal = false; } });
-                    if (slide[indeks] && slide[indeks].jenis === 'cuaca') tampilkan(indeks, false);
-                };
-                muat.onerror = function () {
-                    gambarBmkgSiap[alamat] = false;
-                    slide.forEach(function (item) { if (item.jenis === 'cuaca' && item.gambar === alamat) { item.gambarSiap = false; item.gambarGagal = true; } });
-                    if (slide[indeks] && slide[indeks].jenis === 'cuaca') tampilkan(indeks, false);
-                };
-                muat.src = alamat;
-            }
+        /* Ikon Meteocons Fill (Bas Milius, MIT; berkas di
+           assets/images/meteocons beserta lisensinya), beranimasi
+           untuk slide cuaca, versi diam saat Kurangi animasi.
+           Dimuat di latar dulu; slide baru memakainya sesudah
+           termuat, gagal muat tetap ikon Font Awesome lama. */
+        var basisMeteocons = '{{ theme_asset('images/meteocons/clear-day.svg') }}'.replace('clear-day.svg', '');
+        function namaMeteocons(kondisi, malam) {
+            var k = String(kondisi || '').toLowerCase();
+            var akhiran = malam ? '-night' : '-day';
+            if (k.indexOf('petir') >= 0) return k.indexOf('hujan') >= 0 ? 'thunderstorms-rain' : 'thunderstorms';
+            if (k.indexOf('hujan ringan') >= 0) return 'drizzle';
+            if (k.indexOf('hujan') >= 0) return 'rain';
+            if (k.indexOf('kabut') >= 0) return 'fog';
+            if (k.indexOf('asap') >= 0) return 'smoke';
+            if (k.indexOf('kabur') >= 0) return 'haze';
+            if (k.indexOf('berawan tebal') >= 0) return 'overcast' + akhiran;
+            if (k.indexOf('cerah berawan') >= 0) return 'partly-cloudy' + akhiran;
+            if (k.indexOf('cerah') >= 0) return 'clear' + akhiran;
+            return 'cloudy';
+        }
+        function alamatMeteocons(nama, diam) {
+            return basisMeteocons + (diam ? 'diam%2F' : '') + nama + '.svg';
+        }
+        var gambarCuacaSiap = {};
+        function siapkanGambarCuaca(alamat) {
+            if (!alamat || alamat in gambarCuacaSiap) return alamat;
+            gambarCuacaSiap[alamat] = 'muat';
+            var muat = new Image();
+            muat.onload = function () {
+                gambarCuacaSiap[alamat] = true;
+                if (slide[indeks] && slide[indeks].jenis === 'cuaca') tampilkan(indeks, false);
+            };
+            muat.onerror = function () {
+                gambarCuacaSiap[alamat] = false;
+                if (slide[indeks] && slide[indeks].jenis === 'cuaca') tampilkan(indeks, false);
+            };
+            muat.src = alamat;
             return alamat;
         }
-        function pakaiCuaca(suhu, kondisi, gambar) {
+        function pakaiCuaca(suhu, kondisi, gambar, waktu) {
             if (suhu === null || suhu === undefined || !kondisi) return;
-            var alamat = siapkanGambarBmkg(gambar);
-            var s = { jenis: 'cuaca', ikon: ikonCuaca(kondisi), kondisi: kondisi, gambar: alamat, gambarSiap: !!(alamat && gambarBmkgSiap[alamat] === true), gambarGagal: !!(alamat && gambarBmkgSiap[alamat] === false), atas: 'Cuaca Sukasetia', bawah: suhu + '° ' + kondisiSingkat(kondisi) };
+            var malam = gambar && /-pm\.svg/.test(gambar) ? true
+                : gambar && /-am\.svg/.test(gambar) ? false
+                : (function () { var j = Number(String(waktu || '').slice(11, 13)); return j >= 18 || j < 6; })();
+            var nama = namaMeteocons(kondisi, malam);
+            siapkanGambarCuaca(alamatMeteocons(nama, kurangiGerak()));
+            var s = { jenis: 'cuaca', ikon: ikonCuaca(kondisi), kondisi: kondisi, nama: nama, atas: 'Cuaca Sukasetia', bawah: suhu + '° ' + kondisiSingkat(kondisi) };
             var ada = -1;
             slide.forEach(function (item, i) { if (item.atas === 'Cuaca Sukasetia') ada = i; });
             if (ada >= 0) slide[ada] = s; else slide.push(s);
@@ -244,7 +266,7 @@
             });
             if (!pilih) return;
             cuacaSedangSegar = true;
-            pakaiCuaca(pilih.t, pilih.kondisi, pilih.gambar);
+            pakaiCuaca(pilih.t, pilih.kondisi, pilih.gambar, pilih.waktu);
             cuacaSedangSegar = false;
         }
         var cuacaAmbilTerakhir = 0;
@@ -329,6 +351,13 @@
         });
         /* Sakelar Kurangi animasi dinyalakan: kembali diam di tanggal+jam. */
         document.addEventListener('akses-animasi', function () { tampilkan(0, false); });
+        /* Sakelar berubah dua arah: slide cuaca yang sedang tampil
+           langsung bertukar ikon beranimasi/diam. */
+        if (window.MutationObserver) {
+            new MutationObserver(function () {
+                if (mulai && slide[indeks] && slide[indeks].jenis === 'cuaca') tampilkan(indeks, false);
+            }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+        }
         /* Hanya mobile: desktop tidak menampilkan widget dan tidak fetch. */
         var layarMobile = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
         if (!layarMobile || layarMobile.matches) {
