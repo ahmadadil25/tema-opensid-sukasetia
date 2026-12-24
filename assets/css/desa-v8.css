@@ -1137,32 +1137,31 @@ body .bungkus-gulir-agenda.gulir-agenda-bisa:not(.gulir-agenda-digeser):not(.gul
 .kartu-cuaca .kartu-atas .chip-cuaca{margin:0 0 0 auto;flex-direction:column;
   align-items:flex-end;gap:6px;flex:none}
 
-/* Ikon kondisi resmi BMKG (field image API BMKG, alamat langsung):
-   kartu cuaca 48px di samping suhu, slide rotasi header 22px
-   menggantikan payung Font Awesome. Bayangan halus agar awan putih
-   tetap terbaca di tema terang; filter grayscale lama kartu cuaca
-   ditimpa agar ikon berwarna BMKG tampil apa adanya. */
-.cuaca-utama img.ikon-bmkg-cuaca{width:48px;height:48px;flex:none;object-fit:contain;
+/* Ikon kondisi Meteocons Fill beranimasi (data tetap BMKG):
+   kartu cuaca 48px di samping suhu, deret prakiraan 32px versi
+   diam, slide rotasi header 22px. Bayangan halus agar awan pucat
+   tetap terbaca di tema terang. */
+.cuaca-utama img.ikon-meteocons-cuaca{width:48px;height:48px;flex:none;object-fit:contain;
   filter:drop-shadow(0 1px 2px rgba(23,50,74,.4))}
-.cuaca-utama img.ikon-bmkg-cuaca[hidden],.cuaca-utama #ikon-cuaca[hidden]{display:none!important}
-.item-cuaca img.ikon-bmkg-strip{width:32px;height:32px;display:block;margin:4px auto;
+.cuaca-utama img.ikon-meteocons-cuaca[hidden],.cuaca-utama #ikon-cuaca[hidden]{display:none!important}
+.item-cuaca img.ikon-meteocons-strip{width:32px;height:32px;display:block;margin:4px auto;
   object-fit:contain;filter:drop-shadow(0 1px 2px rgba(23,50,74,.4))}
-.item-cuaca img.ikon-bmkg-strip[hidden],.item-cuaca i[hidden]{display:none!important}
+.item-cuaca img.ikon-meteocons-strip[hidden],.item-cuaca i[hidden]{display:none!important}
 @media (max-width:767px){
-  .rotasi-ikon-bmkg{flex:0 0 22px;width:22px;height:22px;object-fit:contain;
+  .rotasi-ikon-cuaca{flex:0 0 22px;width:22px;height:22px;object-fit:contain;
     filter:drop-shadow(0 1px 1px rgba(20,74,59,.45));
     transition:opacity .22s ease,transform .22s ease}
-  .rotasi-ikon-bmkg[hidden],.rotasi-ikon[hidden]{display:none!important}
-  .rotasi-header.rotasi-ganti .rotasi-ikon-bmkg{opacity:0;transform:translateY(4px)}
+  .rotasi-ikon-cuaca[hidden],.rotasi-ikon[hidden]{display:none!important}
+  .rotasi-header.rotasi-ganti .rotasi-ikon-cuaca{opacity:0;transform:translateY(4px)}
 }
 @media (prefers-reduced-motion:reduce){
-  .rotasi-ikon-bmkg{transition:none}
+  .rotasi-ikon-cuaca{transition:none}
 }
 
 @media (max-width:767px){
   /* Teks 130% (zoom body 1,3): ikon kartu dikecilkan agar tulisan
      kondisi (mis. Hujan Sedang) tidak terpotong chip lembap/angin. */
-  html[data-akses-teks="130"] .cuaca-utama img.ikon-bmkg-cuaca{width:36px;height:36px}
+  html[data-akses-teks="130"] .cuaca-utama img.ikon-meteocons-cuaca{width:36px;height:36px}
   html[data-akses-teks="130"] .cuaca-utama #kondisi-cuaca{line-height:1.25}
   html[data-akses-teks="130"] .cuaca-utama{flex-wrap:wrap}
   html[data-akses-teks="130"] .kartu-cuaca .kartu-atas .chip-cuaca{flex-direction:column;margin-left:auto}
