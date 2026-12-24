@@ -141,9 +141,139 @@
     }
     var cuacaKartuTerakhir = 0;
     var cuacaKartuSedangAmbil = false;
+    var slotCuacaKartu = null;
+    var slotKartuTampil = null;
+    /* Daftar slot BMKG disimpan di cache bersama header rotasi dan
+       digabung dengan data segar sebelum memilih. BMKG membuang slot
+       yang sedang berjalan sesudah analisis barunya terbit (mis.
+       pukul 09.50 respons segar langsung mulai slot 10.00), jadi
+       tanpa gabungan kartu menampilkan slot berikutnya sebagai
+       keadaan sekarang, berganti lebih awal dari jamnya. Slot sama
+       dimenangkan data segar; slot yang sudah jauh lewat dibuang
+       agar cache tidak menumpuk. */
+    function waktuSlot(slot) { return new Date(String(slot.local_datetime || '').replace(' ', 'T')); }
+    function gabungSlotCuaca(lama, segar) {
+        var peta = {};
+        (lama || []).concat(segar || []).forEach(function (slot) {
+            if (slot && slot.local_datetime) peta[slot.local_datetime] = slot;
+        });
+        var kini = sekarangJakarta();
+        var daftar = Object.keys(peta).map(function (kunci) { return peta[kunci]; })
+            .sort(function (a, b) { return waktuSlot(a) - waktuSlot(b); })
+            .filter(function (slot) {
+                var selisih = waktuSlot(slot) - kini;
+                return selisih > -6 * 3600 * 1000 && selisih < 4 * 24 * 3600 * 1000;
+            });
+        /* Simpan slot berjalan dan sesudahnya saja. */
+        var mulai = 0;
+        daftar.forEach(function (slot, i) { if (waktuSlot(slot) <= kini) mulai = i; });
+        return daftar.slice(mulai);
+    }
+    function bacaCacheSlotCuaca() {
+        var slot = [], waktu = 0;
+        try {
+            var cache = JSON.parse(localStorage.getItem('cuaca-slot-sukasetia-v1') || 'null');
+            if (cache && cache.slot && cache.slot.length) { slot = cache.slot; waktu = cache.waktu || 0; }
+        } catch (e) {}
+        try {
+            /* Cache lama header rotasi (format ringkas) ikut digabung
+               agar kunjungan pertama sesudah perbaikan ini tetap
+               punya slot berjalan yang kemarin tersimpan di sana. */
+            var lama = JSON.parse(localStorage.getItem('rotasi-cuaca-sukasetia') || 'null');
+            if (lama && lama.slot && lama.slot.length) {
+                slot = gabungSlotCuaca(slot, lama.slot.map(function (item) {
+                    return item.local_datetime ? item : {
+                        local_datetime: item.waktu, t: item.t, weather_desc: item.kondisi,
+                        image: item.gambar || null, hu: null, ws: null, tp: null
+                    };
+                }));
+                waktu = Math.max(waktu, lama.waktu || 0);
+            }
+        } catch (e) {}
+        return { waktu: waktu, slot: gabungSlotCuaca(slot, []) };
+    }
+    function simpanCacheSlotCuaca(slot, waktu) {
+        try {
+            localStorage.setItem('cuaca-slot-sukasetia-v1',
+                JSON.stringify({ waktu: waktu, slot: slot }));
+        } catch (e) {}
+    }
+    function tampilkanCuacaKartu(semua, waktuAmbil) {
+        if (!semua || !semua.length) return;
+        var now = sekarangJakarta(), mulai = -1;
+        semua.forEach(function (slot, i) { if (waktuSlot(slot) <= now) mulai = i; });
+        /* Belum ada slot yang jamnya sudah lewat (kunjungan pertama
+           sesudah analisis BMKG baru): slot masa depan ditampilkan
+           sebagai prakiraan berlabel jamnya, bukan keadaan sekarang. */
+        var prakiraan = mulai < 0;
+        if (prakiraan) mulai = 0;
+        var tampil = semua.slice(mulai, mulai + 8), pertama = tampil[0];
+        slotKartuTampil = pertama.local_datetime + (prakiraan ? '|prakiraan' : '');
+        document.getElementById('suhu-cuaca').textContent = pertama.t + '°';
+        document.getElementById('kondisi-cuaca').textContent = prakiraan
+            ? pertama.weather_desc + ' · prakiraan mulai ' + pertama.local_datetime.slice(11, 16).replace(':', '.')
+            : pertama.weather_desc;
+        document.getElementById('ikon-cuaca').className = 'fa ' + ikonCuaca(pertama.weather_desc);
+        pasangIkonUtama(pertama);
+        var chipLembap = document.getElementById('chip-lembap'), chipAngin = document.getElementById('chip-angin');
+        if (pertama.hu != null && pertama.ws != null) {
+            document.getElementById('lembap-cuaca').textContent = pertama.hu + '%';
+            document.getElementById('angin-cuaca').textContent = String(pertama.ws).replace('.', ',') + ' km/j';
+            chipLembap.setAttribute('aria-label', 'Kelembapan udara ' + pertama.hu + ' persen');
+            chipLembap.title = 'Kelembapan udara ' + pertama.hu + '%';
+            chipAngin.setAttribute('aria-label', 'Kecepatan angin ' + String(pertama.ws).replace('.', ',') + ' km per jam');
+            chipAngin.title = 'Kecepatan angin ' + String(pertama.ws).replace('.', ',') + ' km/jam';
+            chipLembap.hidden = false; chipAngin.hidden = false;
+        }
+        var strip = document.getElementById('strip-cuaca'); strip.textContent = '';
+        tampil.forEach(function (slot) {
+            var item = document.createElement('div'); item.className = 'item-cuaca';
+            var jamSlot = document.createElement('span');
+            jamSlot.textContent = slot.local_datetime.slice(11, 16).replace(':', '.');
+            var cadangan = document.createElement('i');
+            cadangan.className = 'fa ' + ikonCuaca(slot.weather_desc);
+            cadangan.setAttribute('aria-hidden', 'true');
+            var ikon = document.createElement('img');
+            ikon.className = 'ikon-meteocons-strip'; ikon.hidden = true;
+            ikon.dataset.nama = namaMeteocons(slot.weather_desc, malamSlot(slot));
+            ikon.alt = 'Ikon cuaca ' + slot.weather_desc;
+            ikon.title = 'Cuaca ' + slot.weather_desc + ' \u00b7 data BMKG, ikon Meteocons';
+            pasangIkonStrip(ikon, cadangan);
+            var suhu = document.createElement('strong'); suhu.textContent = slot.t + '°';
+            var kondisi = document.createElement('small'); kondisi.textContent = slot.weather_desc;
+            var hujan = document.createElement('em');
+            if (slot.tp == null) { hujan.style.display = 'none'; } else { hujan.textContent = String(slot.tp).replace('.', ',') + ' mm'; }
+            item.appendChild(jamSlot); item.appendChild(cadangan); item.appendChild(ikon);
+            item.appendChild(suhu); item.appendChild(kondisi); item.appendChild(hujan);
+            strip.appendChild(item);
+        });
+        var perTanggal = {}, urutanTanggal = [];
+        semua.forEach(function (slot) {
+            var tanggal = String(slot.local_datetime).slice(0, 10);
+            if (!perTanggal[tanggal]) { perTanggal[tanggal] = []; urutanTanggal.push(tanggal); }
+            perTanggal[tanggal].push(slot.t);
+        });
+        var hariIni = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+        var ringkasan = urutanTanggal.filter(function (tanggal) { return tanggal >= hariIni; })
+            .slice(0, 3).map(function (tanggal, i) {
+                var suhu = perTanggal[tanggal];
+                var nama = i === 0 ? 'Hari ini'
+                    : new Date(tanggal + 'T00:00').toLocaleDateString('id-ID', { weekday: 'long' });
+                return nama + ' ' + Math.max.apply(null, suhu) + '°/' + Math.min.apply(null, suhu) + '°';
+            });
+        document.getElementById('ringkasan-cuaca').textContent = ringkasan.join(' · ');
+        document.getElementById('diperbarui-cuaca').textContent =
+            (prakiraan ? 'Prakiraan mulai ' : 'Per 3 jam · slot ') +
+            pertama.local_datetime.slice(11, 16).replace(':', '.') +
+            ' · diperbarui ' + new Date(waktuAmbil || Date.now())
+                .toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' })
+                .replace(':', '.') + ' WIB';
+    }
     /* Kartu cuaca diambil ulang bila sudah 30 menit, agar halaman
        beranda yang lama terbuka tidak menampilkan cuaca basi;
-       dicek berkala dan saat tab kembali terlihat. */
+       dicek berkala dan saat tab kembali terlihat. Di antara
+       pengambilan, slot dipilih ulang tiap menit dari daftar
+       tersimpan agar berganti tepat di jam slot berikutnya. */
     function muatCuacaKartu() {
         if (cuacaKartuSedangAmbil) return;
         cuacaKartuSedangAmbil = true;
@@ -151,53 +281,12 @@
         fetch('https://www.bmkg.go.id/publik/cuaca/32.06.32.2009')
         .then(function (r) { return r.json(); })
         .then(function (hasil) {
-            var semua = [];
-            hasil.data[0].cuaca.forEach(function (hari) { hari.forEach(function (slot) { semua.push(slot); }); });
-            var now = sekarangJakarta(), mulai = 0;
-            semua.forEach(function (slot, i) { if (new Date(slot.local_datetime.replace(' ', 'T')) <= now) mulai = i; });
-            var tampil = semua.slice(mulai, mulai + 8), pertama = tampil[0];
-            document.getElementById('suhu-cuaca').textContent = pertama.t + '°';
-            document.getElementById('kondisi-cuaca').textContent = pertama.weather_desc;
-            document.getElementById('ikon-cuaca').className = 'fa ' + ikonCuaca(pertama.weather_desc);
-            pasangIkonUtama(pertama);
-            document.getElementById('lembap-cuaca').textContent = pertama.hu + '%';
-            document.getElementById('angin-cuaca').textContent = String(pertama.ws).replace('.', ',') + ' km/j';
-            var chipLembap = document.getElementById('chip-lembap'), chipAngin = document.getElementById('chip-angin');
-            chipLembap.setAttribute('aria-label', 'Kelembapan udara ' + pertama.hu + ' persen');
-            chipLembap.title = 'Kelembapan udara ' + pertama.hu + '%';
-            chipAngin.setAttribute('aria-label', 'Kecepatan angin ' + String(pertama.ws).replace('.', ',') + ' km per jam');
-            chipAngin.title = 'Kecepatan angin ' + String(pertama.ws).replace('.', ',') + ' km/jam';
-            chipLembap.hidden = false; chipAngin.hidden = false;
-            var strip = document.getElementById('strip-cuaca'); strip.textContent = '';
-            tampil.forEach(function (slot, i) {
-                var item = document.createElement('div'); item.className = 'item-cuaca';
-                var jamSlot = document.createElement('span');
-                jamSlot.textContent = slot.local_datetime.slice(11, 16).replace(':', '.');
-                var cadangan = document.createElement('i');
-                cadangan.className = 'fa ' + ikonCuaca(slot.weather_desc);
-                cadangan.setAttribute('aria-hidden', 'true');
-                var ikon = document.createElement('img');
-                ikon.className = 'ikon-meteocons-strip'; ikon.hidden = true;
-                ikon.dataset.nama = namaMeteocons(slot.weather_desc, malamSlot(slot));
-                ikon.alt = 'Ikon cuaca ' + slot.weather_desc;
-                ikon.title = 'Cuaca ' + slot.weather_desc + ' \u00b7 data BMKG, ikon Meteocons';
-                pasangIkonStrip(ikon, cadangan);
-                var suhu = document.createElement('strong'); suhu.textContent = slot.t + '°';
-                var kondisi = document.createElement('small'); kondisi.textContent = slot.weather_desc;
-                var hujan = document.createElement('em');
-                if (slot.tp == null) { hujan.style.display = 'none'; } else { hujan.textContent = String(slot.tp).replace('.', ',') + ' mm'; }
-                item.appendChild(jamSlot); item.appendChild(cadangan); item.appendChild(ikon);
-                item.appendChild(suhu); item.appendChild(kondisi); item.appendChild(hujan);
-                strip.appendChild(item);
-            });
-            var ringkasan = [];
-            hasil.data[0].cuaca.slice(0, 3).forEach(function (hari, i) {
-                var suhu = hari.map(function (slot) { return slot.t; });
-                var nama = i === 0 ? (hari.length < 8 ? 'Malam ini' : 'Hari ini') : new Date(hari[0].local_datetime.replace(' ', 'T')).toLocaleDateString('id-ID', { weekday: 'long' });
-                ringkasan.push(nama + ' ' + Math.max.apply(null, suhu) + '°/' + Math.min.apply(null, suhu) + '°');
-            });
-            document.getElementById('ringkasan-cuaca').textContent = ringkasan.join(' · ');
-            document.getElementById('diperbarui-cuaca').textContent = 'Per 3 jam · diperbarui ' + sekarangJakarta().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.') + ' WIB';
+            var segar = [];
+            hasil.data[0].cuaca.forEach(function (hari) { hari.forEach(function (slot) { segar.push(slot); }); });
+            if (!segar.length) return;
+            slotCuacaKartu = gabungSlotCuaca(slotCuacaKartu || bacaCacheSlotCuaca().slot, segar);
+            simpanCacheSlotCuaca(slotCuacaKartu, cuacaKartuTerakhir);
+            tampilkanCuacaKartu(slotCuacaKartu, cuacaKartuTerakhir);
         })
         .catch(function () {
             if (!document.getElementById('strip-cuaca').children.length) document.getElementById('kondisi-cuaca').textContent = 'Cuaca BMKG belum dapat dimuat';
@@ -205,10 +294,29 @@
         })
         .then(function () { cuacaKartuSedangAmbil = false; });
     }
-    muatCuacaKartu();
-    setInterval(function () { if (Date.now() - cuacaKartuTerakhir >= 30 * 60 * 1000) muatCuacaKartu(); }, 60000);
+    (function mulaiCuacaKartu() {
+        var cache = bacaCacheSlotCuaca();
+        if (cache.slot.length) {
+            slotCuacaKartu = cache.slot;
+            cuacaKartuTerakhir = cache.waktu || 0;
+            tampilkanCuacaKartu(slotCuacaKartu, cuacaKartuTerakhir);
+            if (Date.now() - cuacaKartuTerakhir < 30 * 60 * 1000) return;
+        }
+        muatCuacaKartu();
+    })();
+    setInterval(function () {
+        if (slotCuacaKartu && slotCuacaKartu.length) {
+            var now = sekarangJakarta(), pilih = null;
+            slotCuacaKartu.forEach(function (slot) { if (waktuSlot(slot) <= now) pilih = slot; });
+            var tanda = pilih ? pilih.local_datetime : slotCuacaKartu[0].local_datetime + '|prakiraan';
+            if (tanda !== slotKartuTampil) tampilkanCuacaKartu(slotCuacaKartu, cuacaKartuTerakhir);
+        }
+        if (Date.now() - cuacaKartuTerakhir >= 30 * 60 * 1000) muatCuacaKartu();
+    }, 60000);
     document.addEventListener('visibilitychange', function () {
-        if (!document.hidden && Date.now() - cuacaKartuTerakhir >= 30 * 60 * 1000) muatCuacaKartu();
+        if (document.hidden) return;
+        if (slotCuacaKartu && slotCuacaKartu.length) tampilkanCuacaKartu(slotCuacaKartu, cuacaKartuTerakhir);
+        if (Date.now() - cuacaKartuTerakhir >= 30 * 60 * 1000) muatCuacaKartu();
     });
 })();
 </script>
