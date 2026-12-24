@@ -59,7 +59,7 @@
        animasi/prefers-reduced-motion menukar ikon utama ke versi
        diam dari berkas yang sama. Bila ikon gagal dimuat, cadangan
        ikon Font Awesome lama tampil lagi, tanpa gambar rusak. */
-    var basisMeteocons = '{{ theme_asset('images/meteocons/clear-day.svg') }}'.replace('clear-day.svg', '');
+    var basisMeteocons = '{{ theme_asset('images/meteocons/clear-day.svg') }}'.replace(/clear-day\.svg.*$/, '');
     function kurangiGerakCuaca() {
         return document.documentElement.classList.contains('akses-animasi')
             || !!window.__aksesKurangiAnimasi
