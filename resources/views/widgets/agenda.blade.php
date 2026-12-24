@@ -243,7 +243,20 @@
 
                 /* Sakelar Kurangi animasi dinyalakan di tengah halaman:
                    kartu agenda langsung tampil, animasi dibatalkan. */
-                document.addEventListener('akses-animasi', function () {
+                document.addEventListener('akses-animasi', function (e) {
+                    if (!(e.detail && e.detail.aktif)) {
+                        /* Dimatikan kembali: animasi kartu/tab dan tab
+                           otomatis hidup lagi tanpa muat ulang, kecuali
+                           prefers-reduced-motion sistem masih menyala. */
+                        kurangiAnimasi = !!(window.matchMedia
+                            && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+                        if (!kurangiAnimasi) {
+                            var daftarTabHidup = document.querySelector('#agenda .nav-tabs');
+                            if (daftarTabHidup) daftarTabHidup.classList.remove('tab-indikator-diam');
+                            if (typeof jadwalkanOtomatis === 'function') jadwalkanOtomatis();
+                        }
+                        return;
+                    }
                     kurangiAnimasi = true;
                     if (typeof hentikanOtomatis === 'function') hentikanOtomatis();
                     document.querySelectorAll('#agenda .agenda-card').forEach(function (k) {

@@ -404,7 +404,7 @@
             }
         });
         /* Sakelar Kurangi animasi dinyalakan: kembali diam di tanggal+jam. */
-        document.addEventListener('akses-animasi', function () { tampilkan(0, false); });
+        document.addEventListener('akses-animasi', function (e) { if (e.detail && e.detail.aktif) tampilkan(0, false); });
         /* Sakelar berubah dua arah: slide cuaca yang sedang tampil
            langsung bertukar ikon beranimasi/diam. */
         if (window.MutationObserver) {

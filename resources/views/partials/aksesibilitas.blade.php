@@ -125,8 +125,8 @@
             /* Animasi yang sedang berjalan/tertunda (menulis sambutan,
                menghitung statistik, zoom peta, aparatur berjalan) berhenti
                dan menampilkan keadaan akhir begitu sakelar dinyalakan. */
-            if (keadaan.animasi && !animasiSebelum) {
-                document.dispatchEvent(new CustomEvent('akses-animasi', { detail: { aktif: true } }));
+            if (keadaan.animasi !== animasiSebelum) {
+                document.dispatchEvent(new CustomEvent('akses-animasi', { detail: { aktif: keadaan.animasi } }));
             }
         }
         function buka(tampil) {

@@ -95,7 +95,10 @@
             var dalam = document.querySelector('.bar-dalam');
             if (!alat || !dalam) return;
             var kurangiGerak = !!window.__aksesKurangiAnimasi || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-            document.addEventListener('akses-animasi', function () { kurangiGerak = true; });
+            document.addEventListener('akses-animasi', function (e) {
+                kurangiGerak = !!(e.detail && e.detail.aktif)
+                    || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            });
             var DURASI = 260;
             var animasiSampai = 0;
             var animasiId = 0;
