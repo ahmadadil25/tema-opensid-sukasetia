@@ -51,7 +51,16 @@
         })
         .catch(function () { document.getElementById('nama-berikutnya').textContent = 'Jadwal sholat belum dapat dimuat'; });
     function ikonCuaca(kondisi) { if (/petir/i.test(kondisi)) return 'fa-bolt'; if (/hujan/i.test(kondisi)) return 'fa-umbrella'; if (/cerah/i.test(kondisi)) return 'fa-sun-o'; return 'fa-cloud'; }
-    fetch('https://www.bmkg.go.id/publik/cuaca/32.06.32.2009')
+    var cuacaKartuTerakhir = 0;
+    var cuacaKartuSedangAmbil = false;
+    /* Kartu cuaca diambil ulang bila sudah 30 menit, agar halaman
+       beranda yang lama terbuka tidak menampilkan cuaca basi;
+       dicek berkala dan saat tab kembali terlihat. */
+    function muatCuacaKartu() {
+        if (cuacaKartuSedangAmbil) return;
+        cuacaKartuSedangAmbil = true;
+        cuacaKartuTerakhir = Date.now();
+        fetch('https://www.bmkg.go.id/publik/cuaca/32.06.32.2009')
         .then(function (r) { return r.json(); })
         .then(function (hasil) {
             var semua = [];
@@ -64,7 +73,7 @@
             document.getElementById('ikon-cuaca').className = 'fa ' + ikonCuaca(pertama.weather_desc);
             document.getElementById('lembap-cuaca').textContent = 'Lembap ' + pertama.hu + '%';
             document.getElementById('angin-cuaca').textContent = 'Angin ' + String(pertama.ws).replace('.', ',') + ' km/j';
-            var strip = document.getElementById('strip-cuaca');
+            var strip = document.getElementById('strip-cuaca'); strip.textContent = '';
             tampil.forEach(function (slot, i) {
                 var item = document.createElement('div'); item.className = 'item-cuaca';
                 item.innerHTML = '<span></span><i></i><strong></strong><small></small><em></em>';
@@ -80,8 +89,18 @@
                 ringkasan.push(nama + ' ' + Math.max.apply(null, suhu) + '°/' + Math.min.apply(null, suhu) + '°');
             });
             document.getElementById('ringkasan-cuaca').textContent = ringkasan.join(' · ');
-            document.getElementById('diperbarui-cuaca').textContent = 'Per 3 jam · diperbarui ' + kini.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.') + ' WIB';
+            document.getElementById('diperbarui-cuaca').textContent = 'Per 3 jam · diperbarui ' + sekarangJakarta().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.') + ' WIB';
         })
-        .catch(function () { document.getElementById('kondisi-cuaca').textContent = 'Cuaca BMKG belum dapat dimuat'; });
+        .catch(function () {
+            if (!document.getElementById('strip-cuaca').children.length) document.getElementById('kondisi-cuaca').textContent = 'Cuaca BMKG belum dapat dimuat';
+            cuacaKartuTerakhir = Date.now() - 25 * 60 * 1000;
+        })
+        .then(function () { cuacaKartuSedangAmbil = false; });
+    }
+    muatCuacaKartu();
+    setInterval(function () { if (Date.now() - cuacaKartuTerakhir >= 30 * 60 * 1000) muatCuacaKartu(); }, 60000);
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && Date.now() - cuacaKartuTerakhir >= 30 * 60 * 1000) muatCuacaKartu();
+    });
 })();
 </script>

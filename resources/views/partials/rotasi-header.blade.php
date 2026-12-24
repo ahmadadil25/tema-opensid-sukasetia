@@ -39,6 +39,7 @@
         function slideJam() {
             var kini = sekarangJakarta();
             return {
+                jenis: 'jam',
                 ikon: 'fa-calendar-o',
                 atas: hari[kini.getDay()] + ', ' + kini.getDate() + ' ' + bulan[kini.getMonth()] + ' ' + kini.getFullYear(),
                 bawah: dua(kini.getHours()) + '.' + dua(kini.getMinutes()) + ' WIB'
@@ -61,6 +62,14 @@
                    bukan memakai data tersimpan dari pembaruan terakhir,
                    agar menitnya tidak pernah basi. */
                 if (tujuan === 0) { slide[0] = slideJam(); s = slide[0]; }
+                /* Slide sholat juga dihitung ulang dari jam realtime
+                   tepat sebelum tampil: halaman yang dibiarkan terbuka
+                   melewati waktu sholat langsung berganti ke sholat
+                   berikutnya pada rotasi berikutnya, tanpa muat ulang.
+                   Slide cuaca dicek umurnya, diambil ulang bila cache
+                   30 menitnya sudah kedaluwarsa. */
+                if (s.jenis === 'sholat' && timingsSholat) { slide[tujuan] = slideSholat(timingsSholat); s = slide[tujuan]; }
+                if (s.jenis === 'cuaca') { segarkanSlideCuaca(); periksaCuaca(); s = slide[tujuan]; }
                 ikon.className = 'fa ' + s.ikon + ' rotasi-ikon';
                 atas.textContent = s.atas;
                 bawah.textContent = s.bawah;
@@ -82,7 +91,9 @@
             var tanggal = kini.getFullYear() + '-' + dua(kini.getMonth() + 1) + '-' + dua(kini.getDate());
             if (tanggalTerakhir && tanggalTerakhir !== tanggal && mulai) muatSholat();
             tanggalTerakhir = tanggal;
+            if (mulai) periksaCuaca();
             if (indeks === 0) tampilkan(0, false);
+            else if (slide[indeks] && slide[indeks].jenis === 'sholat') tampilkan(indeks, false);
         }
         var timerJam = null;
         function jadwalkanJam() {
@@ -110,19 +121,25 @@
             /* Susunan meniru slide jam (nama di baris kecil, jam besar
                + WIB) agar "Sholat Subuh besok" tidak terpotong dan
                jamnya tidak hilang di ruang widget yang sempit. */
-            return { ikon: 'fa-moon-o', atas: 'Sholat ' + berikut.nama, bawah: berikut.jam.replace(':', '.') + ' WIB' };
+            return { jenis: 'sholat', ikon: 'fa-moon-o', atas: 'Sholat ' + berikut.nama, bawah: berikut.jam.replace(':', '.') + ' WIB' };
         }
+        var timingsSholat = null;
+        var sholatSedangAmbil = false;
         function muatSholat() {
+            if (sholatSedangAmbil) return;
             var kini = sekarangJakarta();
             var tanggal = dua(kini.getDate()) + '-' + dua(kini.getMonth() + 1) + '-' + kini.getFullYear();
             function pakai(timings) {
                 if (!timings || !timings.Fajr) return;
-                slide.splice(1, slide.length > 1 && slide[1].ikon === 'fa-moon-o' ? 1 : 0, slideSholat(timings));
+                timingsSholat = timings;
+                slide.splice(1, slide.length > 1 && slide[1].jenis === 'sholat' ? 1 : 0, slideSholat(timings));
+                if (slide[indeks] && slide[indeks].jenis === 'sholat') tampilkan(indeks, false);
             }
             try {
                 var cache = JSON.parse(localStorage.getItem('rotasi-sholat-sukasetia') || 'null');
                 if (cache && cache.tanggal === tanggal && cache.timings) { pakai(cache.timings); return; }
             } catch (e) {}
+            sholatSedangAmbil = true;
             fetch('https://api.aladhan.com/v1/timings/' + tanggal + '?latitude=-7.23133369&longitude=108.13011257&method=20')
                 .then(function (r) { return r.json(); })
                 .then(function (hasil) {
@@ -131,7 +148,8 @@
                     try { localStorage.setItem('rotasi-sholat-sukasetia', JSON.stringify({ tanggal: tanggal, timings: timings })); } catch (e) {}
                     pakai(timings);
                 })
-                .catch(function () { /* gagal: rotasi tanggal+jam dan cuaca saja */ });
+                .catch(function () { /* gagal: rotasi tanggal+jam dan cuaca saja */ })
+                .then(function () { sholatSedangAmbil = false; });
         }
         /* Cuaca: BMKG adm4 sama dengan kartu beranda, cache 30 menit. */
         function ikonCuaca(kondisi) {
@@ -155,34 +173,74 @@
         }
         function pakaiCuaca(suhu, kondisi) {
             if (suhu === null || suhu === undefined || !kondisi) return;
-            var s = { ikon: ikonCuaca(kondisi), atas: 'Cuaca Sukasetia', bawah: suhu + '° ' + kondisiSingkat(kondisi) };
+            var s = { jenis: 'cuaca', ikon: ikonCuaca(kondisi), atas: 'Cuaca Sukasetia', bawah: suhu + '° ' + kondisiSingkat(kondisi) };
             var ada = -1;
             slide.forEach(function (item, i) { if (item.atas === 'Cuaca Sukasetia') ada = i; });
             if (ada >= 0) slide[ada] = s; else slide.push(s);
+            if (slide[indeks] && slide[indeks].jenis === 'cuaca') tampilkan(indeks, false);
         }
-        function muatCuaca() {
-            try {
-                var cache = JSON.parse(localStorage.getItem('rotasi-cuaca-sukasetia') || 'null');
-                if (cache && Date.now() - cache.waktu < 30 * 60 * 1000) { pakaiCuaca(cache.suhu, cache.kondisi); return; }
-            } catch (e) {}
+        var slotCuaca = null;
+        var cuacaSedangSegar = false;
+        /* Slot BMKG per 3 jam: yang ditampilkan dipilih ulang dari
+           daftar slot tersimpan tiap slide cuaca tampil, jadi lewat
+           batas slot (mis. 12.00) tampilannya langsung slot baru
+           tanpa fetch tambahan; fetch ulang hanya tiap 30 menit. */
+        function segarkanSlideCuaca() {
+            if (!slotCuaca || cuacaSedangSegar) return;
+            var kini = sekarangJakarta(), pilih = slotCuaca[0];
+            slotCuaca.forEach(function (slot) {
+                if (new Date(slot.waktu.replace(' ', 'T')) <= kini) pilih = slot;
+            });
+            if (!pilih) return;
+            cuacaSedangSegar = true;
+            pakaiCuaca(pilih.t, pilih.kondisi);
+            cuacaSedangSegar = false;
+        }
+        var cuacaAmbilTerakhir = 0;
+        var cuacaSedangAmbil = false;
+        /* Cache cuaca 30 menit: halaman yang lama terbuka tidak boleh
+           menampilkan cuaca basi selamanya. Dicek tiap pergantian
+           menit, saat slide cuaca akan tampil, dan saat tab kembali
+           terlihat; ambil ulang hanya bila sudah kedaluwarsa. */
+        function periksaCuaca() {
+            if (mulai && cuacaAmbilTerakhir && !cuacaSedangAmbil && Date.now() - cuacaAmbilTerakhir >= 30 * 60 * 1000) muatCuaca(true);
+        }
+        function muatCuaca(paksa) {
+            if (cuacaSedangAmbil) return;
+            if (!paksa) {
+                try {
+                    var cache = JSON.parse(localStorage.getItem('rotasi-cuaca-sukasetia') || 'null');
+                    if (cache && Date.now() - cache.waktu < 30 * 60 * 1000) {
+                        cuacaAmbilTerakhir = cache.waktu;
+                        if (cache.slot && cache.slot.length) { slotCuaca = cache.slot; segarkanSlideCuaca(); }
+                        else pakaiCuaca(cache.suhu, cache.kondisi);
+                        return;
+                    }
+                } catch (e) {}
+            }
+            cuacaSedangAmbil = true;
+            cuacaAmbilTerakhir = Date.now();
             fetch('https://www.bmkg.go.id/publik/cuaca/32.06.32.2009')
                 .then(function (r) { return r.json(); })
                 .then(function (hasil) {
                     var semua = [];
                     hasil.data[0].cuaca.forEach(function (hariCuaca) { hariCuaca.forEach(function (slot) { semua.push(slot); }); });
-                    var kini = sekarangJakarta(), mulaiSlot = 0;
-                    semua.forEach(function (slot, i) {
-                        if (new Date(slot.local_datetime.replace(' ', 'T')) <= kini) mulaiSlot = i;
+                    if (!semua.length) return;
+                    slotCuaca = semua.map(function (slot) {
+                        return { waktu: slot.local_datetime, t: slot.t, kondisi: slot.weather_desc };
                     });
-                    var slot = semua[mulaiSlot];
-                    if (!slot) return;
                     try {
                         localStorage.setItem('rotasi-cuaca-sukasetia',
-                            JSON.stringify({ waktu: Date.now(), suhu: slot.t, kondisi: slot.weather_desc }));
+                            JSON.stringify({ waktu: Date.now(), slot: slotCuaca }));
                     } catch (e) {}
-                    pakaiCuaca(slot.t, slot.weather_desc);
+                    segarkanSlideCuaca();
                 })
-                .catch(function () { /* gagal: tanpa slide cuaca, tanpa teks error */ });
+                .catch(function () {
+                    /* gagal: tanpa slide cuaca, tanpa teks error; coba
+                       lagi 5 menit kemudian, bukan tiap rotasi */
+                    cuacaAmbilTerakhir = Date.now() - 25 * 60 * 1000;
+                })
+                .then(function () { cuacaSedangAmbil = false; });
         }
         function jalan() {
             if (mulai) return;
@@ -211,7 +269,12 @@
            disegarkan dan jadwal menit diselaraskan ulang, tidak
            menunggu timer yang diperlambat browser. */
         document.addEventListener('visibilitychange', function () {
-            if (!document.hidden && mulai) { segarkanJam(); jadwalkanJam(); }
+            if (!document.hidden && mulai) {
+                segarkanJam(); jadwalkanJam();
+                if (!timingsSholat) muatSholat();
+                periksaCuaca();
+                if (slide[indeks] && slide[indeks].jenis === 'sholat') tampilkan(indeks, false);
+            }
         });
         /* Sakelar Kurangi animasi dinyalakan: kembali diam di tanggal+jam. */
         document.addEventListener('akses-animasi', function () { tampilkan(0, false); });
