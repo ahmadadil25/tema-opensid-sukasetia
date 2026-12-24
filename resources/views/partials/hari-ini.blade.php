@@ -7,8 +7,8 @@
             <p class="catatan-kartu" id="imsak-terbit"></p>
         </article>
         <article class="kartu-cuaca">
-            <div class="kartu-atas"><div><h3><i class="fa fa-cloud"></i> Cuaca Sukasetia</h3><p class="lokasi-cuaca">Desa Sukasetia, Kec. Cisayong</p></div><span class="lencana-bmkg">BMKG</span></div>
-            <div class="cuaca-utama"><i id="ikon-cuaca" class="fa fa-cloud" aria-hidden="true"></i><img id="ikon-bmkg-cuaca" class="ikon-bmkg-cuaca" alt="" hidden><strong id="suhu-cuaca">--°</strong><span id="kondisi-cuaca">Memuat cuaca…</span><div class="chip-cuaca"><span id="chip-lembap" role="img" aria-label="Kelembapan udara" title="Kelembapan udara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 3-6.8 6-11z"/></svg><span id="lembap-cuaca"></span></span><span id="chip-angin" role="img" aria-label="Kecepatan angin" title="Kecepatan angin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.59 4.59A2 2 0 1 1 11 8H2"/><path d="M12.59 19.41A2 2 0 1 0 14 16H2"/><path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"/></svg><span id="angin-cuaca"></span></span></div></div>
+            <div class="kartu-atas"><div><h3><i class="fa fa-cloud"></i> Cuaca Sukasetia</h3><p class="lokasi-cuaca">Desa Sukasetia, Kec. Cisayong</p></div><div class="chip-cuaca"><span id="chip-lembap" role="img" aria-label="Kelembapan udara" title="Kelembapan udara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 3-6.8 6-11z"/></svg><span id="lembap-cuaca"></span></span><span id="chip-angin" role="img" aria-label="Kecepatan angin" title="Kecepatan angin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.59 4.59A2 2 0 1 1 11 8H2"/><path d="M12.59 19.41A2 2 0 1 0 14 16H2"/><path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"/></svg><span id="angin-cuaca"></span></span></div></div>
+            <div class="cuaca-utama"><i id="ikon-cuaca" class="fa fa-cloud" aria-hidden="true"></i><img id="ikon-bmkg-cuaca" class="ikon-bmkg-cuaca" alt="" hidden><strong id="suhu-cuaca">--°</strong><span id="kondisi-cuaca">Memuat cuaca…</span></div>
             <div class="strip-cuaca" id="strip-cuaca"></div>
             <p class="ringkasan-cuaca" id="ringkasan-cuaca"></p>
             <p class="catatan-kartu"><span id="diperbarui-cuaca"></span> · Sumber: <a href="https://www.bmkg.go.id/" target="_blank" rel="noopener noreferrer">BMKG</a></p>
@@ -106,11 +106,31 @@
             var strip = document.getElementById('strip-cuaca'); strip.textContent = '';
             tampil.forEach(function (slot, i) {
                 var item = document.createElement('div'); item.className = 'item-cuaca';
-                item.innerHTML = '<span></span><i></i><strong></strong><small></small><em></em>';
-                item.querySelector('span').textContent = slot.local_datetime.slice(11, 16).replace(':', '.');
-                item.querySelector('i').className = 'fa ' + ikonCuaca(slot.weather_desc);
-                item.querySelector('strong').textContent = slot.t + '°'; item.querySelector('small').textContent = slot.weather_desc;
-                if (slot.tp == null) { item.querySelector('em').style.display = 'none'; } else { item.querySelector('em').textContent = String(slot.tp).replace('.', ',') + ' mm'; } strip.appendChild(item);
+                var jamSlot = document.createElement('span');
+                jamSlot.textContent = slot.local_datetime.slice(11, 16).replace(':', '.');
+                var cadangan = document.createElement('i');
+                cadangan.className = 'fa ' + ikonCuaca(slot.weather_desc);
+                cadangan.setAttribute('aria-hidden', 'true');
+                /* Ikon resmi BMKG field image slot ini sendiri (varian
+                   siang/malam dipilihkan BMKG, nama ber-spasi di-encodeURI).
+                   Dimuat di latar: baru tampil sesudah termuat, gagal muat
+                   cadangan Font Awesome lama tetap tampil tanpa gambar rusak. */
+                var ikon = document.createElement('img');
+                ikon.className = 'ikon-bmkg-strip'; ikon.hidden = true;
+                ikon.alt = 'Ikon cuaca ' + slot.weather_desc + ' dari BMKG';
+                ikon.title = 'Cuaca ' + slot.weather_desc + ' · ikon resmi BMKG';
+                if (slot.image && /^https:\/\/api-apps\.bmkg\.go\.id\//.test(slot.image)) {
+                    ikon.onload = function () { ikon.hidden = false; cadangan.hidden = true; };
+                    ikon.onerror = function () { ikon.hidden = true; ikon.removeAttribute('src'); cadangan.hidden = false; };
+                    ikon.src = encodeURI(slot.image);
+                }
+                var suhu = document.createElement('strong'); suhu.textContent = slot.t + '°';
+                var kondisi = document.createElement('small'); kondisi.textContent = slot.weather_desc;
+                var hujan = document.createElement('em');
+                if (slot.tp == null) { hujan.style.display = 'none'; } else { hujan.textContent = String(slot.tp).replace('.', ',') + ' mm'; }
+                item.appendChild(jamSlot); item.appendChild(cadangan); item.appendChild(ikon);
+                item.appendChild(suhu); item.appendChild(kondisi); item.appendChild(hujan);
+                strip.appendChild(item);
             });
             var ringkasan = [];
             hasil.data[0].cuaca.slice(0, 3).forEach(function (hari, i) {

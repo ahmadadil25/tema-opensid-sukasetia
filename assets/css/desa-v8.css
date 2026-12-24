@@ -1132,6 +1132,10 @@ body .bungkus-gulir-agenda.gulir-agenda-bisa:not(.gulir-agenda-digeser):not(.gul
 .chip-cuaca>span[hidden]{display:none!important}
 .chip-cuaca>span>span{background:none!important;padding:0!important;font-size:inherit}
 .chip-cuaca svg{width:14px;height:14px;flex:none;color:var(--color-accent,#15803d)}
+/* Chip lembap/angin di pojok kanan atas kartu cuaca menggantikan
+   tulisan BMKG (atribusi Sumber: BMKG tetap di bawah kartu). */
+.kartu-cuaca .kartu-atas .chip-cuaca{margin:0 0 0 auto;flex-direction:column;
+  align-items:flex-end;gap:6px;flex:none}
 
 /* Ikon kondisi resmi BMKG (field image API BMKG, alamat langsung):
    kartu cuaca 48px di samping suhu, slide rotasi header 22px
@@ -1141,6 +1145,9 @@ body .bungkus-gulir-agenda.gulir-agenda-bisa:not(.gulir-agenda-digeser):not(.gul
 .cuaca-utama img.ikon-bmkg-cuaca{width:48px;height:48px;flex:none;object-fit:contain;
   filter:drop-shadow(0 1px 2px rgba(23,50,74,.4))}
 .cuaca-utama img.ikon-bmkg-cuaca[hidden],.cuaca-utama #ikon-cuaca[hidden]{display:none!important}
+.item-cuaca img.ikon-bmkg-strip{width:32px;height:32px;display:block;margin:4px auto;
+  object-fit:contain;filter:drop-shadow(0 1px 2px rgba(23,50,74,.4))}
+.item-cuaca img.ikon-bmkg-strip[hidden],.item-cuaca i[hidden]{display:none!important}
 @media (max-width:767px){
   .rotasi-ikon-bmkg{flex:0 0 22px;width:22px;height:22px;object-fit:contain;
     filter:drop-shadow(0 1px 1px rgba(20,74,59,.45));
@@ -1158,5 +1165,5 @@ body .bungkus-gulir-agenda.gulir-agenda-bisa:not(.gulir-agenda-digeser):not(.gul
   html[data-akses-teks="130"] .cuaca-utama img.ikon-bmkg-cuaca{width:36px;height:36px}
   html[data-akses-teks="130"] .cuaca-utama #kondisi-cuaca{line-height:1.25}
   html[data-akses-teks="130"] .cuaca-utama{flex-wrap:wrap}
-  html[data-akses-teks="130"] .chip-cuaca{flex-direction:row;margin-left:0}
+  html[data-akses-teks="130"] .kartu-cuaca .kartu-atas .chip-cuaca{flex-direction:column;margin-left:auto}
 }
