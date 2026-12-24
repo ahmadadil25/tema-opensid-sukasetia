@@ -7,7 +7,7 @@
             <p class="catatan-kartu" id="imsak-terbit"></p>
         </article>
         <article class="kartu-cuaca">
-            <div class="kartu-atas"><div><h3><i class="fa fa-cloud"></i> Cuaca Sukasetia</h3><p class="lokasi-cuaca">Desa Sukasetia, Kec. Cisayong</p></div><div class="chip-cuaca"><span id="chip-lembap" role="img" aria-label="Kelembapan udara" title="Kelembapan udara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 3-6.8 6-11z"/></svg><span id="lembap-cuaca"></span></span><span id="chip-angin" role="img" aria-label="Kecepatan angin" title="Kecepatan angin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.59 4.59A2 2 0 1 1 11 8H2"/><path d="M12.59 19.41A2 2 0 1 0 14 16H2"/><path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"/></svg><span id="angin-cuaca"></span></span></div></div>
+            <div class="kartu-atas"><div><h3><i class="fa fa-cloud"></i> Cuaca Sukasetia</h3><p class="lokasi-cuaca">Desa Sukasetia, Kec. Cisayong</p></div><div class="chip-cuaca"><span id="chip-lembap" role="img" aria-label="Kelembapan udara" title="Kelembapan udara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 3-6.8 6-11z"/></svg><span class="label-chip-cuaca">Lembap</span><span id="lembap-cuaca"></span></span><span id="chip-angin" role="img" aria-label="Kecepatan angin" title="Kecepatan angin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.59 4.59A2 2 0 1 1 11 8H2"/><path d="M12.59 19.41A2 2 0 1 0 14 16H2"/><path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"/></svg><span class="label-chip-cuaca">Angin</span><span id="angin-cuaca"></span></span></div></div>
             <div class="cuaca-utama"><i id="ikon-cuaca" class="fa fa-cloud" aria-hidden="true"></i><img id="ikon-meteocons-cuaca" class="ikon-meteocons-cuaca" alt="" hidden><strong id="suhu-cuaca">--°</strong><span id="kondisi-cuaca">Memuat cuaca…</span></div>
             <div class="strip-cuaca" id="strip-cuaca"></div>
             <p class="ringkasan-cuaca" id="ringkasan-cuaca"></p>
@@ -226,10 +226,19 @@
             chipLembap.hidden = false; chipAngin.hidden = false;
         }
         var strip = document.getElementById('strip-cuaca'); strip.textContent = '';
-        tampil.forEach(function (slot) {
+        tampil.forEach(function (slot, indeks) {
             var item = document.createElement('div'); item.className = 'item-cuaca';
             var jamSlot = document.createElement('span');
-            jamSlot.textContent = slot.local_datetime.slice(11, 16).replace(':', '.');
+            var jamSebenarnya = slot.local_datetime.slice(11, 16).replace(':', '.');
+            /* Slot pertama yang sedang berlaku dilabeli Kini; keadaan
+               prakiraan (belum jamnya) tetap label jam sebenarnya. */
+            var aktif = indeks === 0 && !prakiraan;
+            jamSlot.textContent = aktif ? 'Kini' : jamSebenarnya;
+            jamSlot.title = (aktif ? 'Cuaca kini, slot ' : 'Slot ') + jamSebenarnya + ' WIB';
+            if (aktif) {
+                item.classList.add('item-cuaca-kini');
+                item.setAttribute('aria-label', 'Cuaca kini, slot ' + jamSebenarnya + ' WIB, ' + slot.weather_desc + ', ' + slot.t + ' derajat');
+            }
             var cadangan = document.createElement('i');
             cadangan.className = 'fa ' + ikonCuaca(slot.weather_desc);
             cadangan.setAttribute('aria-hidden', 'true');
