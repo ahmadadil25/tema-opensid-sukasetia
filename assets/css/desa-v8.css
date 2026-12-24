@@ -1138,8 +1138,8 @@ body .bungkus-gulir-agenda.gulir-agenda-bisa:not(.gulir-agenda-digeser):not(.gul
   align-items:flex-end;gap:6px;flex:none}
 
 /* Ikon kondisi Meteocons Fill beranimasi (data tetap BMKG):
-   kartu cuaca 48px di samping suhu, deret prakiraan 32px versi
-   diam, slide rotasi header 22px. Bayangan halus agar awan pucat
+   kartu cuaca 48px di samping suhu, deret prakiraan 32px,
+   slide rotasi header 22px. Bayangan halus agar awan pucat
    tetap terbaca di tema terang. */
 .cuaca-utama img.ikon-meteocons-cuaca{width:48px;height:48px;flex:none;object-fit:contain;
   filter:drop-shadow(0 1px 2px rgba(23,50,74,.4))}
@@ -1157,6 +1157,15 @@ body .bungkus-gulir-agenda.gulir-agenda-bisa:not(.gulir-agenda-digeser):not(.gul
 @media (prefers-reduced-motion:reduce){
   .rotasi-ikon-cuaca{transition:none}
 }
+/* Tema gelap: garis hujan biru gelap Meteocons tenggelam di latar
+   kartu gelap. Halo terang tipis + kecerahan dinaikkan khusus
+   gelap agar hujan/petir/kabut tetap terbaca; terang tidak diubah. */
+html[data-tema="gelap"] .cuaca-utama img.ikon-meteocons-cuaca,
+html[data-tema="gelap"] .item-cuaca img.ikon-meteocons-strip,
+html[data-tema="gelap"] .rotasi-ikon-cuaca{
+  background:radial-gradient(circle at 50% 42%,rgba(219,234,254,.30),rgba(219,234,254,.10) 62%,rgba(219,234,254,0) 78%);
+  border-radius:50%;
+  filter:brightness(1.75) saturate(1.55) drop-shadow(0 0 3px rgba(147,197,253,.85))}
 
 @media (max-width:767px){
   /* Teks 130% (zoom body 1,3): ikon kartu dikecilkan agar tulisan
