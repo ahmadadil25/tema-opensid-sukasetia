@@ -171,7 +171,7 @@
         /* Cuaca: BMKG adm4 sama dengan kartu beranda, cache 30 menit. */
         function ikonCuaca(kondisi) {
             if (/petir/i.test(kondisi)) return 'fa-bolt';
-            if (/hujan/i.test(kondisi)) return 'fa-umbrella';
+            if (/hujan/i.test(kondisi)) return 'fa-tint';
             if (/cerah/i.test(kondisi)) return 'fa-sun-o';
             return 'fa-cloud';
         }
