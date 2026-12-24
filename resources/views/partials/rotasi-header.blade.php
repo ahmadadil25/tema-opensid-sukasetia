@@ -19,6 +19,7 @@
     aria-label="Info tanggal, jadwal sholat, dan cuaca. Ketuk untuk info berikutnya"
     title="Ketuk untuk info berikutnya">
     <i class="fa fa-calendar-o rotasi-ikon" id="rotasi-ikon" aria-hidden="true"></i>
+    <img class="rotasi-ikon-bmkg" id="rotasi-ikon-bmkg" alt="" hidden>
     <span class="rotasi-isi" aria-hidden="true">
         <span class="rotasi-atas" id="rotasi-atas">{{ $rotasi_tanggal }}</span>
         <span class="rotasi-bawah" id="rotasi-bawah">{{ $rotasi_jam }}</span>
@@ -29,6 +30,7 @@
         var kotak = document.getElementById('rotasi-header');
         if (!kotak) return;
         var ikon = document.getElementById('rotasi-ikon');
+        var ikonBmkg = document.getElementById('rotasi-ikon-bmkg');
         var atas = document.getElementById('rotasi-atas');
         var bawah = document.getElementById('rotasi-bawah');
         var zona = 'Asia/Jakarta';
@@ -71,6 +73,21 @@
                 if (s.jenis === 'sholat' && timingsSholat) { slide[tujuan] = slideSholat(timingsSholat); s = slide[tujuan]; }
                 if (s.jenis === 'cuaca') { segarkanSlideCuaca(); periksaCuaca(); s = slide[tujuan]; }
                 ikon.className = 'fa ' + s.ikon + ' rotasi-ikon';
+                /* Slide cuaca memakai ikon resmi BMKG bila sudah
+                   termuat; selain itu ikon Font Awesome lama. */
+                if (s.jenis === 'cuaca' && s.gambarSiap && ikonBmkg) {
+                    if (ikonBmkg.dataset.alamat !== s.gambar) {
+                        ikonBmkg.dataset.alamat = s.gambar;
+                        ikonBmkg.src = s.gambar;
+                    }
+                    ikonBmkg.alt = 'Ikon cuaca ' + s.kondisi + ' dari BMKG';
+                    ikonBmkg.title = 'Cuaca ' + s.kondisi + ' · ikon resmi BMKG';
+                    ikonBmkg.hidden = false;
+                    ikon.hidden = true;
+                } else {
+                    if (ikonBmkg) ikonBmkg.hidden = true;
+                    ikon.hidden = false;
+                }
                 atas.textContent = s.atas;
                 bawah.textContent = s.bawah;
                 kotak.classList.remove('rotasi-ganti');
@@ -171,9 +188,31 @@
             if (k.indexOf('asap') >= 0) return 'Asap';
             return kondisi;
         }
-        function pakaiCuaca(suhu, kondisi) {
+        /* Ikon resmi BMKG dari field image slot (alamat dipakai
+           langsung, nama berkas ber-spasi di-encodeURI). Dimuat di
+           latar dulu; slide baru memakainya sesudah termuat, gagal
+           muat tetap ikon Font Awesome lama tanpa gambar rusak. */
+        var gambarBmkgSiap = {};
+        function siapkanGambarBmkg(url) {
+            if (!url || !/^https:\/\/api-apps\.bmkg\.go\.id\//.test(url)) return null;
+            var alamat = encodeURI(url);
+            if (!(alamat in gambarBmkgSiap)) {
+                gambarBmkgSiap[alamat] = false;
+                var muat = new Image();
+                muat.onload = function () {
+                    gambarBmkgSiap[alamat] = true;
+                    slide.forEach(function (item) { if (item.jenis === 'cuaca' && item.gambar === alamat) item.gambarSiap = true; });
+                    if (slide[indeks] && slide[indeks].jenis === 'cuaca') tampilkan(indeks, false);
+                };
+                muat.onerror = function () { gambarBmkgSiap[alamat] = false; };
+                muat.src = alamat;
+            }
+            return alamat;
+        }
+        function pakaiCuaca(suhu, kondisi, gambar) {
             if (suhu === null || suhu === undefined || !kondisi) return;
-            var s = { jenis: 'cuaca', ikon: ikonCuaca(kondisi), atas: 'Cuaca Sukasetia', bawah: suhu + '° ' + kondisiSingkat(kondisi) };
+            var alamat = siapkanGambarBmkg(gambar);
+            var s = { jenis: 'cuaca', ikon: ikonCuaca(kondisi), kondisi: kondisi, gambar: alamat, gambarSiap: !!(alamat && gambarBmkgSiap[alamat]), atas: 'Cuaca Sukasetia', bawah: suhu + '° ' + kondisiSingkat(kondisi) };
             var ada = -1;
             slide.forEach(function (item, i) { if (item.atas === 'Cuaca Sukasetia') ada = i; });
             if (ada >= 0) slide[ada] = s; else slide.push(s);
@@ -193,7 +232,7 @@
             });
             if (!pilih) return;
             cuacaSedangSegar = true;
-            pakaiCuaca(pilih.t, pilih.kondisi);
+            pakaiCuaca(pilih.t, pilih.kondisi, pilih.gambar);
             cuacaSedangSegar = false;
         }
         var cuacaAmbilTerakhir = 0;
@@ -210,7 +249,7 @@
             if (!paksa) {
                 try {
                     var cache = JSON.parse(localStorage.getItem('rotasi-cuaca-sukasetia') || 'null');
-                    if (cache && Date.now() - cache.waktu < 30 * 60 * 1000) {
+                    if (cache && Date.now() - cache.waktu < 30 * 60 * 1000 && cache.slot && cache.slot.length && cache.slot[0].gambar) {
                         cuacaAmbilTerakhir = cache.waktu;
                         if (cache.slot && cache.slot.length) { slotCuaca = cache.slot; segarkanSlideCuaca(); }
                         else pakaiCuaca(cache.suhu, cache.kondisi);
@@ -227,7 +266,7 @@
                     hasil.data[0].cuaca.forEach(function (hariCuaca) { hariCuaca.forEach(function (slot) { semua.push(slot); }); });
                     if (!semua.length) return;
                     slotCuaca = semua.map(function (slot) {
-                        return { waktu: slot.local_datetime, t: slot.t, kondisi: slot.weather_desc };
+                        return { waktu: slot.local_datetime, t: slot.t, kondisi: slot.weather_desc, gambar: slot.image || null };
                     });
                     try {
                         localStorage.setItem('rotasi-cuaca-sukasetia',
