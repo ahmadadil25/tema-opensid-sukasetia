@@ -50,7 +50,7 @@
             perbarui(); setInterval(perbarui, 1000);
         })
         .catch(function () { document.getElementById('nama-berikutnya').textContent = 'Jadwal sholat belum dapat dimuat'; });
-    function ikonCuaca(kondisi) { if (/petir/i.test(kondisi)) return 'fa-bolt'; if (/hujan/i.test(kondisi)) return 'fa-umbrella'; if (/cerah/i.test(kondisi)) return 'fa-sun-o'; return 'fa-cloud'; }
+    function ikonCuaca(kondisi) { if (/petir/i.test(kondisi)) return 'fa-bolt'; if (/hujan/i.test(kondisi)) return 'fa-tint'; if (/cerah/i.test(kondisi)) return 'fa-sun-o'; return 'fa-cloud'; }
     /* Ikon kondisi resmi BMKG dari field image slot yang sedang
        ditampilkan (varian siang/malam dipilihkan BMKG). Alamatnya
        dipakai langsung, tidak disalin ke aset tema; nama berkas bisa
