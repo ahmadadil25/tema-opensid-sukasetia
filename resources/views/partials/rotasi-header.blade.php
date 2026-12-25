@@ -264,19 +264,44 @@
            segar; slot yang sudah jauh lewat dibuang. */
         function waktuSlotCuaca(slot) { return new Date(String(slot.local_datetime || '').replace(' ', 'T')); }
         function gabungSlotCuaca(lama, segar) {
-            var peta = {};
-            (lama || []).concat(segar || []).forEach(function (slot) {
-                if (slot && slot.local_datetime) peta[slot.local_datetime] = slot;
-            });
             var kini = sekarangJakarta();
-            var daftar = Object.keys(peta).map(function (kunci) { return peta[kunci]; })
-                .sort(function (a, b) { return waktuSlotCuaca(a) - waktuSlotCuaca(b); })
-                .filter(function (slot) {
-                    var selisih = waktuSlotCuaca(slot) - kini;
-                    return selisih > -6 * 3600 * 1000 && selisih < 4 * 24 * 3600 * 1000;
+            function rapikan(daftarSlot) {
+                var peta = {};
+                (daftarSlot || []).forEach(function (slot) {
+                    if (slot && slot.local_datetime) peta[slot.local_datetime] = slot;
                 });
+                return Object.keys(peta).map(function (kunci) { return peta[kunci]; })
+                    .sort(function (a, b) { return waktuSlotCuaca(a) - waktuSlotCuaca(b); });
+            }
+            var daftarSegar = rapikan(segar);
+            var daftar;
+            if (daftarSegar.length) {
+                /* Grid jam analisis BMKG bisa bergeser (mis. cache lama
+                   10.00/13.00/16.00, data segar 11.00/14.00/17.00).
+                   Slot lama masa depan yang tidak segrid dibuang agar
+                   deret tidak selang-seling dua grid; yang dipertahankan
+                   hanya slot lama yang sedang berjalan bila slot itu
+                   hilang dari data segar (slot segar pertama masih di
+                   masa depan), supaya tampilan tidak melompat sebelum
+                   jam slot berikutnya. */
+                var pertamaSegar = waktuSlotCuaca(daftarSegar[0]);
+                var berjalan = null;
+                if (pertamaSegar > kini) {
+                    rapikan(lama).forEach(function (slot) {
+                        var jam = waktuSlotCuaca(slot);
+                        if (jam <= kini && jam < pertamaSegar) berjalan = slot;
+                    });
+                }
+                daftar = (berjalan ? [berjalan] : []).concat(daftarSegar);
+            } else {
+                daftar = rapikan(lama);
+            }
+            daftar = daftar.filter(function (slot) {
+                var selisih = waktuSlotCuaca(slot) - kini;
+                return selisih > -6 * 3600 * 1000 && selisih < 4 * 24 * 3600 * 1000;
+            });
             var mulai = 0;
-            daftar.forEach(function (slot, i) { if (waktuSlotCuaca(slot) <= kini) mulai = i; });
+            daftar.forEach(function (slot, urut) { if (waktuSlotCuaca(slot) <= kini) mulai = urut; });
             return daftar.slice(mulai);
         }
         function bacaCacheSlotCuaca() {
@@ -291,16 +316,24 @@
                    tidak hilang pada kunjungan pertama sesudah ini. */
                 var lama = JSON.parse(localStorage.getItem('rotasi-cuaca-sukasetia') || 'null');
                 if (lama && lama.slot && lama.slot.length) {
-                    slot = gabungSlotCuaca(slot, lama.slot.map(function (item) {
+                    slot = gabungSlotCuaca(slot.concat(lama.slot.map(function (item) {
                         return item.local_datetime ? item : {
                             local_datetime: item.waktu, t: item.t, weather_desc: item.kondisi,
                             image: item.gambar || null, hu: null, ws: null, tp: null
                         };
-                    }));
+                    })), []);
                     waktu = Math.max(waktu, lama.waktu || 0);
                 }
             } catch (e) {}
-            return { waktu: waktu, slot: gabungSlotCuaca(slot, []) };
+            var daftarCache = gabungSlotCuaca(slot, []);
+            /* Cache lama yang terlanjur selang-seling dua grid jam
+               (jarak antar slot bukan 3 jam) jangan ditunggu 30
+               menit: anggap kedaluwarsa agar data segar berikutnya
+               langsung membersihkannya tanpa hapus manual. */
+            for (var urut = 1; urut < daftarCache.length; urut++) {
+                if (waktuSlotCuaca(daftarCache[urut]) - waktuSlotCuaca(daftarCache[urut - 1]) < 2.9 * 3600 * 1000) waktu = 0;
+            }
+            return { waktu: waktu, slot: daftarCache };
         }
         function simpanCacheSlotCuaca(slot, waktu) {
             try {
