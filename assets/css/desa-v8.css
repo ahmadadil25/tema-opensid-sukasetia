@@ -1181,3 +1181,8 @@ html[data-tema="gelap"] .rotasi-ikon-cuaca{
   html[data-akses-teks="130"] .cuaca-utama{flex-wrap:wrap}
   html[data-akses-teks="130"] .kartu-cuaca .kartu-atas .chip-cuaca{flex-direction:column;margin-left:auto}
 }
+
+/* Widget tawk.to uji coba: tahan tak terlihat sampai Chat Petugas dipencet,
+   supaya tombol bawaannya tidak berkedip saat panel Bantuan pertama dibuka. */
+html:not(.tawk-chat-terbuka) iframe[src*="tawk.to"],
+html:not(.tawk-chat-terbuka) iframe[title*="chat widget" i]{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
