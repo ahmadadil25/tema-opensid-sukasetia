@@ -106,6 +106,7 @@
             if (chatLabel) chatLabel.textContent = 'Chat Petugas (Uji Coba)';
         }
         function sembunyikanBubble() {
+            document.documentElement.classList.remove('tawk-chat-terbuka');
             try { if (window.Tawk_API && Tawk_API.hideWidget) Tawk_API.hideWidget(); } catch (e) {}
         }
         function tawkGagal() {
@@ -122,6 +123,8 @@
             try {
                 if (!window.Tawk_API || !Tawk_API.maximize) throw new Error('tawk belum siap');
                 buka(false);
+                document.documentElement.classList.add('tawk-chat-terbuka');
+                if (Tawk_API.showWidget) Tawk_API.showWidget();
                 Tawk_API.maximize();
                 chatReset();
                 chatSetStatus('');
@@ -132,6 +135,9 @@
             tawkState = 'loading';
             window.Tawk_API = window.Tawk_API || {};
             window.Tawk_LoadStart = new Date();
+            /* Sembunyikan sebelum widget sempat tampil, supaya tombol tawk
+               tidak berkedip saat panel Bantuan pertama dibuka. */
+            Tawk_API.onBeforeLoad = sembunyikanBubble;
             Tawk_API.onLoad = function () {
                 if (tawkTimer) { clearTimeout(tawkTimer); tawkTimer = null; }
                 tawkState = 'ready';
