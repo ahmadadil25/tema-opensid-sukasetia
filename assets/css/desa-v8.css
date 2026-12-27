@@ -1411,3 +1411,21 @@ body.modal-open .aksesibilitas,body.modal-open .bar-bawah{visibility:hidden!impo
   
   .umkm-kartu-kerangka .umkm-kartu-isi{min-height:235px}
 }
+
+/* ==========================================================================
+   Foto Lapak beranda di HP asli (27 Des 2026, tangkapan Dil): foto
+   Anyaman 675x1200 portrait memaksa tombol foto ikut tinggi karena
+   gambar di dalamnya height:100% dari tinggi tombol yang belum pasti,
+   aspect-ratio 4/3 kalah oleh isi. Audit cermin kemarin memakai foto
+   tiruan landscape sehingga tidak ketahuan. Sekarang gambar dipasang
+   mutlak memenuhi kotak 4/3 (object-fit cover), placeholder sama
+   tinggi, panah geser sejajar tengah foto (bukan tengah deret yang
+   menimpa tulisan pelapak).
+   ========================================================================== */
+.umkm-beranda-deret{container-type:inline-size}
+.umkm-kartu-foto-tombol{position:relative;overflow:hidden;flex:none;min-height:0}
+.umkm-kartu-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.umkm-kartu-foto-kosong{flex:none;min-height:0;overflow:hidden}
+.umkm-panah{top:calc(clamp(260px,31cqw,340px)*.375)}
+@media (max-width:991px){.umkm-panah{top:calc(46cqw*.375)}}
+@media (max-width:600px){.umkm-panah{top:calc(44cqw*.375)}}
