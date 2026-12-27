@@ -173,11 +173,26 @@
             }
 
             function fotoAsli(fotoList) {
-                // Placeholder bawaan OpenSID (404-image-not-found) bukan
-                // foto produk; perlakukan sebagai belum berfoto.
+                // Placeholder bawaan OpenSID bukan foto produk, tetapi
+                // SEMUA URL foto asli ikut memuat parameter
+                // default=images/404-image-not-found.jpg sebagai cadangan.
+                // Jadi yang diperiksa hanya parameter path-nya: produk
+                // belum berfoto bila path-nya sendiri berkas 404 itu.
                 return (fotoList || []).filter(function(f) {
-                    return f && f.indexOf('404-image-not-found') === -1;
+                    if (!f) return false;
+                    var cocok = /[?&]path=([^&]+)/.exec(f);
+                    var berkas = cocok ? decodeURIComponent(cocok[1]) : f;
+                    return berkas.indexOf('404-image-not-found') === -1;
                 });
+            }
+
+            function placeholderFoto() {
+                var kosong = buatEl('div', 'lapak-foto-kosong');
+                var ikon = buatEl('i', 'fa fa-image');
+                ikon.setAttribute('aria-hidden', 'true');
+                kosong.appendChild(ikon);
+                kosong.appendChild(buatEl('span', null, 'Foto menyusul'));
+                return kosong;
             }
 
             function kartuProduk(item) {
@@ -197,8 +212,19 @@
                         tombolFoto.setAttribute('aria-label', 'Lihat foto ' + a.nama);
                         var img = buatEl('img', 'lapak-foto-gambar');
                         img.loading = 'lazy';
-                        img.src = src;
                         img.alt = 'Foto ' + a.nama;
+                        img.addEventListener('error', function() {
+                            // Foto gagal dimuat: tampilkan placeholder rapi,
+                            // bukan kotak kosong.
+                            if (foto.length === 1) {
+                                bungkusFoto.textContent = '';
+                                bungkusFoto.appendChild(placeholderFoto());
+                            } else {
+                                tombolFoto.textContent = '';
+                                tombolFoto.appendChild(placeholderFoto());
+                            }
+                        });
+                        img.src = src;
                         tombolFoto.appendChild(img);
                         tombolFoto.addEventListener('click', function() {
                             bukaOverlay(foto, a.nama, i, tombolFoto);
@@ -208,12 +234,7 @@
                     });
                     bungkusFoto.appendChild(slider);
                 } else {
-                    var kosong = buatEl('div', 'lapak-foto-kosong');
-                    var ikon = buatEl('i', 'fa fa-image');
-                    ikon.setAttribute('aria-hidden', 'true');
-                    kosong.appendChild(ikon);
-                    kosong.appendChild(buatEl('span', null, 'Foto menyusul'));
-                    bungkusFoto.appendChild(kosong);
+                    bungkusFoto.appendChild(placeholderFoto());
                 }
                 kartu.appendChild(bungkusFoto);
 
