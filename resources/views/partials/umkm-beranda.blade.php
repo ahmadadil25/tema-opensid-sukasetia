@@ -230,15 +230,23 @@
             var isi = document.createElement('div');
             isi.className = 'umkm-kartu-isi';
 
+            // Slot kategori selalu ada (disembunyikan bila kosong) supaya
+            // posisi nama/harga/pelapak sejajar antar kartu.
+            var kat = document.createElement('span');
             if (a.kategori && a.kategori.kategori) {
-                var kat = document.createElement('span');
                 kat.className = 'umkm-kartu-kategori';
                 kat.textContent = a.kategori.kategori;
-                isi.appendChild(kat);
+                kat.title = a.kategori.kategori;
+            } else {
+                kat.className = 'umkm-kartu-kategori kosong';
+                kat.textContent = 'Kategori';
+                kat.setAttribute('aria-hidden', 'true');
             }
+            isi.appendChild(kat);
 
             var judul = document.createElement('h3');
             judul.textContent = teks(a.nama);
+            judul.title = teks(a.nama);
             isi.appendChild(judul);
 
             var hargaNilai = Number(a.harga);
@@ -269,12 +277,17 @@
             isi.appendChild(harga);
 
             var penjual = a.pelapak && a.pelapak.penduduk ? teks(a.pelapak.penduduk.nama) : '';
+            var p = document.createElement('p');
             if (penjual) {
-                var p = document.createElement('p');
                 p.className = 'umkm-kartu-penjual';
                 p.textContent = penjual;
-                isi.appendChild(p);
+                p.title = penjual;
+            } else {
+                p.className = 'umkm-kartu-penjual kosong';
+                p.textContent = '\u00a0';
+                p.setAttribute('aria-hidden', 'true');
             }
+            isi.appendChild(p);
 
             if (a.pesan_wa) {
                 var beli = document.createElement('a');
