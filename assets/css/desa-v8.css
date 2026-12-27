@@ -175,7 +175,20 @@ html[data-tema="gelap"] .sotk-halaman { --sotk-gelap: #0f2a20; --sotk-hijau: #5C
 .umkm-beranda-grid::-webkit-scrollbar { display: none; }
 .umkm-beranda-grid:active { cursor: grabbing; }
 .umkm-kartu { flex: 0 0 clamp(260px, 31%, 340px); scroll-snap-align: start; background: var(--perm, #fff); border: 1px solid var(--garis, rgba(0,0,0,.08)); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
-.umkm-kartu-foto { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: var(--perm-2, #eee); }
+.umkm-kartu-foto { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--perm-2, #eee); }
+.umkm-kartu-foto-tombol { display: block; width: 100%; aspect-ratio: 4/3; padding: 0; border: 0; background: var(--perm-2, #eee); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.umkm-kartu-foto-tombol:focus-visible { outline: 3px solid #f5c542; outline-offset: -3px; }
+.umkm-kartu-foto-kosong { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 100%; aspect-ratio: 4/3; background: var(--perm-2, #eee); color: var(--redup, #666); font-size: 14px; font-weight: 600; }
+.umkm-kartu-foto-kosong i { font-size: 34px; opacity: .55; }
+.umkm-kartu-harga-coret { color: #c0392b; text-decoration: line-through; font-weight: 600; }
+.umkm-kartu-satuan { color: var(--redup, #666); font-weight: 600; }
+.umkm-kartu-kerangka { pointer-events: none; }
+.umkm-kartu-kerangka .umkm-kartu-isi { min-height: 166px; }
+.umkm-kartu-kerangka .umkm-kerangka-baris:last-child { margin-top: auto; width: 70%; }
+.umkm-kerangka-baris { display: block; height: 14px; border-radius: 7px; background: var(--perm-2, #e6ece9); }
+.umkm-kerangka-baris.pendek { width: 55%; }
+#umkm-overlay-posisi { font-size: 13px; font-weight: 500; color: rgba(242,247,244,.75); }
+html[data-akses-teks="130"] #umkm-overlay-posisi { font-size: 15px; }
 .umkm-kartu-isi { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .umkm-kartu-kategori { align-self: flex-start; padding: 3px 12px; border-radius: 999px; border: 1px solid var(--garis-kuat, rgba(0,0,0,.15)); color: var(--redup, #666); font-size: 12px; font-weight: 600; }
 .umkm-kartu h3 { margin: 2px 0 0; font-size: 18px; font-weight: 600; color: var(--judul, inherit); }
@@ -184,7 +197,16 @@ html[data-tema="gelap"] .sotk-halaman { --sotk-gelap: #0f2a20; --sotk-hijau: #5C
 .umkm-kartu-beli { margin-top: auto; align-self: flex-start; display: inline-block; padding: 8px 18px; border-radius: 999px; background: var(--aksen, #12b886); color: var(--gelap, #06231a) !important; font-weight: 600; font-size: 14px; text-decoration: none !important; }
 .umkm-kartu-beli.nonaktif { background: transparent; border: 1px solid var(--garis-kuat, rgba(0,0,0,.2)); color: var(--redup, #666) !important; }
 @media (max-width: 991px) { .umkm-kartu { flex-basis: 46%; } }
-@media (max-width: 600px) { .umkm-kartu { flex-basis: 82%; } }
+@media (max-width: 600px) {
+    /* Dua kartu ringkas terlihat + intipan kartu berikutnya. */
+    .umkm-kartu { flex-basis: 44%; }
+    .umkm-kartu-isi { padding: 12px 12px 14px; }
+    .umkm-kartu h3 { font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+    .umkm-kartu-harga { font-size: 14px; }
+    .umkm-kartu-penjual { font-size: 12.5px; overflow-wrap: anywhere; }
+    .umkm-kartu-beli { padding: 7px 12px; font-size: 13px; }
+    .umkm-kartu-kerangka .umkm-kartu-isi { min-height: 206px; }
+}
 .umkm-beranda-deret { position: relative; }
 .umkm-panah { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--garis-kuat, rgba(0,0,0,.18)); background: var(--perm, #fff); color: var(--judul, inherit); font-size: 15px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.28); transition: filter .15s ease, opacity .15s ease; -webkit-tap-highlight-color: transparent; }
 .umkm-panah-kiri { left: 2px; }
@@ -568,7 +590,7 @@ html[data-tema="gelap"].akses-kontras body .helpdesk .helpdesk-panel{background:
   html[data-akses-teks="130"] .agenda-kegiatan .nav-tabs{flex-wrap:wrap}
   html[data-akses-teks="130"] .agenda-kegiatan .nav-tabs>li>a{padding:6px 11px!important;font-size:12.5px!important;white-space:nowrap}
   /* UMKM + jadwal sholat */
-  html[data-akses-teks="130"] .umkm-kartu{flex-basis:88%!important}
+  html[data-akses-teks="130"] .umkm-kartu{flex-basis:44%!important}
   html[data-akses-teks="130"] .daftar-sholat{grid-template-columns:repeat(3,1fr)!important}
   /* Halaman dalam: isi selebar layar, tidak menyempit di tengah */
   html[data-akses-teks="115"] body.tanpa-hero .tata-utama>[class*="col-"],
