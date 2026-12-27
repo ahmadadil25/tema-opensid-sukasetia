@@ -7,9 +7,10 @@
     </h2>
     <ul class="daftar-aparatur" tabindex="0" aria-label="Daftar aparatur desa, geser menyamping untuk melihat semuanya">
         @foreach (collect($aparatur_desa['daftar_perangkat']) as $data)
+            @php $jabatan_tampil = str_replace('Kepala Wilayah', 'Kawil', $data['jabatan']); @endphp
             <li>
                 <img data-src="{{ $data['foto'] }}" src="{{ asset('images/img-loader.gif') }}" class="yall_lazy" alt="{{ $data['nama'] }}" loading="lazy" decoding="async">
-                <span><b>{{ $data['nama'] }}</b><small>{{ $data['jabatan'] }}</small></span>
+                <span><b title="{{ $data['nama'] }}">{{ $data['nama'] }}</b><small title="{{ $data['jabatan'] }}">{{ $jabatan_tampil }}</small></span>
             </li>
         @endforeach
     </ul>
