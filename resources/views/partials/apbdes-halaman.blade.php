@@ -90,7 +90,7 @@
         <p class="apbdes-catatan">Persentase adalah realisasi dibandingkan anggaran. Rincian per kegiatan dapat ditanyakan ke Pemerintah Desa.</p>
     @else
         <div class="apbdes-kosong">
-            <p class="teks-berjalan" tabindex="0"><span class="teks-berjalan-rel"><span class="teks-berjalan-isi">Anggaran dan realisasi APBDes <strong>belum tersedia</strong> di website ini. Dokumen anggarannya belum dimasukkan, jadi belum ada angka yang bisa ditampilkan. Bagian ini akan terisi sendiri begitu Pemerintah Desa memasukkan data keuangan ke sistem.</span><span class="teks-berjalan-isi" aria-hidden="true">Anggaran dan realisasi APBDes <strong>belum tersedia</strong> di website ini. Dokumen anggarannya belum dimasukkan, jadi belum ada angka yang bisa ditampilkan. Bagian ini akan terisi sendiri begitu Pemerintah Desa memasukkan data keuangan ke sistem.</span></span></p>
+            <p>Anggaran dan realisasi APBDes <strong>belum tersedia</strong> karena dokumen anggarannya belum dimasukkan. Akan terisi sendiri begitu Pemerintah Desa memasukkan data keuangan ke sistem.</p>
         </div>
     @endif
 </div>
