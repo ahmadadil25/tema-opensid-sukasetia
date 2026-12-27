@@ -1245,7 +1245,7 @@ html:not(.tawk-chat-terbuka) iframe[title*="chat widget" i]{visibility:hidden!im
    jarak antar-blok (#contentwrapper > * + *) memberi margin-top 40/64px
    yang menggeser latar fixed dari tepi atas (keluhan Dil 27 Des 2026).
    ========================================================================== */
-.galeri-overlay{position:fixed;inset:0;z-index:1005;display:flex;align-items:center;
+.galeri-overlay{position:fixed;inset:0;z-index:100001;display:flex;align-items:center;
   justify-content:center;margin:0!important;
   padding:calc(20px + env(safe-area-inset-top,0px)) 76px calc(20px + env(safe-area-inset-bottom,0px));
   background:rgba(8,18,14,.93);animation:galeri-overlay-masuk .18s ease}
@@ -1344,3 +1344,20 @@ html[data-akses-teks="130"] #lapak-overlay-posisi{font-size:15px}
   body #produk-list .lapak-aksi>.btn{flex:1 1 auto;padding-left:6px;padding-right:6px}
   #form-cari .form-control,#form-cari .btn{margin-bottom:8px;max-width:100%}
 }
+
+/* ==========================================================================
+   Overlay foto kunci scroll (27 Des 2026, keluhan Dil): tombol kembali
+   ke atas z-index 99999 muncul di atas overlay (1005) dan halaman
+   belakang masih bisa discroll karena kunci lama hanya overflow body,
+   padahal penggulirnya html. Sekarang overlay 100001, html+body
+   terkunci selama overlay/modal terbuka, tombol melayang + bar bawah
+   disembunyikan dan tidak bisa diklik, kembali seperti semula sesudah
+   ditutup. Keterangan panjang tetap bisa digulir di dalam overlay.
+   ========================================================================== */
+html.overlay-foto-terbuka,html.overlay-foto-terbuka body{overflow:hidden!important;overscroll-behavior:none}
+.galeri-overlay{overscroll-behavior:contain}
+.galeri-overlay-keterangan{max-height:24dvh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 4px}
+body.overlay-foto-terbuka .scrollToTop,body.overlay-foto-terbuka .helpdesk,
+body.overlay-foto-terbuka .aksesibilitas,body.overlay-foto-terbuka .bar-bawah,
+body.modal-open .scrollToTop,body.modal-open .helpdesk,
+body.modal-open .aksesibilitas,body.modal-open .bar-bawah{visibility:hidden!important;pointer-events:none!important}
