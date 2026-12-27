@@ -1429,3 +1429,31 @@ body.modal-open .aksesibilitas,body.modal-open .bar-bawah{visibility:hidden!impo
 .umkm-panah{top:calc(clamp(260px,31cqw,340px)*.375)}
 @media (max-width:991px){.umkm-panah{top:calc(46cqw*.375)}}
 @media (max-width:600px){.umkm-panah{top:calc(44cqw*.375)}}
+
+/* ==========================================================================
+   Hero beranda Curug Badak (27 Des 2026, keputusan Dil): foto sampul
+   album Galeri "Curug Badak" (1600x1200, air terjun utama di kanan).
+   Posisi latar digeser agar air terjun utama terlihat di kanan teks
+   desktop dan tetap terlihat di crop portrait HP; label keterangan
+   foto kaca di kanan bawah, di atas kartu akses cepat yang menimpa
+   dasar hero. Teks sambutan tetap di atas gradasi gelap kiri.
+   ========================================================================== */
+body .hero-foto{
+  background:
+    linear-gradient(to bottom, rgba(14,19,16,.72), rgba(14,19,16,0)) top / 100% 190px no-repeat,
+    linear-gradient(to top, rgba(14,19,16,.55), rgba(14,19,16,0) 38%) 0 0 / 100% 100% no-repeat,
+    linear-gradient(90deg, rgba(14,19,16,.9) 0%, rgba(14,19,16,.82) 30%, rgba(14,19,16,.28) 62%, rgba(14,19,16,0) 100%) 0 0 / 100% 100% no-repeat,
+    var(--hero-foto, linear-gradient(135deg,#0b3d2c,#1b6e52)) 72% center / cover no-repeat !important;
+}
+.hero-keterangan-foto{
+  position:absolute;right:20px;bottom:76px;z-index:2;
+  display:inline-flex;align-items:center;gap:7px;max-width:calc(100% - 40px);
+  padding:7px 13px;border-radius:999px;
+  background:rgba(8,28,22,.55);border:1px solid rgba(255,255,255,.35);
+  color:#fff;font-size:12.5px;font-weight:600;line-height:1.35;
+  backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);
+}
+@media (max-width:991px){
+  body .hero-foto{background-position:0 0,0 0,0 0,68% center !important}
+  .hero-keterangan-foto{right:14px;bottom:82px;font-size:11.5px;padding:6px 11px}
+}

@@ -24,9 +24,38 @@
             $url_pendaftaran_mandiri = null;
         }
         $nama_desa_lengkap = ucwords(setting('sebutan_desa')) . ' ' . $desa['nama_desa'];
-        // Foto hero: foto pertama yang tersedia dari artikel bertanda slider. Kosong -> ilustrasi bawaan (tema.css).
+        // Foto hero beranda: sampul album Galeri "Curug Badak" dari panel
+        // admin (keputusan Dil 27 Des 2026, menggantikan foto padi artikel
+        // slider). Operator mengganti sampul album itu, hero ikut berubah
+        // tanpa edit tema. Album tidak ada/berkas hilang -> foto slider
+        // artikel seperti sebelumnya, lalu ilustrasi bawaan (tema.css).
         $hero_gambar = null;
-        if (!empty($slider_gambar['gambar'])) {
+        $hero_keterangan = null;
+        try {
+            $album_curug = \App\Models\Galeri::where('parrent', 0)
+                ->where('enabled', 1)
+                ->where('nama', 'Curug Badak')
+                ->orderBy('urut')
+                ->first()
+                ?? \App\Models\Galeri::where('parrent', 0)
+                    ->where('enabled', 1)
+                    ->where('slider', 1)
+                    ->orderBy('urut')
+                    ->first();
+            if (!empty($album_curug?->gambar)) {
+                foreach (['', 'sedang_'] as $awalan) {
+                    $f = 'desa/upload/galeri/' . $awalan . $album_curug->gambar;
+                    if (!$hero_gambar && is_file($f)) {
+                        $hero_gambar = base_url($f);
+                        $hero_keterangan = 'Wisata ' . trim($album_curug->nama) . ', ' . $nama_desa_lengkap;
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            $hero_gambar = null;
+            $hero_keterangan = null;
+        }
+        if (!$hero_gambar && !empty($slider_gambar['gambar'])) {
             foreach ($slider_gambar['gambar'] as $g) {
                 foreach (['', 'sedang_'] as $awalan) {
                     $f = $slider_gambar['lokasi'] . $awalan . $g['gambar'];
@@ -53,6 +82,9 @@
                     <a class="tautan-hero" href="{{ site_url('artikel/2026/12/14/profil-desa-sukasetia') }}">Pelajari Selengkapnya</a>
                 </div>
             </div>
+            @if ($hero_keterangan)
+                <span class="hero-keterangan-foto"><i class="fa fa-picture-o"></i> {{ $hero_keterangan }}</span>
+            @endif
         </section>
         <nav class="akses-cepat" aria-label="Akses cepat">
             <div class="container">
