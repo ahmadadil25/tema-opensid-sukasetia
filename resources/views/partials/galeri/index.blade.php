@@ -21,9 +21,9 @@
          tidak pindah tab. Ditutup tombol X, klik latar, atau Esc. --}}
     <div id="galeri-overlay" class="galeri-overlay" hidden role="dialog" aria-modal="true" aria-label="Foto galeri">
         <button type="button" id="galeri-overlay-tutup" class="galeri-overlay-tombol galeri-overlay-tutup"
-            aria-label="Tutup foto">&times;</button>
+            aria-label="Tutup foto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <button type="button" id="galeri-overlay-sebelumnya" class="galeri-overlay-tombol galeri-overlay-sebelumnya"
-            aria-label="Foto sebelumnya">&lsaquo;</button>
+            aria-label="Foto sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15.25 5L8.75 12l6.5 7"/></svg></button>
         <figure class="galeri-overlay-isi">
             <img id="galeri-overlay-gambar" alt="">
             <figcaption class="galeri-overlay-keterangan">
@@ -32,7 +32,7 @@
             </figcaption>
         </figure>
         <button type="button" id="galeri-overlay-sesudahnya" class="galeri-overlay-tombol galeri-overlay-sesudahnya"
-            aria-label="Foto sesudahnya">&rsaquo;</button>
+            aria-label="Foto sesudahnya"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.75 5l6.5 7-6.5 7"/></svg></button>
     </div>
 @endsection
 
