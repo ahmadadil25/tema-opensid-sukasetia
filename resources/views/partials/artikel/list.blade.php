@@ -12,7 +12,27 @@
             $penulis = '';
         }
     }
+    // Di daftar, kolom kategori berisi id kategori (bukan nama);
+    // selesaikan ke nama kategori panel admin, gagal = chip disembunyikan
+    // daripada menampilkan angka id ke warga.
     $kategori_artikel = trim((string) ($post['kategori'] ?? ''));
+    if ($kategori_artikel !== '' && is_numeric($kategori_artikel)) {
+        $nama_kategori = '';
+        foreach (collect($menu_kiri ?? []) as $kat) {
+            if ((string) ($kat['id'] ?? '') === $kategori_artikel) {
+                $nama_kategori = trim((string) ($kat['kategori'] ?? ''));
+                break;
+            }
+        }
+        if ($nama_kategori === '') {
+            try {
+                $nama_kategori = trim((string) (\App\Models\Kategori::find($kategori_artikel)->kategori ?? ''));
+            } catch (\Throwable $e) {
+                $nama_kategori = '';
+            }
+        }
+        $kategori_artikel = $nama_kategori;
+    }
 @endphp
 <article class="artikel-item">
     <a class="foto" href="{{ $post->url_slug }}" title="Baca selengkapnya" tabindex="-1" aria-hidden="true">
