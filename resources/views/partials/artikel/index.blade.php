@@ -32,12 +32,12 @@
         $hero_gambar = null;
         $hero_keterangan = null;
         try {
-            $album_curug = \App\Models\Galeri::where('parrent', 0)
+            $album_curug = \App\Models\Galery::where('parrent', 0)
                 ->where('enabled', 1)
                 ->where('nama', 'Curug Badak')
                 ->orderBy('urut')
                 ->first()
-                ?? \App\Models\Galeri::where('parrent', 0)
+                ?? \App\Models\Galery::where('parrent', 0)
                     ->where('enabled', 1)
                     ->where('slider', 1)
                     ->orderBy('urut')
