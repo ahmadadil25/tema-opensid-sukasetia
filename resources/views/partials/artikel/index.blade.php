@@ -132,6 +132,21 @@
                 <h2>{{ $title }}</h2>
                 @if ($beranda)
                     <p class="subjudul-bagian">Informasi resmi, program desa, dan dokumentasi kegiatan masyarakat Sukasetia.</p>
+                @else
+                    @php
+                        // Jumlah berita dinamis dari paginator halaman
+                        // kategori/pencarian; tidak ada paginator = hanya
+                        // keterangan, tanpa angka karangan.
+                        $jumlah_berita = null;
+                        try {
+                            if (isset($links) && is_object($links) && method_exists($links, 'total')) {
+                                $jumlah_berita = $links->total();
+                            }
+                        } catch (\Throwable $e) {
+                            $jumlah_berita = null;
+                        }
+                    @endphp
+                    <p class="subjudul-bagian">Informasi resmi dan dokumentasi kegiatan masyarakat Sukasetia.@if ($jumlah_berita !== null) <span class="jumlah-berita">{{ $jumlah_berita }} berita</span>@endif</p>
                 @endif
             </div>
             @php
