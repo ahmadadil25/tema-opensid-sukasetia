@@ -3,7 +3,8 @@
 
 @section('content')
     <div class="single_category wow fadeInDown">
-        <h2> <span class="bold_line"><span></span></span> <span class="solid_line"></span> <span class="title_text">Lapak</span></h2>
+        <h2> <span class="bold_line"><span></span></span> <span class="solid_line"></span> <span class="title_text">Lapak UMKM</span></h2>
+        <p class="subjudul-lapak" id="subjudul-lapak">Produk UMKM warga Desa Sukasetia.</p>
     </div>
 
     <div class="box box-primary">
@@ -11,10 +12,10 @@
             <form id="form-cari" class="form-inline text-center">
                 <div class="row">
                     <div class="col-sm-12">
-                        <select class="form-control select2" id="id_kategori" name="id_kategori">
+                        <select class="form-control select2" id="id_kategori" name="id_kategori" aria-label="Kategori produk">
                             <option selected value="">Semua Kategori</option>
                         </select>
-                        <input type="text" id="search" name="search" maxlength="50" class="form-control" placeholder="Cari Produk">
+                        <input type="text" id="search" name="search" maxlength="50" class="form-control" placeholder="Cari Produk" aria-label="Cari produk">
                         <button type="button" id="btn-cari" class="btn btn-primary">Cari</button>
                         <button type="button" id="btn-semua" class="btn btn-success" style="display: none;">Tampil Semua</button>
                     </div>
@@ -23,11 +24,30 @@
         </div>
         <br />
 
-        <div class="row" id="produk-list">
+        <div class="row" id="produk-list" aria-live="polite">
         </div>
     </div>
 
     @include('theme::commons.pagination')
+
+    {{-- Overlay foto produk: klik foto tampil timbul di halaman yang sama,
+         tidak pindah tab. Ditutup tombol X, klik latar, atau Esc.
+         Kelas galeri-overlay dipakai ulang agar gayanya sama persis. --}}
+    <div id="lapak-overlay" class="galeri-overlay" hidden role="dialog" aria-modal="true" aria-label="Foto produk">
+        <button type="button" id="lapak-overlay-tutup" class="galeri-overlay-tombol galeri-overlay-tutup"
+            aria-label="Tutup foto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button type="button" id="lapak-overlay-sebelumnya" class="galeri-overlay-tombol galeri-overlay-sebelumnya"
+            aria-label="Foto sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15.25 5L8.75 12l6.5 7"/></svg></button>
+        <figure class="galeri-overlay-isi">
+            <img id="lapak-overlay-gambar" alt="">
+            <figcaption class="galeri-overlay-keterangan">
+                <span id="lapak-overlay-judul"></span>
+                <span id="lapak-overlay-posisi"></span>
+            </figcaption>
+        </figure>
+        <button type="button" id="lapak-overlay-sesudahnya" class="galeri-overlay-tombol galeri-overlay-sesudahnya"
+            aria-label="Foto sesudahnya"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.75 5l6.5 7-6.5 7"/></svg></button>
+    </div>
 
     <div class='modal fade' id="modalLokasi" tabindex='-1' role='dialog' aria-labelledby='myModalLabel' aria-hidden='true'>
         <div class='modal-dialog'>
@@ -51,129 +71,303 @@
                 var kategori = data.data;
                 var select = $('#id_kategori');
                 kategori.forEach(function(item) {
-                    select.append('<option value="' + item.id + '">' + item.attributes.kategori + '</option>');
+                    var opsi = document.createElement('option');
+                    opsi.value = item.id;
+                    opsi.textContent = item.attributes.kategori;
+                    select.append(opsi);
                 });
             });
 
-            function loadProduk(params = {}) {
+            // Overlay foto produk, pola sama dengan overlay Galeri.
+            var overlay = document.getElementById('lapak-overlay');
+            var overlayGambar = document.getElementById('lapak-overlay-gambar');
+            var overlayJudul = document.getElementById('lapak-overlay-judul');
+            var overlayPosisi = document.getElementById('lapak-overlay-posisi');
+            var tombolTutup = document.getElementById('lapak-overlay-tutup');
+            var tombolSebelumnya = document.getElementById('lapak-overlay-sebelumnya');
+            var tombolSesudahnya = document.getElementById('lapak-overlay-sesudahnya');
+            var fotoProduk = [];
+            var namaProdukOverlay = '';
+            var indeksFoto = 0;
+            var pemicuFoto = null;
+            var gulirTerkunci = '';
 
+            function tampilFoto() {
+                if (!fotoProduk.length) return;
+                overlayGambar.src = fotoProduk[indeksFoto];
+                overlayGambar.alt = 'Foto ' + namaProdukOverlay;
+                overlayJudul.textContent = namaProdukOverlay;
+                overlayPosisi.textContent = fotoProduk.length > 1
+                    ? 'Foto ' + (indeksFoto + 1) + ' dari ' + fotoProduk.length : '';
+                var banyak = fotoProduk.length > 1;
+                tombolSebelumnya.hidden = !banyak;
+                tombolSesudahnya.hidden = !banyak;
+            }
+
+            function geserFoto(delta) {
+                if (fotoProduk.length < 2) return;
+                indeksFoto = (indeksFoto + delta + fotoProduk.length) % fotoProduk.length;
+                tampilFoto();
+            }
+
+            function bukaOverlay(foto, nama, indeks, pemicu) {
+                if (!foto.length) return;
+                fotoProduk = foto;
+                namaProdukOverlay = nama;
+                indeksFoto = indeks || 0;
+                pemicuFoto = pemicu || null;
+                tampilFoto();
+                overlay.hidden = false;
+                gulirTerkunci = document.body.style.overflow;
+                document.body.style.overflow = 'hidden';
+                tombolTutup.focus();
+            }
+
+            function tutupOverlay() {
+                if (overlay.hidden) return;
+                overlay.hidden = true;
+                overlayGambar.removeAttribute('src');
+                document.body.style.overflow = gulirTerkunci;
+                if (pemicuFoto) pemicuFoto.focus();
+                pemicuFoto = null;
+            }
+
+            tombolTutup.addEventListener('click', tutupOverlay);
+            tombolSebelumnya.addEventListener('click', function() { geserFoto(-1); });
+            tombolSesudahnya.addEventListener('click', function() { geserFoto(1); });
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) tutupOverlay();
+            });
+            document.addEventListener('keydown', function(e) {
+                if (overlay.hidden) return;
+                if (e.key === 'Escape') tutupOverlay();
+                else if (e.key === 'ArrowLeft') geserFoto(-1);
+                else if (e.key === 'ArrowRight') geserFoto(1);
+                else if (e.key === 'Tab') {
+                    var tombol = [tombolTutup, tombolSebelumnya, tombolSesudahnya]
+                        .filter(function(t) { return !t.hidden; });
+                    var kini = tombol.indexOf(document.activeElement);
+                    e.preventDefault();
+                    var berikut = e.shiftKey
+                        ? (kini <= 0 ? tombol.length - 1 : kini - 1)
+                        : (kini === tombol.length - 1 ? 0 : kini + 1);
+                    tombol[berikut].focus();
+                }
+            });
+            var sentuhAwalX = null;
+            overlay.addEventListener('touchstart', function(e) {
+                sentuhAwalX = e.changedTouches[0].clientX;
+            }, { passive: true });
+            overlay.addEventListener('touchend', function(e) {
+                if (sentuhAwalX === null) return;
+                var geser = e.changedTouches[0].clientX - sentuhAwalX;
+                sentuhAwalX = null;
+                if (Math.abs(geser) > 40) geserFoto(geser < 0 ? 1 : -1);
+            }, { passive: true });
+
+            function buatEl(tag, kelas, teks) {
+                var el = document.createElement(tag);
+                if (kelas) el.className = kelas;
+                if (teks !== undefined && teks !== null) el.textContent = teks;
+                return el;
+            }
+
+            function fotoAsli(fotoList) {
+                // Placeholder bawaan OpenSID (404-image-not-found) bukan
+                // foto produk; perlakukan sebagai belum berfoto.
+                return (fotoList || []).filter(function(f) {
+                    return f && f.indexOf('404-image-not-found') === -1;
+                });
+            }
+
+            function kartuProduk(item) {
+                var a = item.attributes;
+                var foto = fotoAsli(a.foto);
+                var kolom = buatEl('div', 'lapak-kolom');
+                var kartu = buatEl('div', 'card lapak-kartu');
+
+                // Foto rasio seragam 4:3, klik membuka overlay.
+                var bungkusFoto = buatEl('div', 'lapak-foto');
+                if (foto.length) {
+                    var slider = buatEl('div', 'slick_slider lapak-slider');
+                    foto.forEach(function(src, i) {
+                        var slide = buatEl('div', 'item');
+                        var tombolFoto = buatEl('button', 'lapak-foto-tombol');
+                        tombolFoto.type = 'button';
+                        tombolFoto.setAttribute('aria-label', 'Lihat foto ' + a.nama);
+                        var img = buatEl('img', 'lapak-foto-gambar');
+                        img.loading = 'lazy';
+                        img.src = src;
+                        img.alt = 'Foto ' + a.nama;
+                        tombolFoto.appendChild(img);
+                        tombolFoto.addEventListener('click', function() {
+                            bukaOverlay(foto, a.nama, i, tombolFoto);
+                        });
+                        slide.appendChild(tombolFoto);
+                        slider.appendChild(slide);
+                    });
+                    bungkusFoto.appendChild(slider);
+                } else {
+                    var kosong = buatEl('div', 'lapak-foto-kosong');
+                    var ikon = buatEl('i', 'fa fa-image');
+                    ikon.setAttribute('aria-hidden', 'true');
+                    kosong.appendChild(ikon);
+                    kosong.appendChild(buatEl('span', null, 'Foto menyusul'));
+                    bungkusFoto.appendChild(kosong);
+                }
+                kartu.appendChild(bungkusFoto);
+
+                var isi = buatEl('div', 'card-body lapak-isi');
+                if (a.kategori && a.kategori.kategori) {
+                    isi.appendChild(buatEl('span', 'lapak-chip', a.kategori.kategori));
+                }
+                isi.appendChild(buatEl('h4', 'lapak-nama', a.nama));
+
+                // Harga draf bisa null; coret hanya bila diskon asli
+                // (0 < harga_diskon < harga), bukan harga yang sama.
+                var hargaNilai = Number(a.harga);
+                var diskonNilai = Number(a.harga_diskon);
+                var adaHarga = a.harga !== null && a.harga !== '' && hargaNilai > 0;
+                var adaDiskon = adaHarga && diskonNilai > 0 && diskonNilai < hargaNilai;
+                var hargaEl = buatEl('h6', 'lapak-harga');
+                if (adaHarga) {
+                    hargaEl.appendChild(document.createTextNode(
+                        formatRupiah(adaDiskon ? diskonNilai : hargaNilai, 'Rp ')));
+                    if (adaDiskon) {
+                        var coret = buatEl('small', 'lapak-harga-coret',
+                            formatRupiah(hargaNilai, 'Rp '));
+                        hargaEl.appendChild(document.createTextNode(' '));
+                        hargaEl.appendChild(coret);
+                    }
+                    if (a.satuan) {
+                        hargaEl.appendChild(buatEl('span', 'lapak-satuan', ' / ' + a.satuan));
+                    }
+                } else {
+                    hargaEl.textContent = 'Harga menyusul';
+                }
+                isi.appendChild(hargaEl);
+
+                var deskripsi = buatEl('p', 'card-text lapak-deskripsi');
+                deskripsi.appendChild(buatEl('b', null, 'Deskripsi:'));
+                deskripsi.appendChild(document.createElement('br'));
+                deskripsi.appendChild(document.createTextNode(a.deskripsi || ''));
+                isi.appendChild(deskripsi);
+
+                var kaki = buatEl('div', 'lapak-kaki');
+                var grup = buatEl('div', 'btn-group lapak-aksi');
+                if (a.pesan_wa) {
+                    var beli = buatEl('a', 'btn btn-sm btn-success');
+                    beli.href = a.pesan_wa;
+                    beli.rel = 'noopener noreferrer';
+                    beli.target = '_blank';
+                    beli.title = 'WhatsApp';
+                    var ikonWa = buatEl('i', 'fa fa-whatsapp');
+                    ikonWa.setAttribute('aria-hidden', 'true');
+                    beli.appendChild(ikonWa);
+                    beli.appendChild(document.createTextNode(' Beli'));
+                    grup.appendChild(beli);
+                } else {
+                    var waMati = buatEl('button', 'btn btn-sm btn-default');
+                    waMati.type = 'button';
+                    waMati.disabled = true;
+                    waMati.title = 'Nomor WhatsApp penjual menyusul';
+                    var ikonWaMati = buatEl('i', 'fa fa-whatsapp');
+                    ikonWaMati.setAttribute('aria-hidden', 'true');
+                    waMati.appendChild(ikonWaMati);
+                    waMati.appendChild(document.createTextNode(' WA menyusul'));
+                    grup.appendChild(waMati);
+                }
+                var pelapak = a.pelapak || {};
+                var namaPelapak = (pelapak.penduduk && pelapak.penduduk.nama) || 'Admin';
+                var lokasi = buatEl('button', 'btn btn-sm btn-primary lokasi-pelapak');
+                lokasi.type = 'button';
+                lokasi.setAttribute('data-toggle', 'modal');
+                lokasi.setAttribute('data-target', '#modalLokasi');
+                lokasi.title = 'Lokasi';
+                lokasi.setAttribute('data-lat', pelapak.lat);
+                lokasi.setAttribute('data-lng', pelapak.lng);
+                lokasi.setAttribute('data-zoom', pelapak.zoom);
+                lokasi.setAttribute('data-title', 'Lokasi ' + namaPelapak);
+                var ikonPeta = buatEl('i', 'fa fa-map');
+                ikonPeta.setAttribute('aria-hidden', 'true');
+                lokasi.appendChild(ikonPeta);
+                lokasi.appendChild(document.createTextNode(' Lokasi'));
+                grup.appendChild(lokasi);
+                kaki.appendChild(grup);
+
+                var penjual = buatEl('small', 'text-muted lapak-pelapak');
+                var tebal = buatEl('b');
+                var ikonUser = buatEl('i', 'fa fa-user');
+                ikonUser.setAttribute('aria-hidden', 'true');
+                tebal.appendChild(ikonUser);
+                tebal.appendChild(document.createTextNode(' ' + namaPelapak));
+                penjual.appendChild(tebal);
+                kaki.appendChild(penjual);
+                isi.appendChild(kaki);
+
+                kartu.appendChild(isi);
+                kolom.appendChild(kartu);
+                return kolom;
+            }
+
+            function tampilPesanProduk(pesan) {
+                var daftar = document.getElementById('produk-list');
+                daftar.textContent = '';
+                var p = buatEl('p', 'text-center lapak-pesan', pesan);
+                daftar.appendChild(p);
+            }
+
+            function loadProduk(params) {
+                params = params || {};
                 var apiProduk = '{{ route('api.lapak.produk') }}';
-
                 $('#pagination-container').hide();
+                tampilPesanProduk('Memuat produk…');
 
                 $.get(apiProduk, params, function(data) {
                     var produk = data.data;
-                    var produkList = $('#produk-list');
-
-                    produkList.empty();
-
+                    var daftar = document.getElementById('produk-list');
+                    var total = data.meta && data.meta.pagination
+                        ? data.meta.pagination.total : produk.length;
+                    var subjudul = document.getElementById('subjudul-lapak');
+                    if (subjudul) {
+                        subjudul.textContent = 'Produk UMKM warga Desa Sukasetia · '
+                            + total + ' produk';
+                    }
+                    daftar.textContent = '';
                     if (!produk.length) {
-                        produkList.html('<p class="text-center">Tidak ada produk yang ditemukan.</p>');
+                        tampilPesanProduk('Tidak ada produk yang ditemukan.');
                         return;
                     }
-
                     produk.forEach(function(item) {
-                        var fotoHTML = '<div class="slick_slider" style="margin-bottom:5px; max-height: 250px;">';
-                        var fotoList = item.attributes.foto || [];
-
-                        fotoList.forEach(function(fotoItem) {
-                            fotoHTML += `
-                            <div class="item slick-slide">
-                                <div class="single_item">
-                                    <img loading="lazy" class="tlClogo" src="${fotoItem}" alt="Foto Produk" class="h-44 w-full object-cover object-center bg-gray-300">
-                                </div>
-                            </div>
-                        `;
-                        });
-
-                        fotoHTML += '</div>';
-
-                        // Produk draf pendataan UMKM: harga bisa null/0 dan WA bisa kosong.
-                        // formatRupiah() melempar error pada null, jadi jangan panggil sebelum dicek.
-                        var hargaNilai = Number(item.attributes.harga);
-                        var diskonNilai = Number(item.attributes.harga_diskon);
-                        var adaHarga = item.attributes.harga !== null && item.attributes.harga !== '' && hargaNilai > 0;
-                        var hargaHTML;
-                        if (adaHarga) {
-                            var hargaDiskon = formatRupiah(diskonNilai > 0 ? diskonNilai : hargaNilai, 'Rp ');
-                            var hargaAwal = formatRupiah(hargaNilai, 'Rp ');
-                            hargaHTML = `Harga: ${hargaDiskon} <small style="color:red; text-decoration: line-through;">${hargaAwal}</small>`;
-                        } else {
-                            hargaHTML = 'Harga menyusul';
-                        }
-
-                        var beliHTML = item.attributes.pesan_wa
-                            ? `<a class="btn btn-sm btn-success" href="${item.attributes.pesan_wa}" rel="noopener noreferrer" target="_blank" title="WhatsApp">
-                                            <i class="fa fa-whatsapp"></i> Beli
-                                        </a>`
-                            : `<button type="button" class="btn btn-sm btn-default" disabled title="Nomor WhatsApp penjual menyusul">
-                                            <i class="fa fa-whatsapp"></i> WA menyusul
-                                        </button>`;
-
-                        var produkHTML = `
-                    <div class="col-md-4" style="margin-bottom: 20px;">
-                        <div class="card mb-4 box-shadow" style="border: 1px solid #e2e8f0; border-radius: 5px;">
-                            ${fotoHTML}
-                            <div class="card-body">
-                                <h4><b>${item.attributes.nama}</b></h4>
-                                <h6><b style="color:green;">${hargaHTML}</b></h6>
-                                <p class="card-text"><b>Deskripsi:</b><br>${item.attributes.deskripsi}</p>
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div class="btn-group">
-                                        ${beliHTML}
-                                        <button class="btn btn-sm btn-primary lokasi-pelapak" data-remote="false" data-toggle="modal"
-                                            data-target="#modalLokasi" title="Lokasi" data-lat="${item.attributes.pelapak.lat}"
-                                            data-lng="${item.attributes.pelapak.lng}" data-zoom="${item.attributes.pelapak.zoom}"
-                                            data-title="Lokasi ${item.attributes.pelapak.penduduk.nama}">
-                                            <i class="fa fa-map"></i> Lokasi
-                                        </button>
-                                    </div>
-                                    <small class="text-muted"><b><i class="fa fa-user"></i> ${item.attributes.pelapak.penduduk.nama ?? 'Admin'}</b></small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    `;
-
-                        produkList.append(produkHTML);
+                        daftar.appendChild(kartuProduk(item));
                     });
 
-                    $('.slick_slider').slick({
-                        slidesToShow: 1,
-                        slidesToScroll: 1,
-                        arrows: true,
-                        prevArrow: '<button type="button" class="slick-prev"><i class="fa fa-chevron-left"></i></button>',
-                        nextArrow: '<button type="button" class="slick-next"><i class="fa fa-chevron-right"></i></button>',
-                        dots: true,
-                        infinite: true,
-                        autoplay: true,
-                        autoplaySpeed: 2000,
-                        responsive: [{
-                            breakpoint: 768,
-                            settings: {
+                    // Slider hanya untuk produk berfoto lebih dari satu,
+                    // diinisialisasi sekali, tanpa autoplay.
+                    $('.lapak-slider').each(function() {
+                        var slider = $(this);
+                        if (slider.children().length > 1
+                            && !slider.hasClass('slick-initialized')) {
+                            slider.slick({
                                 slidesToShow: 1,
-                                arrows: false
-                            }
-                        }]
+                                slidesToScroll: 1,
+                                arrows: true,
+                                prevArrow: '<button type="button" class="slick-prev" aria-label="Foto sebelumnya"><i class="fa fa-chevron-left"></i></button>',
+                                nextArrow: '<button type="button" class="slick-next" aria-label="Foto sesudahnya"><i class="fa fa-chevron-right"></i></button>',
+                                dots: true,
+                                infinite: true,
+                                autoplay: false,
+                                responsive: [{
+                                    breakpoint: 768,
+                                    settings: { slidesToShow: 1, arrows: false }
+                                }]
+                            });
+                        }
                     });
 
                     initPagination(data);
-
-                    $('.slick_slider').slick({
-                        slidesToShow: 1,
-                        slidesToScroll: 1,
-                        arrows: true,
-                        dots: true,
-                        prevArrow: '<button type="button" class="slick-prev">Previous</button>',
-                        nextArrow: '<button type="button" class="slick-next">Next</button>',
-                        responsive: [{
-                            breakpoint: 768,
-                            settings: {
-                                slidesToShow: 1,
-                                slidesToScroll: 1
-                            }
-                        }]
-                    });
+                }).fail(function() {
+                    tampilPesanProduk('Produk belum dapat dimuat. Periksa koneksi Anda, lalu coba lagi.');
                 });
             }
 
@@ -181,39 +375,19 @@
                 var params = {};
                 var kategori = $('#id_kategori').val();
                 var search = $('#search').val();
-
-                if (kategori) {
-                    params['filter[id_produk_kategori]'] = kategori;
-                }
-
-                if (search) {
-                    params['filter[search]'] = search;
-                }
-
-                console.log(params);
-
-
+                if (kategori) params['filter[id_produk_kategori]'] = kategori;
+                if (search) params['filter[search]'] = search;
                 loadProduk(params);
-
                 $('#btn-semua').show();
             });
 
             $('.pagination').on('click', '.btn-page', function() {
                 var params = {};
-                var page = $(this).data('page');
                 var kategori = $('#id_kategori').val();
                 var search = $('#search').val();
-
-                if (kategori) {
-                    params['filter[id_produk_kategori]'] = kategori;
-                }
-
-                if (search) {
-                    params['filter[search]'] = search;
-                }
-
-                params['page[number]'] = page;
-
+                if (kategori) params['filter[id_produk_kategori]'] = kategori;
+                if (search) params['filter[search]'] = search;
+                params['page[number]'] = $(this).data('page');
                 loadProduk(params);
             });
 
