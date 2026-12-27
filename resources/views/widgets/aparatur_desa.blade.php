@@ -7,11 +7,17 @@
     </h2>
     <ul class="daftar-aparatur" tabindex="0" aria-label="Daftar aparatur desa, geser menyamping untuk melihat semuanya">
         @foreach (collect($aparatur_desa['daftar_perangkat']) as $indeks => $data)
-            @php $jabatan_tampil = str_replace('Kepala Wilayah', 'Kawil', $data['jabatan']); @endphp
+            @php
+                $jabatan_tampil = str_replace('Kepala Wilayah', 'Kawil', $data['jabatan']);
+                // $data['foto'] adalah thumbnail OpenSID (awalan web_, +-240px)
+                // untuk kartu kecil. Overlay memakai berkas asli tanpa awalan
+                // web_ agar tajam; thumbnail tetap jadi cadangan bila asli gagal.
+                $foto_besar = preg_replace('#/web_([^/]+)$#', '/$1', $data['foto']);
+            @endphp
             <li>
                 <button type="button" class="aparatur-foto-tombol" data-indeks="{{ $indeks }}"
                     data-nama="{{ $data['nama'] }}" data-jabatan="{{ $data['jabatan'] }}"
-                    data-foto="{{ $data['foto'] }}" aria-haspopup="dialog"
+                    data-foto="{{ $foto_besar }}" data-foto-cadangan="{{ $data['foto'] }}" aria-haspopup="dialog"
                     aria-label="Lihat foto {{ $data['nama'] }}, {{ $data['jabatan'] }}">
                     <img data-src="{{ $data['foto'] }}" src="{{ asset('images/img-loader.gif') }}" class="yall_lazy" alt="{{ $data['nama'] }}" loading="lazy" decoding="async">
                 </button>
@@ -135,7 +141,8 @@
         return {
             nama: t ? (t.getAttribute('data-nama') || '') : '',
             jabatan: t ? (t.getAttribute('data-jabatan') || '') : '',
-            foto: t ? (t.getAttribute('data-foto') || '') : ''
+            foto: t ? (t.getAttribute('data-foto') || '') : '',
+            fotoCadangan: t ? (t.getAttribute('data-foto-cadangan') || '') : ''
         };
     });
     var indeksAparatur = 0, pemicuFoto = null, gulirTerkunci = '', posisiGulir = 0;
@@ -150,6 +157,11 @@
         tombolSebelumnya.hidden = !banyak;
         tombolSesudahnya.hidden = !banyak;
         overlayGambar.onerror = function () {
+            // Foto asli gagal dimuat: coba thumbnail kartu, baru placeholder.
+            if (data.fotoCadangan && overlayGambar.src !== data.fotoCadangan) {
+                overlayGambar.src = data.fotoCadangan;
+                return;
+            }
             overlayGambar.hidden = true;
             overlayPlaceholder.hidden = false;
         };
