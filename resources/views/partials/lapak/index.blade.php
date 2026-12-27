@@ -313,11 +313,14 @@
                 }
                 isi.appendChild(hargaEl);
 
-                var deskripsi = buatEl('p', 'card-text lapak-deskripsi');
-                deskripsi.appendChild(buatEl('b', null, 'Deskripsi:'));
-                deskripsi.appendChild(document.createElement('br'));
-                deskripsi.appendChild(document.createTextNode(a.deskripsi || ''));
-                isi.appendChild(deskripsi);
+                var teksDeskripsi = (a.deskripsi || '').trim();
+                if (teksDeskripsi) {
+                    var deskripsi = buatEl('p', 'card-text lapak-deskripsi');
+                    deskripsi.appendChild(buatEl('b', null, 'Deskripsi:'));
+                    deskripsi.appendChild(document.createElement('br'));
+                    deskripsi.appendChild(document.createTextNode(teksDeskripsi));
+                    isi.appendChild(deskripsi);
+                }
 
                 var kaki = buatEl('div', 'lapak-kaki');
                 var grup = buatEl('div', 'btn-group lapak-aksi');
