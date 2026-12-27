@@ -1484,3 +1484,19 @@ body .beranda-kanan .daftar-aparatur small{display:flex;align-items:center;justi
 @media (max-width:767px){
   body .beranda-kanan .daftar-aparatur img{width:76px!important;height:102px!important}
 }
+
+/* ==========================================================================
+   Overlay foto Aparatur beranda (27 Des 2026, permintaan Dil): klik foto
+   aparatur tampil timbul besar + nama + jabatan utuh, pola sama overlay
+   Galeri/Lapak (kelas galeri-overlay dipakai ulang: latar penuh, panah
+   tengah lingkaran, kunci scroll, tombol melayang tertutup, Kurangi
+   animasi diam). Deret menyamping berhenti selama overlay terbuka.
+   ========================================================================== */
+.daftar-aparatur .aparatur-foto-tombol{display:block;margin:0 auto;padding:0;border:0;background:none;line-height:0;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.daftar-aparatur .aparatur-foto-tombol:focus-visible{outline:3px solid #f5c542;outline-offset:3px;border-radius:14px}
+.aparatur-overlay-jabatan{font-size:14px;font-weight:500;color:rgba(242,247,244,.85)}
+.aparatur-overlay-posisi{font-size:13px;font-weight:500;color:rgba(242,247,244,.75)}
+html[data-akses-teks="130"] .aparatur-overlay-jabatan{font-size:16px}
+html[data-akses-teks="130"] .aparatur-overlay-posisi{font-size:15px}
+.aparatur-overlay-placeholder{display:grid;place-items:center;width:min(72vw,320px);aspect-ratio:3/4;margin:0 auto;border-radius:12px;background:rgba(255,255,255,.08);color:rgba(242,247,244,.8);font-size:15px;font-weight:600}
+.aparatur-overlay-placeholder[hidden]{display:none!important}
