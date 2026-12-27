@@ -1457,3 +1457,13 @@ body .hero-foto{
   body .hero-foto{background-position:0 0,0 0,0 0,68% center !important}
   .hero-keterangan-foto{right:14px;bottom:82px;font-size:11.5px;padding:6px 11px}
 }
+
+/* Label Curug Badak HP (27 Des 2026, keluhan Dil kurang ke bawah pojok
+   kanan): di HP kartu akses cepat disembunyikan (dobel bar bawah), jadi
+   label tidak perlu melayang 82px di atas dasar hero. Turun ke pojok
+   kanan bawah hero, aman dari teks sambutan/tombol di atasnya dan
+   teks berjalan di bawah hero. Tablet/desktop tetap di atas kartu
+   akses cepat yang menimpa dasar hero. */
+@media (max-width:767px){
+  .hero-keterangan-foto{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 24px)}
+}
