@@ -1186,3 +1186,51 @@ html[data-tema="gelap"] .rotasi-ikon-cuaca{
    supaya tombol bawaannya tidak berkedip saat panel Bantuan pertama dibuka. */
 html:not(.tawk-chat-terbuka) iframe[src*="tawk.to"],
 html:not(.tawk-chat-terbuka) iframe[title*="chat widget" i]{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+
+/* ==========================================================================
+   Rapikan Berita Desa + Galeri (keputusan Dil 27 Des 2026, preview).
+   Galeri: foto tidak lagi dipaksa setinggi kartu (height:100% di
+   tema.css) yang mendorong label nama album keluar kartu; label +
+   jumlah foto terlihat, HP dua kolom. Berita: chip kategori, kartu
+   HP ringkas foto kiri teks kanan seperti beranda, desktop 3 kolom
+   tidak diubah.
+   ========================================================================== */
+#galeri-list .galeri-kartu img{height:auto!important;flex:none;border-radius:0!important}
+#galeri-list .galeri-label{display:flex;flex-direction:column;gap:2px;
+  margin:0;padding:12px 14px;text-align:left}
+#galeri-list .galeri-nama{font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+#galeri-list .galeri-jumlah{font-size:12.5px;font-weight:500;color:var(--color-text-muted)}
+#galeri-list .galeri-status{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.subjudul-galeri{margin:6px 0 18px;font-size:14px;line-height:1.55;color:var(--color-text-muted)}
+.chip-kategori-artikel{display:inline-block;margin:0 6px 2px 0;padding:2px 9px;
+  border-radius:999px;background:var(--color-bg-subtle);color:var(--color-accent);
+  font-size:11.5px;font-weight:700;letter-spacing:.02em;vertical-align:1px}
+.jumlah-berita{font-weight:700;color:var(--color-accent);white-space:nowrap}
+@media (max-width:767px){
+  #galeri-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
+  #galeri-list .galeri-label{padding:10px 12px}
+  #galeri-list .galeri-nama{font-size:13.5px}
+  .daftar-artikel:not(.ringkas-beranda){gap:12px}
+  .daftar-artikel:not(.ringkas-beranda) .artikel-item{
+    display:grid!important;grid-template-columns:112px minmax(0,1fr);
+    gap:12px;padding:12px;align-items:stretch}
+  .daftar-artikel:not(.ringkas-beranda) .artikel-item .foto{
+    width:112px;height:100%;min-height:112px;aspect-ratio:auto!important;
+    border-radius:12px}
+  .daftar-artikel:not(.ringkas-beranda) .artikel-item .foto img{aspect-ratio:auto!important}
+  .daftar-artikel:not(.ringkas-beranda) .artikel-item .isi{padding:2px 0!important}
+  .daftar-artikel:not(.ringkas-beranda) .artikel-item .meta{font-size:11.5px!important;margin:0 0 4px!important}
+  .daftar-artikel:not(.ringkas-beranda) .artikel-item h3{font-size:15.5px!important;margin:0 0 8px!important}
+  .daftar-artikel:not(.ringkas-beranda) .artikel-item .ringkas{display:none!important}
+  .daftar-artikel:not(.ringkas-beranda) .artikel-item .lanjut{font-size:12.5px!important}
+  html[data-akses-teks="130"] .daftar-artikel:not(.ringkas-beranda) .artikel-item{
+    grid-template-columns:84px minmax(0,1fr);gap:10px;padding:10px}
+  html[data-akses-teks="130"] .daftar-artikel:not(.ringkas-beranda) .artikel-item .foto{
+    width:84px;min-height:84px}
+  html[data-akses-teks="130"] #galeri-list .galeri-nama{font-size:12.5px}
+}
+@media (max-width:767px){
+  /* Ringkasan kartu Berita HP disembunyikan seperti beranda; selektor
+     diperkuat menimpa aturan .ringkas.hidden-xs di redesign.css. */
+  .daftar-artikel:not(.ringkas-beranda) .artikel-item .ringkas.hidden-xs{display:none!important}
+}
