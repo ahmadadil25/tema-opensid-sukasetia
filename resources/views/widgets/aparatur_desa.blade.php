@@ -12,7 +12,7 @@
                 // $data['foto'] adalah thumbnail OpenSID (awalan web_, +-240px)
                 // untuk kartu kecil. Overlay memakai berkas asli tanpa awalan
                 // web_ agar tajam; thumbnail tetap jadi cadangan bila asli gagal.
-                $foto_besar = preg_replace('#/web_([^/]+)$#', '/$1', $data['foto']);
+                $foto_besar = str_replace('/web_', '/', $data['foto']);
             @endphp
             <li>
                 <button type="button" class="aparatur-foto-tombol" data-indeks="{{ $indeks }}"
@@ -141,7 +141,7 @@
         return {
             nama: t ? (t.getAttribute('data-nama') || '') : '',
             jabatan: t ? (t.getAttribute('data-jabatan') || '') : '',
-            foto: t ? (t.getAttribute('data-foto') || '') : '',
+            foto: t ? (t.getAttribute('data-foto') || '').replace('/web_', '/') : '',
             fotoCadangan: t ? (t.getAttribute('data-foto-cadangan') || '') : ''
         };
     });
