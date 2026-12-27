@@ -1500,3 +1500,19 @@ html[data-akses-teks="130"] .aparatur-overlay-jabatan{font-size:16px}
 html[data-akses-teks="130"] .aparatur-overlay-posisi{font-size:15px}
 .aparatur-overlay-placeholder{display:grid;place-items:center;width:min(72vw,320px);aspect-ratio:3/4;margin:0 auto;border-radius:12px;background:rgba(255,255,255,.08);color:rgba(242,247,244,.8);font-size:15px;font-weight:600}
 .aparatur-overlay-placeholder[hidden]{display:none!important}
+
+/* Statistik & Transparansi rapi (27 Des 2026): kartu angka sama tinggi
+   antar baris, enam pilihan belum siap jadi satu daftar ringkas. */
+.grid-angka-desa{grid-auto-rows:1fr}
+.kartu-angka-desa{height:100%}
+.statistik-desa .grid-pilihan-statistik{margin-top:16px}
+.statistik-rinci-belum{margin-top:16px}
+.daftar-statistik-rinci{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 0;padding:0}
+.daftar-statistik-rinci li{display:inline-flex;align-items:center;gap:7px;background:var(--perm);border:1px solid var(--garis);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600;line-height:1.4;color:var(--judul)}
+.daftar-statistik-rinci .fa{color:var(--aksen-teks,var(--color-accent))}
+@media (max-width:575px){
+.statistik-rinci-belum{margin-top:12px;padding:16px}
+.daftar-statistik-rinci li{font-size:13px;padding:5px 12px}
+}
+.rinci-angka-desa{margin-top:2px}
+@media (max-width:991px){.label-angka-desa{min-height:2.7em}}

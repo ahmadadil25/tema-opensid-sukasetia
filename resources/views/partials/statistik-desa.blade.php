@@ -139,6 +139,8 @@
     }
     unset($pilihan);
     $semuaStatistikAktif = $statistikSiap && ! in_array(false, array_column($pilihanStatistik, 'aktif'), true);
+    $pilihanAktif = array_values(array_filter($pilihanStatistik, static fn ($p) => $p['aktif']));
+    $pilihanBelum = array_values(array_filter($pilihanStatistik, static fn ($p) => ! $p['aktif']));
 @endphp
 <section class="statistik-desa" id="statistik-desa" aria-label="Statistik dan transparansi desa">
     <h2>Statistik &amp; Transparansi Desa</h2>
@@ -171,48 +173,44 @@
         </div>
     </div>
 
-    <h3 class="judul-pilihan-statistik">Statistik Desa</h3>
+    @if ($pilihanAktif)
     <div class="grid-pilihan-statistik">
-        @foreach ($pilihanStatistik as $pilihan)
-            @if ($pilihan['aktif'])
-                <a class="kartu-pilihan-statistik kartu-pilihan-aktif" href="{{ site_url($pilihan['url']) }}">
-                    <span class="nama-pilihan-statistik"><i class="fa {{ $pilihan['ikon'] }}" aria-hidden="true"></i> {{ $pilihan['nama'] }}</span>
-                    <span class="tautan-pilihan-statistik">Lihat statistik <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
-                </a>
-            @else
-                <div class="kartu-pilihan-statistik">
-                    <span class="nama-pilihan-statistik"><i class="fa {{ $pilihan['ikon'] }}" aria-hidden="true"></i> {{ $pilihan['nama'] }}</span>
-                    {{-- Keadaan belum siap: judul + label saja, tanpa info
-                         di dalam kartu (keputusan Ahmad 19 Des 2026). --}}
-                    <span class="lencana-belum-tersedia">{{ $statistikSiap ? 'Sedang disiapkan' : 'Belum tersedia' }}</span>
-                </div>
-            @endif
+        @foreach ($pilihanAktif as $pilihan)
+            <a class="kartu-pilihan-statistik kartu-pilihan-aktif" href="{{ site_url($pilihan['url']) }}">
+                <span class="nama-pilihan-statistik"><i class="fa {{ $pilihan['ikon'] }}" aria-hidden="true"></i> {{ $pilihan['nama'] }}</span>
+                <span class="tautan-pilihan-statistik">Lihat statistik <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
+            </a>
         @endforeach
     </div>
+    @endif
 
-    @unless ($semuaStatistikAktif)
-    <div class="grid-belum-tersedia">
-            <div class="kartu-belum-tersedia">
-                {{-- Teks berjalan hanya selama data belum tersedia; begitu data masuk keterangan diam terbaca penuh. --}}
-                <h3><i class="fa fa-bar-chart" aria-hidden="true"></i> Statistik Penduduk</h3>
-                @if ($statistikSiap)
-                    <p>Data penduduk sudah masuk ke sistem. Halaman statistik rinciannya <strong>sedang disiapkan</strong> dan akan terbuka begitu menu statistiknya diaktifkan Pemerintah Desa.</p>
-                @else
-                    <p class="teks-berjalan" tabindex="0"><span class="teks-berjalan-rel"><span class="teks-berjalan-isi">Rincian penduduk menurut umur, pendidikan, dan pekerjaan <strong>belum tersedia</strong> di website ini. Data penduduk per orang belum masuk ke sistem, jadi grafik rinciannya belum bisa ditampilkan.</span><span class="teks-berjalan-isi" aria-hidden="true">Rincian penduduk menurut umur, pendidikan, dan pekerjaan <strong>belum tersedia</strong> di website ini. Data penduduk per orang belum masuk ke sistem, jadi grafik rinciannya belum bisa ditampilkan.</span></span></p>
-                @endif
-            </div>
+    @if ($pilihanBelum)
+    {{-- Enam pilihan yang belum siap + keterangan Statistik Penduduk
+         disatukan satu kotak ringkas (27 Des 2026): tidak ada lagi enam
+         kartu kosong dan pesan belum tersedia berulang. Begitu data
+         per orang masuk melewati ambang dan menu statistiknya aktif di
+         panel, pilihan itu pindah sendiri jadi kartu tautan di atas dan
+         daftar ini menyusut/hilang tanpa mengubah tema. --}}
+    <div class="kartu-belum-tersedia statistik-rinci-belum">
+        <h3><i class="fa fa-bar-chart" aria-hidden="true"></i> Statistik Rinci Penduduk</h3>
+        @if ($statistikSiap)
+            <p>Data penduduk sudah masuk ke sistem. Halaman statistik rinci berikut <strong>sedang disiapkan</strong> dan akan terbuka begitu menu statistiknya diaktifkan Pemerintah Desa.</p>
+        @else
+            <p>Rincian berikut <strong>belum tersedia</strong> karena data penduduk per orang belum masuk ke sistem. Akan tampil sendiri begitu data resmi dimasukkan Pemerintah Desa.</p>
+        @endif
+        <ul class="daftar-statistik-rinci">
+            @foreach ($pilihanBelum as $pilihan)
+                <li><i class="fa {{ $pilihan['ikon'] }}" aria-hidden="true"></i> {{ $pilihan['nama'] }}</li>
+            @endforeach
+        </ul>
     </div>
-    @endunless
+    @endif
 
     @include('theme::partials.apbdes-halaman')
 
     @if ($statistikSiap && $apbdesAda)
         <p class="catatan-statistik-desa">Angka ringkasan di atas dihitung dari data penduduk yang masuk ke sistem, dan data anggaran APBDes sudah masuk ke website.</p>
-    @elseif ($statistikSiap)
-        <p class="catatan-statistik-desa">Angka ringkasan di atas dihitung dari data penduduk yang masuk ke sistem. Bagian APBDes akan dilengkapi Pemerintah Desa setelah dokumen anggaran resmi masuk ke website.</p>
     @elseif ($apbdesAda)
         <p class="catatan-statistik-desa">Angka ringkasan penduduk di atas adalah rekap {{ $rekap['bulan'] }}, bukan data per orang, dan akan diganti data sistem setelah data penduduk dimasukkan Pemerintah Desa.</p>
-    @else
-        <p class="catatan-statistik-desa">Bagian ini akan dilengkapi Pemerintah Desa setelah data penduduk dan dokumen anggaran resmi masuk ke website. Angka ringkasan di atas adalah rekap {{ $rekap['bulan'] }}, bukan data per orang.</p>
     @endif
 </section>
