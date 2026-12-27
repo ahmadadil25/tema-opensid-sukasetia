@@ -91,6 +91,7 @@
             var indeksFoto = 0;
             var pemicuFoto = null;
             var gulirTerkunci = '';
+            var posisiGulir = 0;
 
             function tampilFoto() {
                 if (!fotoProduk.length) return;
@@ -119,6 +120,9 @@
                 tampilFoto();
                 overlay.hidden = false;
                 gulirTerkunci = document.body.style.overflow;
+                posisiGulir = window.scrollY;
+                document.documentElement.classList.add('overlay-foto-terbuka');
+                document.body.classList.add('overlay-foto-terbuka');
                 document.body.style.overflow = 'hidden';
                 tombolTutup.focus();
             }
@@ -127,8 +131,11 @@
                 if (overlay.hidden) return;
                 overlay.hidden = true;
                 overlayGambar.removeAttribute('src');
+                document.documentElement.classList.remove('overlay-foto-terbuka');
+                document.body.classList.remove('overlay-foto-terbuka');
                 document.body.style.overflow = gulirTerkunci;
-                if (pemicuFoto) pemicuFoto.focus();
+                if (window.scrollY !== posisiGulir) window.scrollTo(0, posisiGulir);
+                if (pemicuFoto) pemicuFoto.focus({ preventScroll: true });
                 pemicuFoto = null;
             }
 
@@ -140,7 +147,8 @@
             });
             document.addEventListener('keydown', function(e) {
                 if (overlay.hidden) return;
-                if (e.key === 'Escape') tutupOverlay();
+                if (['PageDown','PageUp','Home','End',' ','ArrowDown','ArrowUp'].indexOf(e.key) !== -1) e.preventDefault();
+                else if (e.key === 'Escape') tutupOverlay();
                 else if (e.key === 'ArrowLeft') geserFoto(-1);
                 else if (e.key === 'ArrowRight') geserFoto(1);
                 else if (e.key === 'Tab') {
@@ -154,6 +162,12 @@
                     tombol[berikut].focus();
                 }
             });
+            overlay.addEventListener('wheel', function(e) {
+                if (!e.target.closest('.galeri-overlay-keterangan')) e.preventDefault();
+            }, { passive: false });
+            overlay.addEventListener('touchmove', function(e) {
+                if (!e.target.closest('.galeri-overlay-keterangan')) e.preventDefault();
+            }, { passive: false });
             var sentuhAwalX = null;
             overlay.addEventListener('touchstart', function(e) {
                 sentuhAwalX = e.changedTouches[0].clientX;
