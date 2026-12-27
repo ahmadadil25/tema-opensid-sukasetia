@@ -1241,9 +1241,13 @@ html:not(.tawk-chat-terbuka) iframe[title*="chat widget" i]{visibility:hidden!im
    ditutup tombol X / klik latar / Esc; panah + geser sentuh antar foto.
    z-index di atas bar bawah (1003) dan tombol melayang (1002) supaya
    tombol tutup tidak tertimpa. Kartu album tetap masuk detail album.
+   margin:0!important wajib: overlay anak #contentwrapper sehingga aturan
+   jarak antar-blok (#contentwrapper > * + *) memberi margin-top 40/64px
+   yang menggeser latar fixed dari tepi atas (keluhan Dil 27 Des 2026).
    ========================================================================== */
 .galeri-overlay{position:fixed;inset:0;z-index:1005;display:flex;align-items:center;
-  justify-content:center;padding:20px 76px calc(20px + env(safe-area-inset-bottom,0px));
+  justify-content:center;margin:0!important;
+  padding:calc(20px + env(safe-area-inset-top,0px)) 76px calc(20px + env(safe-area-inset-bottom,0px));
   background:rgba(8,18,14,.93);animation:galeri-overlay-masuk .18s ease}
 .galeri-overlay[hidden]{display:none!important}
 @keyframes galeri-overlay-masuk{from{opacity:0}to{opacity:1}}
@@ -1257,17 +1261,18 @@ html:not(.tawk-chat-terbuka) iframe[title*="chat widget" i]{visibility:hidden!im
 #galeri-overlay-posisi{font-size:13px;font-weight:500;color:rgba(242,247,244,.75)}
 .galeri-overlay-tombol{position:absolute;display:grid;place-items:center;width:48px;height:48px;
   border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(255,255,255,.12);
-  color:#fff;font-size:30px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  color:#fff;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.galeri-overlay-tombol svg{display:block;width:24px;height:24px}
 .galeri-overlay-tombol:hover,.galeri-overlay-tombol:focus-visible{background:rgba(255,255,255,.24)}
 .galeri-overlay-tombol:focus-visible{outline:3px solid #f5c542;outline-offset:2px}
 .galeri-overlay-tombol[hidden]{display:none!important}
-.galeri-overlay-tutup{top:calc(14px + env(safe-area-inset-top,0px));right:14px;font-size:26px}
+.galeri-overlay-tutup{top:calc(14px + env(safe-area-inset-top,0px));right:14px}
 .galeri-overlay-sebelumnya{left:14px;top:50%;transform:translateY(-50%)}
 .galeri-overlay-sesudahnya{right:14px;top:50%;transform:translateY(-50%)}
 html[data-akses-teks="130"] .galeri-overlay-keterangan{font-size:17px}
 html[data-akses-teks="130"] #galeri-overlay-posisi{font-size:15px}
 @media (max-width:767px){
-  .galeri-overlay{padding:16px 12px calc(16px + env(safe-area-inset-bottom,0px))}
+  .galeri-overlay{padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px))}
   .galeri-overlay-isi img{max-width:calc(100vw - 24px);max-height:calc(100dvh - 190px)}
   .galeri-overlay-tombol{width:44px;height:44px}
   .galeri-overlay-sebelumnya{left:8px}
