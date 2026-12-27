@@ -1324,6 +1324,10 @@ body #produk-list .lapak-kaki{display:flex;flex-wrap:wrap;align-items:center;jus
 body #produk-list .lapak-aksi{display:inline-flex;flex-wrap:wrap;gap:8px}
 body #produk-list .lapak-aksi>.btn{float:none;border-radius:var(--l-radius-kecil)!important;margin:0!important}
 body #produk-list .lapak-pelapak{overflow-wrap:anywhere}
+body #produk-list .lapak-aksi>.btn:disabled{opacity:.65;cursor:not-allowed}
+#modalLokasi .lapak-peta-lokasi{width:100%;height:350px;border-radius:12px;overflow:hidden}
+#modalLokasi .lapak-alamat-lokasi{margin:12px 0 0;color:var(--color-text-muted);overflow-wrap:anywhere}
+#modalLokasi .lapak-arah-lokasi{margin-top:12px}
 #lapak-overlay-posisi{font-size:13px;font-weight:500;color:rgba(242,247,244,.75)}
 html[data-akses-teks="130"] #lapak-overlay-posisi{font-size:15px}
 @media (max-width:991px){

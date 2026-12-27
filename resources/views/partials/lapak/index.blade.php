@@ -195,6 +195,37 @@
                 return kosong;
             }
 
+            // Lokasi dinamis dari data pelapak panel admin, bukan hardcode
+            // produk. Tombol mati berlabel menyusul bila koordinat tidak
+            // valid, nama pelapak masih penanda draf "menyusul", atau
+            // telepon masih kosong DAN titiknya persis koordinat kantor
+            // desa dari config (titik placeholder bawaan draf). Penjual
+            // asli yang nama + teleponnya terisi tetap aktif walau
+            // titiknya persis/dekat kantor desa, dan penjual asli tanpa
+            // telepon tetap aktif bila titiknya bukan titik kantor.
+            // Begitu operator mengisi pelapak sebenarnya, tombol aktif
+            // sendiri tanpa edit tema.
+            function lokasiPelapakSiap(pelapak, namaPelapak) {
+                var lat = parseFloat(pelapak.lat);
+                var lng = parseFloat(pelapak.lng);
+                if (!isFinite(lat) || !isFinite(lng)
+                    || lat < -90 || lat > 90 || lng < -180 || lng > 180
+                    || (lat === 0 && lng === 0)) {
+                    return false;
+                }
+                if (/menyusul/i.test(namaPelapak || '')) return false;
+                var telepon = String(pelapak.telepon
+                    || (pelapak.penduduk && pelapak.penduduk.telepon) || '').trim();
+                var cfg = window.config || {};
+                var latKantor = parseFloat(cfg.lat);
+                var lngKantor = parseFloat(cfg.lng);
+                var titikKantor = isFinite(latKantor) && isFinite(lngKantor)
+                    && Math.abs(lat - latKantor) < 0.0000001
+                    && Math.abs(lng - lngKantor) < 0.0000001;
+                if (!telepon && titikKantor) return false;
+                return true;
+            }
+
             function kartuProduk(item) {
                 var a = item.attributes;
                 var foto = fotoAsli(a.foto);
@@ -300,20 +331,36 @@
                 }
                 var pelapak = a.pelapak || {};
                 var namaPelapak = (pelapak.penduduk && pelapak.penduduk.nama) || 'Admin';
-                var lokasi = buatEl('button', 'btn btn-sm btn-primary lokasi-pelapak');
-                lokasi.type = 'button';
-                lokasi.setAttribute('data-toggle', 'modal');
-                lokasi.setAttribute('data-target', '#modalLokasi');
-                lokasi.title = 'Lokasi';
-                lokasi.setAttribute('data-lat', pelapak.lat);
-                lokasi.setAttribute('data-lng', pelapak.lng);
-                lokasi.setAttribute('data-zoom', pelapak.zoom);
-                lokasi.setAttribute('data-title', 'Lokasi ' + namaPelapak);
                 var ikonPeta = buatEl('i', 'fa fa-map');
                 ikonPeta.setAttribute('aria-hidden', 'true');
-                lokasi.appendChild(ikonPeta);
-                lokasi.appendChild(document.createTextNode(' Lokasi'));
-                grup.appendChild(lokasi);
+                if (lokasiPelapakSiap(pelapak, namaPelapak)) {
+                    var lokasi = buatEl('button', 'btn btn-sm btn-primary lokasi-pelapak');
+                    lokasi.type = 'button';
+                    lokasi.setAttribute('data-toggle', 'modal');
+                    lokasi.setAttribute('data-target', '#modalLokasi');
+                    lokasi.title = 'Lokasi ' + namaPelapak;
+                    lokasi.setAttribute('data-lat', pelapak.lat);
+                    lokasi.setAttribute('data-lng', pelapak.lng);
+                    lokasi.setAttribute('data-zoom', pelapak.zoom);
+                    lokasi.setAttribute('data-title', 'Lokasi ' + namaPelapak);
+                    lokasi.setAttribute('data-nama', namaPelapak);
+                    lokasi.setAttribute('data-alamat', pelapak.alamat
+                        || (pelapak.penduduk && pelapak.penduduk.alamat) || '');
+                    lokasi.appendChild(ikonPeta);
+                    lokasi.appendChild(document.createTextNode(' Lokasi'));
+                    grup.appendChild(lokasi);
+                } else {
+                    // Data penjual/titik asli belum masuk: jujur menyusul,
+                    // sejajar WA menyusul, tidak membuka peta kantor desa.
+                    var lokasiMati = buatEl('button',
+                        'btn btn-sm btn-default lokasi-menyusul');
+                    lokasiMati.type = 'button';
+                    lokasiMati.disabled = true;
+                    lokasiMati.title = 'Lokasi penjual menyusul';
+                    lokasiMati.appendChild(ikonPeta);
+                    lokasiMati.appendChild(document.createTextNode(' Lokasi menyusul'));
+                    grup.appendChild(lokasiMati);
+                }
                 kaki.appendChild(grup);
 
                 var penjual = buatEl('small', 'text-muted lapak-pelapak');
@@ -431,21 +478,45 @@
             $('#modalLokasi').on('shown.bs.modal', function(event) {
                 const link = $(event.relatedTarget);
                 const modal = $(this);
+                const lat = parseFloat(link.data('lat'));
+                const lng = parseFloat(link.data('lng'));
+                const posisi = [lat, lng];
+                const zoom = parseInt(link.data('zoom'), 10) || 15;
+                const nama = link.data('nama') || '';
+                const alamat = link.data('alamat') || '';
 
-                modal.find('.modal-title').text(link.data('title'));
-                modal.find('.modal-body').html("<div id='map' style='width: 100%; height:350px'></div>");
+                modal.find('.modal-title').text(link.data('title') || 'Lokasi');
 
-                const posisi = [link.data('lat'), link.data('lng')];
-                const zoom = link.data('zoom') || 10;
-                const popupContent = link.closest('.this-product').find('.detail').html();
+                // Isi modal dibangun lewat DOM, tanpa string HTML.
+                const badan = modal.find('.modal-body').get(0);
+                badan.textContent = '';
+                const petaEl = document.createElement('div');
+                petaEl.id = 'map';
+                petaEl.className = 'lapak-peta-lokasi';
+                badan.appendChild(petaEl);
+                if (alamat) {
+                    const alamatEl = document.createElement('p');
+                    alamatEl.className = 'lapak-alamat-lokasi';
+                    alamatEl.textContent = alamat;
+                    badan.appendChild(alamatEl);
+                }
+                const arah = document.createElement('a');
+                arah.className = 'btn btn-success lapak-arah-lokasi';
+                arah.href = 'https://www.google.com/maps/dir/?api=1&destination='
+                    + encodeURIComponent(lat + ',' + lng);
+                arah.target = '_blank';
+                arah.rel = 'noopener noreferrer';
+                const ikonArah = document.createElement('i');
+                ikonArah.className = 'fa fa-location-arrow';
+                ikonArah.setAttribute('aria-hidden', 'true');
+                arah.appendChild(ikonArah);
+                arah.appendChild(document.createTextNode(' Petunjuk arah'));
+                badan.appendChild(arah);
 
                 const mapOptions = {
                     maxZoom: setting.max_zoom_peta,
                     minZoom: setting.min_zoom_peta
                 };
-
-                $('#lat').val(posisi[0]);
-                $('#lng').val(posisi[1]);
 
                 if (window.pelapak) {
                     window.pelapak.remove();
@@ -458,17 +529,18 @@
                     iconUrl: setting.icon_lapak_peta
                 });
 
+                const popup = document.createElement('div');
+                const popupNama = document.createElement('b');
+                popupNama.textContent = nama;
+                popup.appendChild(popupNama);
+                if (alamat) {
+                    popup.appendChild(document.createElement('br'));
+                    popup.appendChild(document.createTextNode(alamat));
+                }
+
                 L.marker(posisi, {
                     icon: markerIcon
-                }).addTo(window.pelapak).bindPopup(`
-                <div class="card">
-                    <div class="text-xs">
-                        <div class="py-1 space-y-1/2 text-sm flex flex-col">
-                            ${popupContent}
-                        </div>
-                    </div>
-                </div>
-            `);
+                }).addTo(window.pelapak).bindPopup(popup);
 
                 L.control.scale().addTo(window.pelapak);
 
