@@ -44,6 +44,29 @@
             let pageSizes = 6;
             let halamanTerakhir = 1;
 
+            // Keterangan mengikuti nama album dari database; album yang
+            // belum dikenal memakai keterangan umum. Jumlah album/foto
+            // tetap ditambahkan otomatis dari meta API.
+            const keteranganUmum = 'Dokumentasi foto kegiatan dan potensi Desa Sukasetia.';
+            const keteranganAlbum = {
+                'curug badak': 'Wisata air terjun Curug Badak, Desa Sukasetia.',
+                'curug batu hanoman': 'Wisata alam Curug Batu Hanoman, Desa Sukasetia.',
+                'hutan pinus': 'Kawasan hutan pinus Desa Sukasetia.',
+                'struktur organisasi': 'Struktur organisasi perangkat Desa Sukasetia.',
+                'kantor dan warga': 'Kantor desa dan kegiatan warga Desa Sukasetia.',
+                'kegiatan warga': 'Dokumentasi kegiatan warga Desa Sukasetia.'
+            };
+            let keteranganTampil = keteranganUmum;
+            let totalTampil = null;
+            const renderSubjudul = function() {
+                const subjudul = document.getElementById('subjudul-galeri');
+                if (!subjudul) return;
+                subjudul.textContent = totalTampil === null
+                    ? keteranganTampil
+                    : keteranganTampil.replace(/\.$/, '') + ' · ' + totalTampil
+                        + (parent ? ' foto' : ' album');
+            };
+
             if (parent) {
                 routeGaleri = `{{ ci_route('internal_api.galeri') }}/${parent}`;
                 pageSizes = 10;
@@ -51,7 +74,13 @@
                 $.get(`{{ ci_route('internal_api.galeri') }}?page[size]=100`, function(data) {
                     const album = (data.data || []).find(item => String(item.id) === String(parent));
                     if (album) {
-                        document.getElementById('nama-album').textContent = ' — ' + album.attributes.nama.trim();
+                        const namaAlbum = album.attributes.nama.trim();
+                        document.getElementById('nama-album').textContent = ' — ' + namaAlbum;
+                        const kunci = namaAlbum.toLowerCase().replace(/\s+/g, ' ');
+                        keteranganTampil = kunci.startsWith('kkn kelompok 46')
+                            ? 'Dokumentasi kegiatan KKN Kelompok 46 Universitas Siliwangi di Desa Sukasetia.'
+                            : (keteranganAlbum[kunci] || keteranganUmum);
+                        renderSubjudul();
                     }
                 });
             }
@@ -216,11 +245,9 @@
                 // Jumlah album/foto dinamis dari meta API.
                 const total = dataGaleri.meta && dataGaleri.meta.pagination
                     ? dataGaleri.meta.pagination.total : null;
-                const subjudul = document.getElementById('subjudul-galeri');
-                if (subjudul && total !== null) {
-                    subjudul.textContent = isDetail
-                        ? 'Dokumentasi foto kegiatan dan potensi Desa Sukasetia · ' + total + ' foto'
-                        : 'Dokumentasi foto kegiatan dan potensi Desa Sukasetia · ' + total + ' album';
+                if (total !== null) {
+                    totalTampil = total;
+                    renderSubjudul();
                 }
                 galeriList.textContent = '';
                 if (!dataGaleri.data.length) {
